@@ -10,7 +10,7 @@
     "LICENSE": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
     "NOTICE": "610cd19d2ba4f84b50410e0931652dfde82f06a747d05b657b3916b59773a486",
     "PROOF_MAP.md": "7353aa19efc47b3ba12daf097cec5011d51f9db3229c32913e79341b4945ed68",
-    "README.md": "84330da2575dd1c95d87a970c7fe4205b7e16d2cc703f7e369deac2eccce85ee",
+    "README-asymptotics.md": "84330da2575dd1c95d87a970c7fe4205b7e16d2cc703f7e369deac2eccce85ee",
     "lean/Challenge.lean": "559e5613aa4e211e806f7a2104d79f3223e83e8116a9434ecb490e13b0ad3968",
     "lean/ConstAsym/Bridge.lean": "7a0b0e6df8c85f8fe85ff8193952d8ef8fc5b16960695cc520b9bfd864f418f8",
     "lean/ConstAsym/Main.lean": "17229f3ec69f1a91b5295324c5a182d0b68745d0ed47cfc15d7894c88ee97b75",
