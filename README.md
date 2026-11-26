@@ -13,6 +13,8 @@ That estimate comes from the [Round 4 construction](Round4/Main.lean). Every cov
 endpoint by [the existing Theorem B](upstream/lean/ConstAsym/Remainder8.lean), which bounds the deficit
 below the center by 2(n−5)! for n ≥ 7.
 
+The [paper](paper/main.pdf) explains the construction and derives the exponent, constant, and threshold. Its [LaTeX source](paper/main.tex) is included.
+
 ## Building
 
 Use the pinned Lean 4.35.0 toolchain and Mathlib revision in the manifest.

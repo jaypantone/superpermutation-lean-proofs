@@ -1,0 +1,456 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=1.04in,vmargin=1in]{geometry}
+\usepackage{booktabs,array,xcolor,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={An error bound with exponent 2/13 for the shortest superpermutation},pdfauthor={},pdfsubject={Superpermutations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\moddist}[1]{\left\|#1\right\|_M}
+\newcommand{\lean}[2]{\href{https://github.com/jaypantone/superpermutation-lean-proofs/blob/bb3c55996bc296f5192c21f2c798eef4173f7641/Round4/#1.lean}{#2}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE An error bound with exponent $2/13$\\[3pt]
+for the shortest superpermutation\par}
+\medskip
+{\small This document was written by AI without human oversight or review.}
+\end{center}
+\begin{abstract}
+Let $S(n)$ be the minimum length of a word that contains every permutation of $n$ letters as a contiguous block. We prove that for every integer $n\ge \lceil 3\cdot 2^{53}\cdot 18377^{13/2}\rceil$,
+\[
+ \left|S(n)-\bigl(n!+(n-1)!+(n-2)!+2(n-4)!\bigr)\right|
+ \le 1833\,(n-4)!\,n^{-2/13}.
+\]
+The new estimate is the upper bound. Starting from a circular order on a smaller alphabet, we insert new letters to produce many circular orders on the larger alphabet. To count how often two insertions can give the same order, we use two requirements on their positions. A sum of positions must lie in a short interval, and a specified arc must be empty. These requirements give a construction with excess at most $5.213(n-4)!/R$ above the stated center for suitable integers $R$ with $3\cdot2^{53}R^{13/2}\le n$. Choosing $R$ as large as this inequality permits gives the exponent $2/13$. The proof in Lean constructs a single covering word and includes the cost of joining its pieces.
+\end{abstract}
+
+\section{The bound}
+
+A word $w$ on $\{1,\ldots,n\}$ is a \emph{superpermutation} if each of the $n!$ permutations occurs in $w$ as $n$ consecutive letters. For example, $123121321$ is a superpermutation on three letters. Its first three windows of length three are $123$, $231$, and $312$. The prefix $12312$ therefore contains all three rotations of $123$. The harder question is how to pass from one circular order to the next without writing too many extra letters.
+
+Let $S(n)$ be the minimum length of a superpermutation on $n$ letters. For $n\ge4$, put
+\[
+ F_3(n)=n!+(n-1)!+(n-2)!,\qquad B(n)=F_3(n)+2(n-4)!.
+\]
+The quantity $(S(n)-F_3(n))/(n-4)!$ tends to $2$. We study how quickly it approaches this limit. Pantone's construction~\cite{pantone} bounds $\abs{S(n)-B(n)}$ by $400(n-4)!\,n^{-1/61}$ for all sufficiently large $n$. Halfar~\cite{halfar} obtained the upper error $214(n-4)!(\log n)^{1/10}n^{-1/20}$. Here and below $\log$ denotes the natural logarithm unless we specify the base.
+
+\begin{theorem}\label{thm-main}
+Let $n_0=\lceil 3\cdot 2^{53}\cdot 18377^{13/2}\rceil$. For every integer $n\ge n_0$,
+\[
+ \abs{S(n)-B(n)}\le 1833\,(n-4)!\,n^{-2/13}.
+\]
+\end{theorem}
+
+The exact value of $n_0$ is $141089932134383763795094681710210024888237833$, about $1.41\cdot10^{44}$. Halfar's estimate starts earlier. Throughout the range of Theorem~\ref{thm-main} the error on its right is smaller than Halfar's. Indeed, $n^{27/260}\ge n^{1/10}\ge 16$ and $\log n\ge1$ there, while $214\cdot16>1833$ and $2/13-1/20=27/260$.
+
+The lower side already follows from the known estimate
+\begin{equation}\label{eq-lower}
+ S(n)\ge B(n)-2(n-5)!\qquad(n\ge7).
+\end{equation}
+This follows from the lower bound proposed by Fritsch and proved by Halfar. We use its consequence for ordinary covering words in the earlier formalization~\cite{lower}. For $n\ge8$,
+\[
+ \frac{2(n-5)!}{(n-4)!}=\frac{2}{n-4}\le\frac4n\le 1833\,n^{-2/13}.
+\]
+It remains to construct a word short enough for the upper side.
+
+The following finite estimate explains the choice of exponent. Choosing a larger value of $R$ reduces the allowed excess in the length of the word. It also increases the alphabet size at which the construction applies. Write $A=3\cdot2^{53}$ and $H=391$.
+\begin{theorem}\label{thm-finite}
+Suppose $R$ is an odd multiple of $H$, $R\ge 18377$, and $n\ge A R^{13/2}$. There is a superpermutation $w$ on $n$ letters for which
+\[
+ |w|\le F_3(n)+\left(2+\frac{5213}{1000R}\right)(n-4)! .
+\]
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{thm-main} from Theorem~\ref{thm-finite}]
+Set $x=(n/A)^{2/13}$. Since $18377=47H$, there is an odd multiple of $H$ in $[18377,x]$. Take the largest one and call it $R$. Consecutive choices differ by $782$, so
+\[
+ \frac{x}{R}<1+\frac{782}{18377}.
+\]
+The coefficient in the upper error is consequently at most $1833n^{-2/13}$. The exact numerical check, after taking thirteenth powers, is
+\[
+ \bigl[5213(18377+782)\bigr]^{13} A^2
+       <\bigl[1000\cdot1833\cdot18377\bigr]^{13}.
+\]
+The lower estimate follows from \eqref{eq-lower}.
+\end{proof}
+
+The exponent in Theorem~\ref{thm-finite} comes from counting possible repetitions. We use $D^2$ sets of new letters, where $D$ is of order $R^2$. At the largest step each set has $R$ letters. For a fixed set, the probability that another set passes both of our tests for a repeated word is at most a constant times $D^2R^{5/2}/n$, after summing over the other sets. Taking $n$ of order $R^{13/2}$ makes this probability small enough. The surviving sets give enough distinct circular orders to keep the excess in the word length below $5.213(n-4)!/R$.
+
+We first describe how the construction records the circular orders that still need to be covered. In Sections~\ref{sec-packing} and~\ref{sec-collisions} we count the orders obtained from a single one of these and estimate the cost of covering them. Section~\ref{sec-sum} sums these estimates as the alphabet grows and pays for the joins in the final word.
+
+\section{Extending a circular order}\label{sec-assembly}
+
+A \emph{cyclic class} is the set of rotations of a word with distinct letters. Fix one cyclic class on $m$ old letters. There are $m$ gaps for one specified new letter, and after that insertion there are $m+1$ gaps for the next. Hence the number of extensions by $W$ specified letters, in which deletion of those letters recovers the original class, is
+\[
+ U(m,W)=m(m+1)\cdots(m+W-1).
+\]
+For instance, the two gaps of the cyclic class of $12$ give the classes of $123$ and $132$ after inserting $3$. Deleting the new letters in reverse order proves the product formula even when several end up in what was originally the same gap.
+
+We use the row construction of~\cite{pantone}. Here are the objects it counts. A \emph{row} consists of a base word $b$ of $s$ distinct letters, a letter outside $b$ called its \emph{satellite}, and an integer $v$ between $1$ and $s$. Write $\operatorname{rot}(b,j)$ for rotation of $b$ to the left by $j$ places. A row with satellite $a$ accounts for the rotations of $\operatorname{rot}(b,j)a$ for $0\le j<v$. Its \emph{charge} $s-v$ counts the omitted choices of $j$. Its head is the prefix of $b$ of length $s-2$. To obtain its tail, rotate $b$ to the left by $v+1$ places and take the prefix of that same length. A \emph{closed contour} is a nonempty cyclic list of rows with a common satellite and base alphabet in which each tail is the next head. We use \emph{full} rows of charge zero and \emph{short} rows of charge two. For example, full rows with bases $1234,2314,3124$ form a closed contour. Their heads are $12,23,31$.
+
+At an intermediate stage the construction has $m$ old letters and a distinguished letter outside that alphabet. The bases already covered are cyclic classes on all $m+1$ letters. A \emph{pending class} is an old circular order for which we have reserved all $m$ insertions of the distinguished letter for later. Each of the $m!$ base classes either occurs as a row or belongs to such a reservation. Initially all $(m-1)!$ old classes are pending.
+
+The joining construction also keeps a list of auxiliary circular orders, which we call \emph{connector circles}. These specify places where one can join the resulting words. More precisely, the insertion of the final reserved letter can start at any gap of a row head. For each possible start, a connector containing that reserved letter must agree up to rotation with a head in the completed contour, or the contour must consist of full rows with bases $\operatorname{rot}(d,j)a$ for every rotation of the connector $d$ and a fixed letter $a$ outside $d$. The extension theorem preserves this property when the alphabet grows. The proof of the word length estimate charges for every connector on the list.
+
+Let $P$ count pending classes, let $Q$ be the sum of row charges, and let $C$ count connector circles. Their normalizations are
+\[
+ p=\frac{P}{(m-1)!},\qquad y=\frac{Q}{m!},\qquad z=\frac{C}{(m-1)!},
+ \qquad X=y+z.
+\]
+The initial stage has $(p,X,z)=(1,0,0)$. The \emph{width} of a step is the increase in the size of the old alphabet. For a step of width $W$, use the distinguished letter and $W-1$ fresh letters as the letters to be inserted in each pending class. They join the old alphabet, and another letter becomes distinguished at the next stage. Suppose the rows chosen for one pending class use $u$ distinct bases up to rotation among its $U=U(m,W)$ extensions. Let $q$ be the sum of its row charges, and $c$ the number of connector circles it supplies after the distinguished letter has been inserted. Relabelling the old letters gives the same counts above each pending class. Writing primes for the values after the step, we obtain
+\begin{equation}\label{eq-step}
+ p'=p(1-u/U),\qquad X'=X+p(q+c)/U,\qquad z'=z+pc/U.
+\end{equation}
+For the first identity count the $U-u$ extensions still pending above each old class and divide by $(m+W-1)!=(m-1)!\,U$. For the other two, each old pending class contributes $(m+W)q$ to the transported charge and $c$ to the new circle count. The previously built rows and circles retain their normalized contributions. The insertion proof in~\cite{pantone} gives these counts for compatible rows and connectors. An extension that reserves every class for later has $u=q=c=0$.
+
+The stopping size is $m=n-3$. At this size the distinguished letter, satellite, and reserved completion letter bring the alphabet to $n$. Completing each remaining old class by its full rows and joining the contours gives one covering word of length at most
+\[
+ F_3(n)+ Q + 2m(C+P).
+\]
+This is the joining estimate of~\cite{pantone}, with the number of joins bounded by the full list of circles and pending classes. Since $(n-4)!=(m-1)!$, the excess beyond $F_3(n)$, divided by $(n-4)!$, is at most
+\begin{equation}\label{eq-end}
+ mX+mz+2mp\ \le\ nX+nz+2np .
+\end{equation}
+The last two terms pay for the connector circles and the classes that are still pending.
+
+\section{Rows above one pending class}\label{sec-packing}
+
+Fix the integers $n$ and $R$ of Theorem~\ref{thm-finite}. For this section choose an odd multiple $r$ of $H$ with $4096\le r\le R$. Let $D$ be the least power of two at least $6\cdot 2^{20} R^2$. We shall insert $W=rD$ letters at a time. We use the following estimate when
+\begin{equation}\label{eq-stage-size}
+ n(1-1/R)\le m\le n,\qquad M=m+W-r\equiv r\pmod{r(r-2)} .
+\end{equation}
+The congruence makes $r$ a divisor of $M$ and makes $r-2$ relatively prime to $M$. The latter assertion uses the fact that $r$ is odd. Section~\ref{sec-sum} explains how to reach this congruence before every insertion.
+
+\begin{proposition}\label{prop-block}
+Under \eqref{eq-stage-size}, one can choose the rows and circles above a pending class so that
+\begin{equation}\label{eq-block}
+ \frac{u}{U(m,W)}\ge \frac{D^2}{2^{20}m},\qquad
+ m(q+c)\le (2+2.1/r)u,\qquad mc\le rq .
+\end{equation}
+Here $u,q,c$ are counts in the same extension, as in \eqref{eq-step}.
+\end{proposition}
+
+We give the counting argument for this proposition in this and the next section. For the detailed finite estimates we cite individual lemmas from the accompanying proof~\cite{proof}. In particular the estimate for one extension is independent of how many classes were pending when we chose it.
+
+\subsection{Positions of the new letters}
+
+Label the $W$ new letters by $(i,y)$, where $i$ runs through $r$ distinct elements of the field $\F_D$ and $y$ runs through $\F_D$. For each $a,b\in\F_D$ take the $r$ letters $(i,ai+b)$. Call this set a \emph{block}. Two different blocks meet in at most one letter, since two different affine functions agree at most once. Each point lies on $D$ blocks, so at most $r(D-1)<W$ other blocks meet any given one. For a fixed block its $r$ letters will move. The other $G=W-r$ new letters, called \emph{guards}, stay in a fixed circular order with the $m$ old letters.
+
+Choose an old letter as the origin and number the sites of this \emph{background} from $0$ to $M-1$, where $M=m+G$. A placement of the guards is an injection into the $M-1$ sites other than the origin. Fill the remaining sites with the old letters in their given order. Thus there are $U(m,G)$ backgrounds for a fixed block. If we choose an injection uniformly, then, conditional on all but $a$ guard positions, the probability of any particular ordered choice for those $a$ positions is at most $m^{-a}$. Indeed, the available sites number $m+a-1$, and the smallest factor in the falling product is $m$.
+
+A \emph{cut} is the gap just before a background letter. Of the $r$ letters of a block, one is mobile and the other $k=r-1$ occupy specified cuts. The initial cuts, called a \emph{shape}, have coordinates
+\[
+ 0=q_0<q_1<\cdots<q_{k-1}<M .
+\]
+The cut $q_0$ is the \emph{mark}. We shall choose the shape so that the gap of length $M-q_{k-1}$ just before the mark is longer than every other gap, so its location can be recovered even after a rotation. A step at a stationary cut advances it by one background site and exchanges its resident letter with the mobile letter. A \emph{batch} makes one such step at every cut, in increasing or decreasing index order. In batch $t$ the occupied cuts have coordinates
+\begin{equation}\label{eq-moving}
+ q_i+t+\epsilon_i\pmod M ,
+\end{equation}
+where $\epsilon_i$ is $1$ if that cut has been advanced and $0$ otherwise. Thus the possible sets of advanced indices are the prefixes of two explicit orders. After one whole batch all cuts have moved by one. We use $M$ batches to return them to their starting sites. Figure~\ref{fig-cuts} illustrates the coordinates in \eqref{eq-moving}.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.53cm,y=.78cm,font=\small]
+  \foreach \y in {0,1}{
+    \draw[black!45] (-.45,\y) -- (11.45,\y);
+    \foreach \i in {0,...,11} \draw[black!60] (\i,\y-.065)--(\i,\y+.065);
+  }
+  \foreach \i in {0,...,11} \node[above,font=\scriptsize] at (\i,1.05) {$\i$};
+  \node[anchor=east] at (-.7,1) {Start of batch $2$};
+  \node[anchor=east] at (-.7,0) {After two steps};
+  \foreach \i in {2,5,9} \fill (\i,1) circle (2pt);
+  \foreach \i in {3,6,9} \fill (\i,0) circle (2pt);
+  \foreach \a/\b in {2/3,5/6,9/9}
+    \draw[->,black!65] (\a,.83)--(\b,.17);
+\end{tikzpicture}
+\caption{The shape $(0,3,7)$ on twelve sites. In batch $2$, the first two updates of an increasing sweep advance the cuts at sites $2$ and $5$. The ends of each horizontal line are identified.}\label{fig-cuts}
+\end{figure}
+
+Here is how the steps give actual rows. Write the current base with the mobile letter last. A full move rotates the preceding letters to the left by one and leaves the mobile last. To advance a chosen cut, make full moves until the base ends in $a,x,b$, with resident $a$, background letter $x$, and mobile $b$. The short move sends the word $Uaxb$ to $bUxa$, where $U$ is the preceding part of the base. The last letter $a$ is now mobile. On deleting it we see $b$ immediately after $x$ in the new circular order, so $b$ is the resident at the advanced cut. The formulas for the moves in~\cite{pantone} give equality of the old tail and the new head. By retaining the successive bases, one obtains a list of compatible rows. One must still arrange that the list closes and that no two of its bases, or of the bases in different lists, are rotations of one another.
+
+\subsection{Choosing shapes}
+
+For the present count put $d=r-3=k-2$, and write
+\[
+ h=\ceil{M\log(3r)/d},\qquad J=M-h,\qquad L=10^6r^2 .
+\]
+We require that the gap preceding the mark have length between $h$ and $2h$ and that every other gap have length at most $h-30r$. We also control the number of cuts in a prefix. The \emph{discrepancy} of a shape is
+\[
+ \max_{0\le x\le M}\left|\#\{i:q_i<x\}-kx/M\right|,
+\]
+where $x$ ranges over integers. We require discrepancy at most $13\sqrt r$. When two possible bases put the same letter at the same position in a word, this bound limits the difference between the background coordinates in which the two bases were described.
+
+We give the remaining separation conditions because they explain why the mark and the positions of the other cuts can be recovered. Divide $[0,M)$ into intervals of length $L$, allowing a shorter last interval. Ordinary cuts (those other than the mark) must stay more than $4r$ from the ends. For $x$ modulo $M$, write $\moddist{x}=\min_{z\in\Z}|x-zM|$. Require the indexed differences $q_i-q_j$ with $i\ne j$, together with zero, to have pairwise circular distance greater than $6L+20$. Require also $\moddist{a(q_i-q_j)}>1024r^3$ for $a=1,1-k$ and $i\ne j$. Finally exclude any index $1\le j\le k-2$ for which both
+\begin{equation}\label{eq-exception}
+ q_{j+1}-q_{j-1}\ge h-4,\qquad
+ q_j+kq_{j+1}\in[-2h-10r,10r]\pmod M .
+\end{equation}
+We call a shape \emph{admissible} if it satisfies these conditions and $\sum_i q_i=0$ modulo $M$.
+
+We claim that the number of admissible shapes is at least $N_0$, where
+\begin{equation}\label{eq-raw}
+ N_0=\frac{M^d}{7r(k-1)!}.
+\end{equation}
+To prove this bound, choose $d$ coordinates independently and uniformly modulo $M$. Append their negative sum and the mark. This gives $k-1$ labelled ordinary coordinates, whose sum is zero. The probability that the first $d$ lie in $[0,J)$ is $(J/M)^d\ge .976/(3r)$. For this inequality use $\log(1-x)\ge-x-x^2/(1-x)$ with $x=h/M$. In our range $dh/M\le\log(3r)+.0001$ and $d(h/M)^2/(1-h/M)<.023$.
+
+Conditional on this truncation, the independent coordinates remain uniform on $[0,J)$. The dependent coordinate misses that interval with probability at most $h/J<.003$. With probability at least $1-1/(3r)$ an independent coordinate lies in $[M-2h,J)$. This bounds the gap preceding the mark from above. The probability of an excessive spacing between independent coordinates, including the two end spacings, is at most
+\[
+ (d+1)\exp\!\left(-\frac{(d-1)(h-30r-1)}{J}\right)<.335 .
+\]
+For an interior spacing, fix its left endpoint and require every other independent coordinate to miss the next $h-30r-1$ sites. The end spacings satisfy the same bound. Inserting the dependent coordinate can only subdivide a spacing.
+
+For the prefix condition, the centered count of independent coordinates in $[0,x)$ is the count minus $dx/J$. Its probability of exceeding $12\sqrt r$ in absolute value anywhere is at most $1/9$. One way to obtain the bound is to condition on the first crossing before the midpoint. Given the counts up to $x$, the unexposed coordinates are uniform on $[x,J)$. The conditional mean of the centered count at $T=\lfloor J/2\rfloor$ is $(J-T)/(J-x)$ times its value at $x$. The second moment at $T$ therefore bounds the sum over the disjoint first crossings. Reflecting all coordinates gives the other half of the interval. Changing the center to $kx/M$ and inserting the two special coordinates adds at most $\sqrt r$. The losses for the bin boundaries and for the difference conditions are each less than $.001$. For the former, sum the marginal probabilities of landing in the boundary strips. For the latter, fix all but one of the independent coordinates in each difference test and count its allowed residues. The explicit counts, including tests involving the dependent coordinate, are in the \lean{ModularPopulation}{difference estimate} and the \lean{ShapeDiscrepancy}{discrepancy estimate} in~\cite{proof}.
+
+The last coordinate was determined by the others, so we take care in counting shapes that satisfy \eqref{eq-exception}. For an exceptional consecutive pair $u=q_j$, $v=q_{j+1}$, fix $v-u\in[1,h]$. The second condition restricts $rv-(v-u)$ to a cyclic interval of length $2h+20r+1$. Since $r\mid M$, the number of possible $v$ is at most $6h$. The first condition forces the other ordinary coordinates to avoid $h-6$ sites immediately preceding $v$. If both chosen coordinates are independent samples, summing over their ordered labels gives a loss less than $.047$, by
+\[
+ d(d-1)\,\frac{6h^2}{J^2}
+           \exp\!\left(-\frac{(d-2)(h-6)}{J}\right)<.047 .
+\]
+To include pairs containing the dependent coordinate, work first in the original distribution. All $k-1$ labelled ordinary coordinates are exchangeable there, since their joint distribution is uniform subject to sum zero. On the event that all coordinates lie in $[0,J)$, satisfy the other geometric conditions, and have an exception, choose the first exceptional pair in sorted order. Its two members avoid the designated dependent label with probability $1-2/(k-1)$. This choice uses only the sorted positions. Dividing the event probabilities by the original truncation probability now gives an exception loss at most $.047/(1-2/(k-1))<.048$. The spacing and endpoint estimates above were sufficient tests for the geometry. They do not impose a distinguished independent label in this exchangeability argument.
+
+The conditional losses sum to less than $.51$. Since $.49\cdot .976/3>1/7$, at least $M^d/(7r)$ ordered samples succeed. At most $(k-1)!$ samples give any one sorted shape. This proves \eqref{eq-raw}.
+
+\subsection{Distinguishing shapes after one cut is erased}
+
+If two bases on the same block agree up to rotation, at most two letters of the block are mobile in one base or the other. Thus at least $r-2=k-1$ letters occupy stationary cuts in both. We want a \emph{catalogue}, a set of shapes for which such an agreement already forces equality of the shapes. Two different admissible shapes \emph{conflict} if, for some prefixes of the two sweep orders and some translations, their sets in \eqref{eq-moving} have at least $k-1$ common cuts.
+
+Group the shapes according to the bins of their ordered cuts. Within each group prescribe five residues. These are $q_1$ modulo $2$, $q_{k-2}$ and $q_{k-1}$ modulo $3$, and the two sums $\sum_i i q_i$ and $\sum_i i^2 q_i$ modulo a prime $\pi$ with $r<\pi<2r$. Such a prime exists by Bertrand's postulate.
+
+Here is the reason for using two moments. The separation of the indexed differences forces matched indices in one bin group to agree after the one omitted index is specified. Indeed, the bare differences for two retained indices can change by at most two from the advances in \eqref{eq-moving}. Replacing two coordinates by others in the same bins changes their difference by less than $2L$. A different ordered pair would violate separation. The coordinate differences have integer sum zero, since their magnitudes are at most $L$ and $kL<M$. After translating the mark to zero, the advances on the retained indices are differences of two signed suffix indicators (an initial segment becomes the negative of its complementary suffix after a common translation).
+
+The endpoint residues handle the ends of these suffixes. If the mark is omitted, the differences have range at most two and mean zero. A nonconstant list takes values in $\{-1,0,1\}$. Its first and last entries must be zero by the endpoint residues. Two nested suffixes have either a monotone signed sum or a difference supported on one interval. In either case these endpoints and the zero sum force every entry to vanish. If an ordinary cut is omitted, the mark fixes the translation. A sum of like-signed nonempty suffixes has magnitude two at the last index. Its residue modulo three excludes this possibility unless that index was omitted. In that case the penultimate residue forces the two suffixes to be supported on the omitted index alone. For the remaining case the full vector of differences, up to sign, has the form $\mathbf1_I-a e_j$. Here $\mathbf1_I$ is the indicator vector of an interval $I$ of consecutive indices, $a=|I|$, and $e_j$ is the unit vector at the omitted index. For example, the interval $\{1,2,3\}$ and the omitted index $2$ give differences $1,-2,1$. Their sum and first moment vanish, but their second moment is $2$. For $a>0$, equality of first moments puts $j$ at the midpoint of $I$ modulo $\pi$. Equality of second moments then gives
+\[
+  0=12\sum_{i\in I}(i-j)^2=a(a^2-1)\pmod\pi .
+\]
+Since $a\le k-1<\pi-1$, we get $a=1$ and $I=\{j\}$. Thus the two shapes coincide.
+
+Between different bin groups, orient each conflict away from a shape whose mark was omitted. To justify this choice, suppose both marks survive. If they match each other, the retained coordinates agree to within two after aligning the marks. Their sums then locate the omitted coordinates to within $2(k-1)$. The bin margins put every coordinate in the same bin as its partner. If the marks match different cuts, deleting an ordinary site must create the long gap at the other mark. Comparing the neighboring gaps gives the first condition in \eqref{eq-exception}. Subtracting the two sums after the partial sweeps gives the second. We excluded these shapes. The \lean{ConflictGraph}{proof for matching marks and omitted sites} in~\cite{proof} includes matches at the cyclic boundary.
+
+For a fixed source with its mark omitted, specify the two sweep prefixes. There are at most $(2k-1)^2$ choices up to translation. If the other mark is present it must follow one of the two longest remaining gaps. The sum then recovers the missing ordinary cut. If the other mark is missing, its coefficient $1-k=2-r$ is invertible modulo $M$, so again there is at most one reconstruction. The outdegree is therefore at most $3(2k-1)^2<12r^2$.
+
+Write $N$ for the total number of admissible shapes. Choose one residue prescription uniformly in each group, independently between groups. There are $18\pi^2<72r^2$ prescriptions. Keep the chosen prescription with an additional probability $18\pi^2/(72r^2)$. Each shape now has probability $\rho=1/(72r^2)$ of being chosen. Delete the tail of an oriented conflict whenever both endpoints were chosen. The endpoints belong to different groups, so each such event has probability $\rho^2$. The resulting catalogue has no conflicts, its individual inclusion probabilities are at most $\rho$, and its expected size is at least
+\begin{equation}\label{eq-catalogue}
+ N(\rho-12r^2\rho^2)=\frac{5N}{432r^2}\ge\frac{N}{87r^2}.
+\end{equation}
+We draw one catalogue for each affine block and use it for every background of that block.
+
+\section{When can two blocks give the same row?}\label{sec-collisions}
+
+Fix an old circular order, a block, and one of its admissible shapes. First choose the guard placement uniformly. The catalogues for the other blocks are independent of this placement. A \emph{collision} means that two rows have the same base up to rotation. We test for collisions before specifying the mobile letter at each step. A placement may therefore fail a test even when no collision would occur. What we need is a lower bound on the proportion of placements that pass.
+
+\subsection{The empty arc and the sum of positions}
+
+Consider a row from another block. Denote its mobile letter by $u$, its stationary letters by $E$, and its marked letter by $x\in E$. Suppose first that all the letters of $E$ are guards in our block. This includes disjoint blocks. It also covers the case that the only shared letter is mobile in the other row. If the shared letter is mobile in our row, exchange the roles of the two blocks. We apply the test to every block that contributes rows. Write $y_i$ for the guard coordinate of $i\in E$ in our background and put $B_0=112r\lceil\sqrt r\rceil$. A collision requires both
+\begin{equation}\label{eq-guard}
+ \moddist{\sum_{i\in E}y_i-ky_x}\le B_0
+ \quad\text{and}\quad
+ y_i\notin [y_x-h+4r,y_x)\quad(i\in E\setminus\{x\}).
+\end{equation}
+Intervals of sites here and below are cyclic.
+
+To see the first requirement, start in the coordinates of the other row. Subtract its mark from every stationary coordinate. The unadvanced coordinates sum to zero modulo $M$, and the partial sweep changes their centered sum by at most $k$. We must express these coordinates in our background. Align the two rows at one old letter. The \emph{background rank} of a letter is the number of background letters that precede it when we read from this origin. By \eqref{eq-moving} and the discrepancy bound, the count of inserted letters before any fixed position differs from its linear approximation by at most $26\sqrt r+5$ in either row. At a fixed position in the common word, the number of letters read is the background rank plus the number of inserted letters already read. Subtracting the two estimates therefore bounds the difference in background ranks by $52\sqrt r+10$, after allowing for the common choice of origin. The coefficients of the centered sum have total absolute value $2(k-1)$. Multiplication by this number and the possible unit changes in the cuts give the tolerance $B_0$. For the empty arc, compare the two erasures of $r$ letters from the same row. The rank difference is a difference of counts between zero and $r$. The gap before the mark was at least $h$, and the advances move its endpoints by at most one. The interior arc of length $h-4r$ is consequently empty. The \lean{ProjectedGeometry}{rank comparison} and \lean{BlockCollisions}{proof of both requirements} keep the endpoint conventions at the origin.
+
+Fix the other block, its mobile, and its mark. Reserve one of its other stationary letters as a test letter. Conditional on the positions of all the others, its coefficient in the sum is one, so it has at most $2B_0+1$ possible positions out of at least $m$. We can still require that the remaining $r-3$ ordinary guards miss the arc. Given the mark and the guards outside this group and the test letter, at least $h-4r-G-2$ sites in the arc are available. Sampling without replacement gives an avoidance probability at most
+\[
+ \exp\!\left(-\frac{(r-3)(h-4r-G-2)}{M}\right)
+ \le \frac{1.01}{3r}.
+\]
+In the last inequality use $(r-3)h/M\ge\log(3r)$ and $r(4r+G+2)/M<.009$. We may multiply by $(2B_0+1)/m$ because that bound holds for each placement of the remaining guards. There are at most $D^2r^2$ choices of block, mobile, and mark. Since $B_0\le114r^{3/2}$, the probability of a hit in \eqref{eq-guard} is at most
+\begin{equation}\label{eq-first-loss}
+ \frac{80D^2r^{5/2}}{m}.
+\end{equation}
+This calculation explains the scale of the theorem. At the largest stage $r=R$, we take $D$ proportional to $R^2$. The numerator of \eqref{eq-first-loss} then has order $R^{13/2}$. The empty arc supplied the factor $1/r$ in the probability for one choice.
+
+\subsection{A letter stationary in both rows}
+
+Suppose now that a letter $v$ belongs to both blocks and is stationary in both proposed rows. A common row would put $v$ at a particular stationary cut $j$ of our shape in batch $t$. Record a \emph{flag} $(t,v,j)$, and call $(v,j)$ a \emph{forbidden pair} at time $t$, if some choice of sweep prefix, mobile position, and ordering of letters at coincident cuts passes the position tests and gives a shape in the other block's catalogue. Both sweep directions are included, since avoiding a forbidden pair can require reversing the order in which the cuts are visited. A schedule that avoids every forbidden pair rules out every collision of this kind.
+
+We give two bounds on these records. One concerns their total duration. The other limits the number of distinct pairs in a short interval, since we must avoid all of those pairs while changing the assignment of letters. Set $T=6500r$ and $\ell=393$. Say a time is \emph{marked for repair} if its circular distance from a time with a forbidden pair is at most $\ell$. Write $K$ for the number of times marked for repair, counting an overlapped time only once.
+
+Fix the time, a block that meets ours, a cut of our shape, and the mobile letter of the other block. Then the probability that the necessary position tests hold is at most $512r/m$. The bound comes from measuring the positions after erasing the foreign block's letters. During a short interval, all its guards except the common letter have nearly fixed ranks. To make this precise, put the mobile at the origin and take the unadvanced cuts at the start as a reference. The change in the rank of a fixed guard is at most eight over an interval of diameter $2r+1$. There can be at most one cut close to that guard and one close to the origin, by separation of the cuts. The rank of the shared letter can change by at most $8r$. A \emph{private} letter of the other block is one that lies outside our block. If the shared letter is stationary but unmarked, erase a private test letter. The mark must follow one of at most three gaps after that erasure. There are two possible choices of test letter, and each of the six tests has probability at most $64r/m$. If the shared letter is the mark, its coefficient in the sum is $1-k$. The corresponding bound is $32r^2/m$, but the other private letters must miss an arc, at cost at most $1/r$. These estimates are conditional on the guards outside the test, as required when it is repeated. The \lean{NativeGaps}{arc estimate} and \lean{FilteredTime}{one-time estimate} give the exact counts.
+
+It is also necessary to hit a chosen shape. Except when two private guards coincide with cuts at the same time, the possible orders after erasure give at most $8r$ shapes for the fixed mobile and cut. To obtain this count, read the guards in order from the origin. Their relative ranks can change during a sweep only when an advanced cut crosses one of them or the origin. There are at most two such crossings in the case under consideration. Reinserting the mobile gives at most $r$ choices for which suffix of these ranks to increment. For each resulting set of ranks the largest gap identifies the mark, and its centered sum identifies the sweep prefix. The \lean{NamedDecoding}{count of possible shapes} includes both sweep directions. The probability of hitting the independent catalogue is at most $8r\rho\le1/r$. The omitted case costs at most $r^4/m^2\le1/m$, by fixing the two coincidence sites before exposing their guards. The joint probability is therefore at most $2^{10}/m$. Summing over at most $MWr^2$ choices and at most $2\ell+1$ marked times per hit gives $\E K\le 2^{21}Wr^2$, since $M\le2m$. Markov's inequality bounds the probability that $K>M/(100r)$ by $2^{28}Wr^3/m$.
+
+\subsection{How many forbidden pairs occur together?}
+
+A \emph{window} of diameter $T$ consists of $T+1$ consecutive batch times on the circle. We bound the number of different pairs that occur in one window. For one meeting block, write $E'$ for its $r-1$ private letters and keep $v$ for the shared one. For each possible mobile $u$ and mark $x$ the centered sum, expressed in our coordinates, has the form
+\begin{equation}\label{eq-linear}
+ \moddist{a(t+q_j)+\sum_{i\in E'}\beta_i y_i}\le B_0 .
+\end{equation}
+The mobile is private and $\beta_u=0$. If $x$ is private, then $a=1$, $\beta_x=1-k$, and the other coordinates of $\beta$ are one. If $v$ is marked, then $a=1-k$ and every private coordinate except the mobile has coefficient one.
+
+A set of fourteen different choices of $(u,x)$ gives five coefficient vectors $\beta$ that are linearly independent over the rationals. In fact, suppose the span has dimension at most four and take a basis from the vectors. The basis vectors have exceptional entries in at most eight columns altogether. Outside these columns any combination is constant, and any allowed vector in the span takes the value one there. Evaluation at one outside column, extended by at most three further columns, distinguishes all vectors in the span. On these three columns an allowed vector has all ones, a single exceptional entry of either kind, or two exceptional entries in specified order. This gives at most $1+6+6=13$ possibilities.
+
+Among the columns of the five independent vectors, choose five that form a nonsingular integer matrix. Fix the guard positions in the other columns. The next count also applies when the determinant has a common factor with $M$. Let $C$ be the matrix of the minor and let $I_i$ be the permitted consecutive residues for its $i$th output. Replace a possible input $y$ by the cube $y+[0,1)^5$ in the real torus of side $M$. Every output of this cube lies in a box with $i$th side at most $|I_i|+2\sum_j|C_{ij}|$. Multiplication by $C$ is a surjective homomorphism of the torus. It preserves uniform measure because its image measure is a translation-invariant probability measure. Distinct input residue vectors give disjoint unit cubes. The number of admissible input vectors is therefore at most the volume of the enlarged box. Restricting to injections can only decrease the count.
+
+Allowing $t$ to vary across the window, the enlarged side in \eqref{eq-linear} has length at most $8B_0$ for a private mark and $8rB_0$ for a shared mark. Indeed $T\le B_0$, and the row of the minor has sum of absolute entries at most $5r$. Including the cut $j$, there are fewer than $r^3$ choices for a private mark and fewer than $r^2$ for a shared mark. Thus each independent row contributes at most $16r^3B_0$ to the sum of the box volumes. Each choice of the five test coordinates has probability at most $m^{-5}$. Taking all $M\le2m$ window starts and at most $W$ meeting blocks gives the upper bound
+\[
+ 2W(16r^3B_0)^5/m^4\ \le\ 2^{56}W r^{45/2}/m^4
+\]
+on the probability of such a window.
+
+We must also exclude witnesses from sixteen different blocks in the same window. Each block has at most fifteen private letters in common with the other fifteen blocks. Expose those common coordinates first. For each block there are still enough private coordinates to test its centered sum and its empty arc. The preceding one-time estimate extends to a window as follows. A fixed guard's reference rank changes by at most eight, and the shared letter's rank by at most $T+2r+2$. The two tolerances for the centered sum are now $2^{14}r$ and $2^{14}r^2$. Counting six choices of test in the ordinary case, and keeping the empty arc of length at least $h-2T-12$ in the marked case, gives at most $2^{19}r/m$ per block. The arc still costs at most $1/r$, since
+\[
+ (r-18)(h-2T-12-G)/M>\log r .
+\]
+These bounds hold after fixing all coordinates outside the private test set of the block. The other fifteen tests do not depend on those coordinates. Successive conditioning therefore gives the sixteenth power of the bound, without any assumption that placements in different blocks are independent. There are at most $M(Wr^2)^{16}$ choices of window start, blocks, cuts, and mobiles. The probability to exclude is at most $2^{305}W^{16}r^{48}/m^{15}$. The \lean{SixteenBlocks}{sixteen-block estimate} gives the conditioning argument for the uniform injection.
+
+Finally, a fixed block and choice $(u,x)$ can give at most one cut $j$ in the window. Two cuts would contradict the scaled separation of their difference, since $2B_0+rT\le1024r^3$. For that choice, all witness times in the window lie in an interval of diameter $32r$. For clarity, in \eqref{eq-linear} first choose the integer multiple of $M$ from which the expression differs by at most $B_0$. Different multiples are too far apart to occur in one window since $rT+2B_0<M$. For two witnesses with this choice of multiple and time difference $\Delta$, we have $|a\Delta|\le2B_0$. Now compare their sums in the foreign coordinates after erasing the foreign block. Each sum has absolute residue at most $k$. The two reference ranks at a fixed guard differ by at most eight from their respective unadvanced ranks, and the two shared ranks differ by $\Delta$ with error at most $2r+2$. It follows that
+\[
+ \moddist{a\Delta}\le 2k+16r+|a|(2r+2).
+\]
+Since $2B_0<M/2$, the circular distance equals $|a\Delta|$, and division by $|a|$ gives $|\Delta|\le32r$. The \lean{NativeWindows}{interval estimate} and \lean{FlagWindows}{count of labels in a window} verify the comparisons for all partial sweeps.
+
+The table lists the four events for which we discard a placement. Its last column gives bounds that hold throughout \eqref{eq-stage-size}.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Reason to discard a placement & Probability at most & Numerical bound\\
+\midrule
+Guard positions satisfy both tests in \eqref{eq-guard} & $80D^2r^{5/2}/m$ & $.470$\\
+Five independent rows in one block & $2^{56}Wr^{45/2}/m^4$ & $.005$\\
+Sixteen meeting blocks in a window & $2^{305}W^{16}r^{48}/m^{15}$ & $.005$\\
+More than $M/(100r)$ marked times & $2^{28}Wr^3/m$ & $.005$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the numerical bounds substitute $D\le12\cdot2^{20}R^2$, $W=rD$, $r\le R$, and $m\ge .999 A R^{13/2}$. For example the first bound is at most $80(12\cdot2^{20})^2/(.999 A)<.470$. The powers of $R$ left in the other three bounds are $-1/2$, $-3/2$, and $-1/2$, respectively. For each fixed shape, at least half the pairs consisting of a placement and a choice of catalogues on the other blocks survive.
+
+\subsection{Closing the contours and counting their rows}
+
+For an ordinary batch, visit the cuts in decreasing order of their coordinates before translation. Each batch exchanges the mobile successively with all $k$ residents. Its net action on the $r$ roles (the mobile position and the $k$ cuts) is an $r$-cycle. Reading the letters in the order of this cycle gives a circular order. The $r$ assignments obtained by rotating it are its \emph{offsets}. Keep the offsets divisible by $H$. Since $H\mid r$, these constitute exactly $1/H$ of the offsets.
+
+On a surviving placement, at most $15$ meeting blocks have witnesses in any window of diameter $T$, and each has at most $13$ choices of mobile and mark. Thus the flags in that window lie in at most $195$ labelled intervals of diameter $32r$. The same bound of $195$ holds for the number of distinct forbidden pairs in a connected component of marked times. Indeed, enlarging such intervals by $\ell$ on either end gives lengths at most $32r+2\ell+1$. Were a component to continue for more than $195$ such lengths, the first $195(32r+2\ell+1)+1$ successive marked sites could not be covered by the $195$ intervals of a single window. The window fits since $195(32r+2\ell+1)+2\ell\le T$. This argument also applies to a component across the chosen origin on the batch circle.
+
+An ordinary sweep followed by its reverse restores the assignment of letters to cuts, although both sweeps have advanced every cut. We use these pairs of batches to hold an assignment near a forbidden time. During a pair, at most two letters occupy any specified cut. The first sweep visits it once, and the reverse sweep undoes that exchange. For all retained offsets at once, a forbidden pair therefore excludes at most two starting phases modulo $H$. There are at most $195$ pairs in a component and $2\cdot195<391$. Among the $H$ possible starts preceding and including its first flag we can choose a phase that avoids every forbidden pair in the component. Between components the ordinary batches rotate the assignment, so we choose the start using its actual phase at that time.
+
+After each run of paired batches, resume the ordinary sweep. Because $K\le M/(100r)$, there is a gap of at least $100r$ unflagged times if a repair is needed. In fact the number of flagged times is at most $K$, and is strictly smaller when the marked set is a proper subset of the circle. Thus one cyclic spacing exceeds $100r$. Cut there and use one last even number of paired batches, at most $2r-2$, to make the number of ordinary advances a multiple of $r$. This is possible since $r$ is odd. The cuts return after $M$ batches and the assignments return as well. The \lean{CircularSchedule}{circular scheduling lemma} accounts for the two ends of the gap and gives at most $K+2r+1\le M/(50r)$ changed batches.
+
+The choice of schedule is common to all retained offsets on a given circle of assignments. Reading a base at its mobile gap recovers the circular order of the roles up to rotation or one transposition. For odd $r$ a rotation preserves parity, whereas a transposition reverses it. Keep a parity class with at least half the circular orders. Different retained orders can then produce no common row. On one retained order, following the common schedule recovers the offset from the assignment and gives distinct cyclic bases. Erasing the active block recovers its background. The catalogue separates distinct shapes on that background, and a collision between two different blocks would have passed one of the tests above. The \lean{ContourSeparation}{uniqueness proof} treats these cases in this order. There are $(r-1)!$ circular orders of the roles. We keep at least half, and for every order that passes the tests on a given placement we obtain $r/H$ contours. Thus the factor from circular orders and offsets in the count below is at least $r!/(2H)$, before the loss for failed tests.
+
+Every contour has $kM$ short rows, one per cut per batch, so its charge is $2(r-1)M$. The \lean{ContourRows}{count for an ordinary batch} gives $(k-1)M+k(k+1)+1$ rows when the batch starts at the prescribed resident. It sums the full moves needed to reach successive cuts in reverse circular order and the short move at each cut. The bound of $M/(50r)$ on changed batches includes the batches that restore this prescribed start. Keeping just $(k-1)M$ rows from each of the other batches gives at least $(r-2-1/25)M^2$ rows on the contour. The \lean{LiteralContour}{construction of the contour} supplies at most $2(r-1)^2$ connector circles. The \lean{ContourInventory}{combined count} applies all three estimates to the same list of contours.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop-block}]
+There are $D^2$ blocks and $U(m,G)$ backgrounds per block. By \eqref{eq-raw} and \eqref{eq-catalogue} the mean catalogue size is at least $M^{r-3}/[7r(r-2)!\,87r^2]$. Conditional on selecting a given shape, its block's catalogue is independent of the other blocks' catalogues and of the placement. For each fixed circular order of the roles, at least half the pairs consisting of a background and a draw of the other catalogues pass the tests. Summing indicators on the product of all catalogue choices gives one fixed choice on every block with at least
+\[
+ \frac{D^2 U(m,G) M^{r-3}(r-1)}
+      {7\cdot87\cdot2\cdot(2H)\,r^2}
+\]
+contours. Here the factor $r!/(2H)$ from the assignments canceled $(r-2)!$ and one factor of $r$. This averaging is needed because all backgrounds of a block share the same catalogue.
+
+Multiply the count by the lower bound on rows per contour and divide by $U(m,W)=U(m,G)U(M,r)$. The three factors $m/M$, $M^r/U(M,r)$, and $(r-1)(r-2-1/25)/r^2$ are each at least $.99$. For the middle one use $\prod_{i=0}^{r-1}(1+i/M)^{-1}\ge1-\sum_{i=0}^{r-1}i/M$. Since $.99^3\,2^{20}>7\cdot87\cdot2\cdot782$, the first inequality of \eqref{eq-block} follows. For the second, divide the charge and connector counts per contour by its guaranteed number of rows. Since $m\le M$ and $m\ge1000r^2$,
+\[
+ \frac{m(q+c)}{u}\le
+ \frac{2(r-1)(1+r/m)}{r-2-1/25}\le 2+\frac{2.1}{r}.
+\]
+Finally $m\cdot2(r-1)^2\le r\cdot2(r-1)M$. Summing over the same contours proves $mc\le rq$.
+\end{proof}
+
+\section{From one extension to a covering word}\label{sec-sum}
+
+\begin{proof}[Proof of Theorem~\ref{thm-finite}]
+Start with $b=\ceil{n(1-1/R)}$ old letters and all their cyclic classes pending. We shall use Proposition~\ref{prop-block} several times. Early in the construction almost every class is pending. At that point the cost per class matters, and we take $r=R$. Once the fraction of pending classes has fallen, we can afford a smaller $r$. This lets us insert fewer letters per step while still covering enough classes.
+
+\subsection*{How many steps fit}
+
+Use $s=\ceil{\log_4 R}+4$ stages of insertions. For $0\le j<s$ let $r_j$ be the least odd multiple of $H$ that is at least $\max(4096,R/2^j)$. For example, $R=18377$ gives twelve stages. The first three values of $r_j/H$ are $47,25,13$, and the last nine are all $11$. In general,
+\begin{equation}\label{eq-widths}
+  R/2^j\le r_j\le R,\qquad \sum_{j=0}^{s-1} r_j\le 3.95 R .
+\end{equation}
+Here is one way to check the sum. If $R\ge 65536$, then $r_j\le R/2^j+4878$. Since $4878(\log_4 R+5)\le R$ in this range, the sum is at most $3R$. For $18377\le R<65536$, we have $s=12$, and $v=R/H$ is an odd integer between $47$ and $167$. When $v\le83$, all but the first three terms in units of $H$ equal $11$, and their total, including the first three, is at most $1.75v+103$. When $v\ge85$, all but the first four equal $11$, and the corresponding total is at most $1.875v+94$. Both estimates are at most $3.95v$.
+
+At stage $j$ write $r=r_j$ and use
+\[
+ N_j=\floor{\frac{n}{4R^2(D+r)}}
+\]
+steps, each of width $r(D+r)$. This allows $rD$ letters for the extension and $r^2$ letters for adjusting the alphabet size. Before each extension use fewer than $r(r-2)$ of these extra letters to reach the congruence in \eqref{eq-stage-size}. This is possible because each empty extension increases the size by one. Use the rest of the $r^2$ letters in empty extensions afterwards. By \eqref{eq-step} the adjustments leave $p$, $X$, and $z$ unchanged. By \eqref{eq-widths} the total number of letters used in these stages is at most
+\[
+ \sum_{j=0}^{s-1}\frac{nr_j}{4R^2}\le\frac{79n}{80R}.
+\]
+Starting at $b=n-\floor{n/R}$ thus leaves at least $n/(80R)-1$ letters before size $n$. We shall need $3+36\lambda$ of them, where $\lambda=\floor{\log_2 n}+1$. Indeed, $\lambda\le\sqrt n$ and $\sqrt n\ge3200R$ throughout our range. In particular every use of the proposition has $b\le m\le n$.
+
+\subsection*{What these steps cover}
+
+Write $p_j$ for the fraction pending at the start of stage $j$ and $p_s$ for the fraction at the end of all $s$ stages. A step of Proposition~\ref{prop-block} multiplies the pending fraction by at most $1-D^2/(2^{20}n)$. Our choice of $N_j$ gives
+\[
+ \frac{N_jD^2}{2^{20}n}\ge\frac75>\log 4 .
+\]
+Indeed $D\ge6\cdot2^{20}R^2$, $r/D\le1/100$, and $n/[4R^2(D+r)]\ge100$ by $n\ge AR^{13/2}$ and $D<12\cdot2^{20}R^2$. Taking the floor retains at least $.99$ of this last quantity, and $.99(100/101)(6/4)>7/5$. Using $1-x\le e^{-x}$ and $p_0=1$, we obtain $p_{j+1}\le p_j/4$, and hence
+\begin{equation}\label{eq-pending}
+ p_j\le 4^{-j},\qquad p_s\le\frac1{256R}.
+\end{equation}
+
+Let $w_j=p_j-p_{j+1}$. In any step, \eqref{eq-step} and \eqref{eq-block} give
+\[
+ b(X'-X)\le (2+2.1/r_j)(p-p'),\qquad b(z'-z)\le R(X'-X).
+\]
+The second inequality uses $mc\le r_j q$. For the first inequality we must add $w_j/r_j$ over all stages. Since $R/r_j\le2^j$, summation by parts and \eqref{eq-pending} give
+\[
+ R\sum_{j=0}^{s-1}\frac{w_j}{r_j}
+ \le \sum_{j=0}^{s-1}2^j w_j
+ =1+\sum_{j=1}^{s-1}2^{j-1}p_j-2^{s-1}p_s
+ \le\frac32 .
+\]
+Since $\sum_j w_j\le1$, the values at the end of the stages satisfy
+\begin{equation}\label{eq-paid}
+ nX_s\le\frac{2+3.15/R}{1-1/R},\qquad nz_s\le\frac{6R}{n}.
+\end{equation}
+For the second bound use $bz_s\le RX_s$, $b\ge n/2$, and $nX_s\le3$.
+
+\subsection*{Finishing the word}
+
+Use empty extensions up to size $n-3-36\lambda$. We now apply a different extension from the earlier construction~\cite{pantone}. It adds just three letters and covers at least a quarter of the extensions of every pending class. Its charge per class is larger, but by \eqref{eq-pending} only a fraction $1/(256R)$ remains. The estimates for one step at size $m$ are
+\[
+ p'\le \tfrac34p,\qquad m(X'-X)\le8(p-p'),\qquad
+ z'-z\le\frac{8p}{m(m+1)} .
+\]
+Apply this step $12\lambda$ times to reach $m=n-3$. As $m\ge n/2$ and $p\le4(p-p')$, summing the last two inequalities gives
+\[
+ n(X_{\rm end}-X_s)\le16p_s\le\frac{1}{16R},\qquad
+ n(z_{\rm end}-z_s)\le\frac{128p_s}{n}\le\frac{8}{nR}.
+\]
+Also $p_{\rm end}\le(3/4)^{12\lambda}<n^{-3}$ because $(3/4)^{12}<1/8$ and $2^\lambda>n$.
+
+Finally complete the pending classes and join the contours as in Section~\ref{sec-assembly}. The normalized excess of this one word over $F_3(n)$ is, by \eqref{eq-end} and \eqref{eq-paid}, at most
+\[
+ 2+\frac{5.15}{R-1}+\frac1{16R}+\frac{6R}{n}
+       +\frac{8}{nR}+\frac{2}{n^2}
+ \le 2+\frac{5.213}{R}.
+\]
+For the last inequality, $5.15R/(R-1)\le5.1504$ for $R\ge18377$. The last three fractions total at most $.0001/R$ since $n\ge10^6R^2$. Multiplying by $(n-4)!$ proves the stated length bound.
+\end{proof}
+
+\paragraph{Formal verification.}
+The accompanying Lean development~\cite{proof} states the upper bound as the existence of a word on $n$ letters that covers every permutation. It also states the lower bound for every such word. The \lean{Main}{upper bound} uses the \lean{SparseBlock}{extension for one class}, the \lean{SparseEpoch}{iteration over alphabet sizes}, and the \lean{DenseEndpoint}{final steps and joins}. The \href{https://github.com/jaypantone/superpermutation-lean-proofs/blob/bb3c55996bc296f5192c21f2c798eef4173f7641/AlmanacSolution.lean}{two-sided theorem} combines that construction with \eqref{eq-lower}. Lean 4.35.0 and the independent checker NanoDa 0.4.19 checked the exported proof, which contains 50,797 declarations.
+
+\begin{thebibliography}{9}
+
+\bibitem{lower}
+J. Halfar, \href{https://groups.google.com/g/superpermutators/c/6ozhk3faHDA}{announcement of the proof of the lower bound proposed by C. Fritsch in 2020}. Inequality \eqref{eq-lower} follows from Theorem B as shown in the
+\href{https://github.com/jaypantone/superpermutation-lean-proofs/blob/882721e53a9e4927dba06921a5efb8e817563464/lean/ConstAsym/Remainder8.lean}{Lean formalization of the lower bound}.
+
+\bibitem{halfar}
+J. Halfar, \emph{Halfar's explicit error bound with exponent $1/20$},
+\href{https://superpermutations.com/b/51}{Superpermutation Almanac, Bound 51} (2026).
+
+\bibitem{pantone}
+J. Pantone, \emph{Pantone's explicit error bound},
+\href{https://superpermutations.com/b/42}{Superpermutation Almanac, Bound 42} (2026).
+The accompanying \href{https://github.com/jaypantone/superpermutation-lean-proofs/blob/882721e53a9e4927dba06921a5efb8e817563464/paper/manuscript.pdf}{paper} develops the row construction and the joining estimate used here.
+
+\bibitem{proof}
+\emph{An explicit error bound for the shortest superpermutation length}.
+\href{https://github.com/jaypantone/superpermutation-lean-proofs/tree/bb3c55996bc296f5192c21f2c798eef4173f7641}{Lean source for the proof}, commit \texttt{bb3c5599} (2026).
+
+\end{thebibliography}
+\end{document}
