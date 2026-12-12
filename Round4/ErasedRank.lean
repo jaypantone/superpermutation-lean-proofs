@@ -1,4 +1,4 @@
-import Round4.EnvelopeFrame
+import Round4.RendererRanks
 import Round4.PhysicalRanks
 import Quantitative.OldCirclePrefix
 

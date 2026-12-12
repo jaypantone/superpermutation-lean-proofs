@@ -12,15 +12,16 @@ def OutsideInvariant (support : Finset S) (E : Finset (S ↪ Sites M)) : Prop :=
 private theorem single_choice (scale : SampleScale r M d h cutoff) (st : M=m+Fintype.card S) (mp : 0<m)
     (wide : (r:ℝ)*(4*r+2*T+Fintype.card S+2)/M≤0.25) (q : Shape (d+1) M) (t : ZMod M) (j : Fin (d+2))
     (c : Choice J) (few : Fintype.card J≤d+2) (names : J ↪ S) (fresh : Finset J)
-    (many : r≤fresh.card+16) (base : Finset (S ↪ Sites M)) (fixed : OutsideInvariant (fresh.map names) base) :
+    (many : r≤fresh.card+allowanceLoss r) (base : Finset (S ↪ Sites M)) (fixed : OutsideInvariant (fresh.map names) base) :
     let E := base.filter (fun w => LocalHit q (fun l => site w (names l)) j c t h r T)
     (m:ℝ)*E.card ≤ (2*(testerRadius d T (timeCoeff (d+2) c):ℝ)+1)/r*base.card := by
   classical
-  let s := d-17
+  let s := d-(allowanceLoss r+1)
   let privateSet := fresh \ (insert c.mobile c.mark.toFinset)
   have two : (insert c.mobile c.mark.toFinset).card≤2 := (card_insert_le ..).trans (by cases hz : c.mark <;> simp)
   have size : s+1≤privateSet.card := by
     have dr := scale.labels; have hr := scale.roles
+    have al := lossHalf hr
     have parts := card_sdiff_add_card_inter fresh (insert c.mobile c.mark.toFinset)
     have loss := (card_le_card (inter_subset_right (s₁ := fresh) (s₂ := insert c.mobile c.mark.toFinset))).trans two
     dsimp [s,privateSet]; omega
@@ -48,7 +49,7 @@ shared-mark side. Both costs come from the same conditional guard law. -/
 theorem mobile_probability (scale : SampleScale r M d h cutoff) (st : M=m+Fintype.card S) (mp : 0<m)
     (wide : (r:ℝ)*(4*r+2*T+Fintype.card S+2)/M≤0.25) (q : Shape (d+1) M) (t : ZMod M) (j : Fin (d+2))
     (mobile : J) (few : Fintype.card J≤d+2) (names : J ↪ S) (fresh : Finset J)
-    (many : r≤fresh.card+16) (base : Finset (S ↪ Sites M)) (fixed : OutsideInvariant (fresh.map names) base)
+    (many : r≤fresh.card+allowanceLoss r) (base : Finset (S ↪ Sites M)) (fixed : OutsideInvariant (fresh.map names) base)
     (factor : Nat) (ordCost : 2*testerRadius d T 1+1≤factor*r)
     (markCost : 2*testerRadius d T (1-((d+2:Nat):ℤ))+1≤factor*r^2) :
     let E := base.filter (fun w => ∃ c : Choice J, c.mobile=mobile ∧ LocalHit q (fun l => site w (names l)) j c t h r T)
@@ -89,12 +90,11 @@ published budgets both for a single batch and the longer repair window. -/
 theorem tester_costs (rk : d+3=r) (hr : 4096≤r) :
     (∀ T≤2*r+1, 2*testerRadius d T 1+1≤256*r ∧
       2*testerRadius d T (1-((d+2:Nat):ℤ))+1≤256*r^2) ∧
-    (∀ T≤6500*r, 2*testerRadius d T 1+1≤2^18*r ∧
-      2*testerRadius d T (1-((d+2:Nat):ℤ))+1≤2^18*r^2) := by
+    (∀ T≤2^60*r, 2*testerRadius d T 1+1≤2^66*r ∧
+      2*testerRadius d T (1-((d+2:Nat):ℤ))+1≤2^66*r^2) := by
   have val : (1-((d+2:Nat):ℤ)).natAbs=d+1 := by omega
   simp only [testerRadius,nativeRadius,Int.natAbs_one,val,one_mul]
   constructor <;> intro T upper <;> constructor <;>
     nlinarith [Nat.mul_le_mul_left (d+1) upper, Nat.mul_self_le_mul_self (show d+1≤r by omega)]
 
 end Round4.GuardPatterns
-

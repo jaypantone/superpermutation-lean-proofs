@@ -43,14 +43,15 @@ theorem scalar_of_ranks {q : Shape (d+1) M} {y : Fin (d+2) → ZMod M}
   let error := ∑ j : Fin (d+1), (v j.succ-v 0)
   have eq (i) : y i = (q i).val+shift+(v i:ZMod M) := by
     rw [atSite]; dsimp [v]; push_cast; abel
-  have zero := raw.coding.gaps.zeroSum
+  have sumBound := raw.coding.gaps.shortSum
+  have pos := bias_nonneg q
   have anchor := raw.coding.gaps.anchor
-  have id : (∑ i, y i)-((d+2:Nat):ZMod M)*y 0 = (error:ZMod M) := by
+  have id : (∑ i, y i)-((d+2:Nat):ZMod M)*y 0 = ((error + bias q:ℤ):ZMod M) := by
     simp_rw [eq]
-    rw [sum_add_distrib,sum_add_distrib,zero,anchor]
+    rw [sum_add_distrib,sum_add_distrib,anchor,Int.cast_add error,cast_bias]
     simp only [Fin.val_zero,Nat.cast_zero,zero_add,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
     dsimp only [error]; push_cast
-    rw [Fin.sum_univ_succ,sum_sub_distrib,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+    rw [Fin.sum_univ_succ (fun i : Fin (d+2) => (v i : ZMod M)),sum_sub_distrib,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
     push_cast; ring
   have tmin : 64≤t := by
     have rr : (4096:ℝ) ≤ r := by exact_mod_cast hr
@@ -65,11 +66,13 @@ theorem scalar_of_ranks {q : Shape (d+1) M} {y : Fin (d+2) → ZMod M}
   simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at cost
   have total : |error| ≤ ((d+1:Nat):ℤ)*(2*(W:ℤ)+1) :=
     (Finset.abs_sum_le_sum_abs (fun j : Fin (d+1) => v j.succ-v 0) univ).trans cost
-  rw [id]; apply mem_signedBox; apply total.trans
+  rw [id]; apply mem_signedBox; apply (abs_add_le ..).trans
+  rw [abs_of_nonneg pos]; apply (add_le_add_left total _).trans
   have intR : (d:ℤ)+3=r := by exact_mod_cast roles
   have intT : (64:ℤ) ≤ t := by exact_mod_cast tmin
-  dsimp only [W]; push_cast
-  nlinarith [mul_nonneg (show (0:ℤ)≤d by positivity) (show (0:ℤ)≤(t:ℤ)-64 by omega)]
+  change _ ≤ ((112*r*t:ℕ):ℤ)
+  dsimp only [W]; push_cast at sumBound ⊢
+  nlinarith [congrArg (fun x:ℤ => x*t) intR, mul_nonneg (show (0:ℤ)≤d by positivity) (show (0:ℤ)≤(t:ℤ)-64 by omega)]
 
 /-- The coarse bare-rank comparison alone protects the arc. This proof
 uses both the large incoming gap and separation from zero, so a point
@@ -92,7 +95,7 @@ theorem arc_of_ranks {q : Shape (d+1) M} {y : Fin (d+2) → ZMod M}
   have lo : -(h:ℤ)<e := by dsimp [e]; omega
   have hi : e≤2*(r:ℤ) := by dsimp [e]; omega
   by_cases nonneg : 0≤e
-  · have big : 2*(r:ℤ) ≤ 6*((1000000*r^2:Nat):ℤ)+20 := by
+  · have big : 2*(r:ℤ) ≤ 6*((1000000*r:Nat):ℤ)+20 := by
       push_cast; nlinarith [sq_nonneg ((r:ℤ)-1)]
     have z := raw.zeroSeparated 0 j.succ (Fin.succ_ne_zero j).symm e (by rw [abs_of_nonneg nonneg]; exact hi.trans big)
     apply z; simpa only [raw.coding.gaps.anchor,Fin.val_zero,Nat.cast_zero,sub_zero] using signed

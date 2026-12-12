@@ -4,7 +4,7 @@ namespace Round4.GuardPatterns
 open Finset Round4.Catalogue Round4.RendererRanks
 variable {M d : Nat} [NeZero M] {J : Type} [Fintype J] [DecidableEq J]
 
-private theorem row_mass (c : Choice J) (k : Nat) (hk : 1≤k) :
+theorem row_mass (c : Choice J) (k : Nat) (hk : 1≤k) :
     ∑ i, |entry k c i|≤(Fintype.card J:ℤ)+k := by
   have one (i) : |entry k c i|≤1+(if c.mark=some i then (k:ℤ) else 0) := by
     have distinct := c.apart
@@ -72,4 +72,3 @@ theorem drop_tester (q : Shape (d+1) M) (t : ZMod M) (j : Fin (d+2))
   rw [terms]; dsimp [offset,E,k]; push_cast; ring
 
 end Round4.GuardPatterns
-

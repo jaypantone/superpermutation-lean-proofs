@@ -7,13 +7,11 @@ open OldCircleProjection
 variable {α C : Type} [DecidableEq α] {M d r h h' : Nat} [NeZero M]
 
 private theorem prefix_order (p : Prefix (d+1)) :
-    ∃ dir n, ∀ i : Fin (d+2), p.mask i=decide (i.val∈(sweepOrder (d+2) dir).take n) := by
-  cases p with
-  | none => exact ⟨false,0,fun i => by simp [Prefix.mask]⟩
-  | some p =>
-    obtain ⟨dir,l⟩ := p
-    refine ⟨dir,l.val+1,fun i => ?_⟩
-    cases dir <;> apply decide_eq_decide.mpr <;> rw [sweep_mem] <;> simp <;> omega
+    ∃ dir n, nthPrefix (d+1) dir n=p := by
+  rcases p with _|⟨dir,l⟩
+  · exact ⟨false,0,by simp [nthPrefix]⟩
+  · refine ⟨dir,l.val+1,?_⟩
+    simp [nthPrefix,show l.val+1≤d+1 by omega]
 
 omit [NeZero M] in
 /-- A proper sweep with an arbitrary common phase is exactly one of the
@@ -21,14 +19,12 @@ two translated sweep sets constrained by the Section 1 catalogue. -/
 theorem sweep_set (q : Shape (d+1) M) (p : Fin (d+2) → Bool) (s : SweepMask p) (a : ZMod M) :
     ∃ dir n b, univ.image (fun i => ((q i).val:ZMod M)+a+(p i).toNat)=sweepSites q dir n b := by
   obtain ⟨m,same⟩ := s; obtain ⟨dir,n,order⟩ := prefix_order m
-  refine ⟨dir,n,a+(p 0).toNat-(m.mask 0).toNat,?_⟩
+  refine ⟨dir,n,a+(p 0).toNat,?_⟩
+  unfold sweepSites; rw [order]
   apply image_congr; intro i _
   have eq := congrArg (fun x : ℤ => (x:ZMod M)) (same i)
   simp only [bitShift,Int.cast_sub,Int.cast_natCast] at eq
-  have val : ((m.mask i).toNat:ZMod M)=(if i.val∈(sweepOrder (d+2) dir).take n then 1 else 0) := by
-    rw [order]; split_ifs with hm <;> simp [hm]
-  change _=((q i).val:ZMod M)+_+_
-  rw [← val]; linear_combination eq
+  unfold site; linear_combination eq
 
 /-- On one active block, at least k−1 names are stationary in both
 renderings. Their erased ranks coincide up to a single translation.
@@ -71,4 +67,3 @@ theorem Frame.background_projection (F : Frame α d M) (keep : α → Bool)
   rwa [all] at p
 
 end Round4.RendererRanks
-

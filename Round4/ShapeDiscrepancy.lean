@@ -8,6 +8,9 @@ variable {M d r h J : Nat} [NeZero M]
 def BalancedShape (r : Nat) (q : Shape (d+1) M) : Prop :=
   ∀ x≤M, |(∑ i, if (q i).val<x then (1:ℝ) else 0) - (d+2)*((x:ℝ)/M)| ≤ 13*√(r:ℝ)
 
+def SeedBalance (r : Nat) (q : Shape (d+1) M) : Prop :=
+  ∀ x≤M, |(∑ i, if (q i).val<x then (1:ℝ) else 0) - (d+2)*((x:ℝ)/M)| ≤ 13*√(r:ℝ)-1
+
 omit [NeZero M] in
 private theorem center_shift (s : SampleScale r M d h J) {x : Nat} (xm : x≤M) :
     let a := ((min x J:Nat):ℝ)/J - (x:ℝ)/M
@@ -31,7 +34,7 @@ private theorem center_shift (s : SampleScale r M d h J) {x : Nat} (xm : x≤M) 
     rw [sub_le_iff_le_add,← add_div,le_div_iff₀ mp]; linarith
 
 omit [NeZero M] in
-private theorem mean_slack (s : SampleScale r M d h J) : (d:ℝ)*((h:ℝ)/M)+2 ≤ √(r:ℝ) := by
+private theorem mean_slack (s : SampleScale r M d h J) : (d:ℝ)*((h:ℝ)/M)+3 ≤ √(r:ℝ) := by
   have rr : (4096:ℝ) ≤ r := by exact_mod_cast s.roles
   have jp : 0<(J:ℝ) := by exact_mod_cast s.J_pos
   have jM : J≤M := s.cutoff ▸ Nat.sub_le ..
@@ -49,7 +52,7 @@ private theorem mean_slack (s : SampleScale r M d h J) : (d:ℝ)*((h:ℝ)/M)+2 �
 shape, including thresholds in the unused terminal arc. -/
 theorem balanced_after_sort (s : SampleScale r M d h J) {w : Fin d → ZMod M} {q : Shape (d+1) M} {perm}
     (dw : w ∈ truncatedDraws M J d) (anchor : q 0=0) (spells : Spells w q perm)
-    (discrep : DrawDiscrepancy J r w) : BalancedShape r q := by
+    (discrep : DrawDiscrepancy J r w) : SeedBalance r q := by
   intro x xm
   let y := min x J
   let I (v : Nat) : ℝ := if v<x then 1 else 0

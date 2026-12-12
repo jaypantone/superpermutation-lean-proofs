@@ -34,10 +34,10 @@ integer guard placements and the ordinary real square root of r. -/
 theorem projected_guard_budget {C Ω : Type} [Fintype Ω] [DecidableEq Ω]
     (s : SampleScale r M d h J) (tot : G=Fintype.card O+d+1) (stage : M=m+G) (mp : 0<m)
     (overhead : (r:ℝ)*(4*r+G+2)/M ≤ 0.009) (D : Nat) (choices : Finset C)
-    (count : choices.card ≤ D^2*r^2) (order : C → Ω ≃ GuardDraw O d M) (mark : C → O) :
+    (count : choices.card ≤ D^2*r) (order : C → Ω ≃ GuardDraw O d M) (mark : C → O) :
     let B := 112*r*⌈√(r:ℝ)⌉₊
     let hit := choices.biUnion fun c => (projectedGuards O d M (mark c) (h-4*r) B).image (order c).symm
-    (m:ℝ)*hit.card ≤ 80*(D:ℝ)^2*(r:ℝ)^2*√(r:ℝ)*Fintype.card Ω := by
+    (m:ℝ)*hit.card ≤ 80*(D:ℝ)^2*(r:ℝ)*√(r:ℝ)*Fintype.card Ω := by
   let B := 112*r*⌈√(r:ℝ)⌉₊
   let z (c : C) (y : O ↪ Sites M) := (y (mark c)).val
   let f (c : C) (y : O ↪ Sites M) (rest : Fin d → ZMod M) := (∑ i, rest i)-((d+1:Nat):ZMod M)*z c y

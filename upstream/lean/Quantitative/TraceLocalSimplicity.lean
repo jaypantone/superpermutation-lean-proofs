@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.TraceSteps
 import Quantitative.BatchPrefixes
 import Quantitative.StoppingBound
@@ -76,7 +77,7 @@ stationary list. No extra stopping assumption is supplied. -/
 theorem next_sweep_lt_last_gap (hM : 3 ≤ M) (hk : 0 < k)
     (background : Fin M → α) (hbackground : Function.Injective background)
     (labels : Option Nat → α) (cuts : Fin k → Fin M)
-    (hrobust : Robust (fun j => cutValue (cuts j)))
+    (hrobust : Wide (fun j => cutValue (cuts j)))
     (batches : List (List (Fin k)))
     (horders : ∀ order ∈ batches, order.Perm (List.finRange k))
     (gap : Nat) (sweeps : List Nat) (finalGap n : Nat)

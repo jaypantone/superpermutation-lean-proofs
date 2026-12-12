@@ -63,7 +63,7 @@ theorem local_of_collision (F G : Frame α d M) (rf : RawGeometry r h' F.shape) 
     (mob : e none=some c.mobile) (mark : e (some 0)=c.mark)
     (positions : ∀ l u, e l=some u → F.bg (y u)=G.label l) (few : Fintype.card J≤d+2)
     (t : ZMod M) (δ : ℤ) (time : F.shift=t+δ) (span : |δ|≤(T:ℤ))
-    (room : 2*((T:ℤ)+1)≤6*((1000000*r^2:Nat):ℤ)+20) :
+    (room : 2*((T:ℤ)+1)≤6*((1000000*r:Nat):ℤ)+20) :
     LocalHit F.shape y j c t h r T := by
   classical
   obtain ⟨keep,old,active,cut,res⟩ := private_erasure F G v j common y e shared positions

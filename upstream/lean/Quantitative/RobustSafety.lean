@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.RobustMatching
 
 /-!
@@ -23,7 +24,7 @@ theorem index_zero_implies_diagonal (i j : Slot) (h : pairIndex i j = none) : i 
   simp [pairIndex, hne] at h
 
 /-- Robustness prevents any two perturbed stationary cuts from coinciding. -/
-theorem perturbed_injective (q : Slot → ZMod M) (hrobust : Robust q)
+theorem perturbed_injective (q : Slot → ZMod M) (hrobust : Wide q)
     (translation : ZMod M) (phases : Slot → Bool) :
     Function.Injective (perturbed q translation phases) := by
   intro i j hij
@@ -35,7 +36,7 @@ theorem perturbed_injective (q : Slot → ZMod M) (hrobust : Robust q)
     dsimp only [e]
     cases phases i <;> cases phases j <;> norm_num [bit]
   apply index_zero_implies_diagonal i j
-  apply hrobust (pairIndex i j) none e hlo hhi
+  apply wide_zero hrobust i j e hlo hhi
   rw [difference_pairIndex]
   simp only [difference, zero_add, e, Int.cast_sub]
   change q i + translation + (bit (phases i) : ZMod M) =
@@ -44,7 +45,7 @@ theorem perturbed_injective (q : Slot → ZMod M) (hrobust : Robust q)
 
 /-- The successor of a perturbed stationary cut contains no stationary
 resident, even across the last/first background cut. -/
-theorem successor_unoccupied (hM : 2 ≤ M) (q : Slot → ZMod M) (hrobust : Robust q)
+theorem successor_unoccupied (hM : 2 ≤ M) (q : Slot → ZMod M) (hrobust : Wide q)
     (translation : ZMod M) (phases : Slot → Bool) (i j : Slot) :
     perturbed q translation phases i ≠ perturbed q translation phases j + 1 := by
   intro hij
@@ -56,7 +57,7 @@ theorem successor_unoccupied (hM : 2 ≤ M) (q : Slot → ZMod M) (hrobust : Rob
     dsimp only [e]
     cases phases i <;> cases phases j <;> norm_num [bit]
   have heq : pairIndex i j = none := by
-    apply hrobust (pairIndex i j) none e hlo hhi
+    apply wide_zero hrobust i j e hlo hhi
     rw [difference_pairIndex]
     simp only [difference, zero_add, e, Int.cast_add, Int.cast_sub, Int.cast_one]
     change q i + translation + (bit (phases i) : ZMod M) =

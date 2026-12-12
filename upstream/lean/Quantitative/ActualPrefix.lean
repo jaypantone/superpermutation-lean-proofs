@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.ActualMatching
 import Quantitative.BatchPrefixes
 import Quantitative.TargetTrace
@@ -80,7 +81,7 @@ theorem equal_prefix_times [DecidableEq α] (hM : 0 < M) (hk : 3 ≤ k)
     (htestBackground : ∀ i, backgroundTest (background i) = true)
     (htestControl : ∀ c, backgroundTest (embed c) = false)
     (assignment : FiniteRoles.Role k ≃ Control) (cuts : Fin k → Fin M)
-    (hrobust : Robust (fun j => cutValue (cuts j)))
+    (hrobust : Wide (fun j => cutValue (cuts j)))
     (batches : List (List (Fin k)))
     (horders : ∀ order ∈ batches, order.Perm (List.finRange k))
     (first last firstGap lastGap : Nat)

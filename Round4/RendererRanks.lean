@@ -2,7 +2,7 @@ import Round4.EngineGeometry
 import Round4.TranslatedDiscrepancy
 import Quantitative.RendererOffsets
 import Quantitative.GuardPositions
-import Quantitative.PhysicalEnvelope
+import Arrow.Physical
 import Quantitative.BackgroundPosition
 
 namespace Round4.RendererRanks
@@ -47,7 +47,7 @@ structure Frame (α : Type) (d M : Nat) [NeZero M] where
 namespace Frame
 variable [NeZero M] (F : Frame α d M)
 
-def cuts := EnvelopeDegree.phaseCuts F.shape F.shift F.phase
+def cuts := PhysicalBits.phaseCuts F.shape F.shift F.phase
 def res (i : Fin (d+2)) := F.label (some i)
 def stationary := render F.bg F.res F.cuts
 def literal := F.stationary.rotateLeft F.gap ++ [F.label none]
@@ -97,15 +97,15 @@ theorem insertion_offset [DecidableEq α] (z : α) (hz : z ∈ F.stationary) :
 
 theorem cuts_value (i : Fin (d+2)) :
     ((F.cuts i).val:ZMod M)=(F.shape i).val+F.shift+(F.phase i).toNat := by
-  have eq := EnvelopeDegree.phaseCuts_represents F.shape F.shift F.phase i
+  have eq := PhysicalBits.phaseCuts_represents F.shape F.shift F.phase i
   cases p : F.phase i <;> simpa [cuts,BatchSafety.cutValue,RobustSafety.perturbed,RobustMatching.bit,p] using eq
 
 theorem cuts_injective (raw : RawGeometry r h F.shape) : Function.Injective F.cuts := by
   intro i j eq
   apply RobustSafety.perturbed_injective _ (raw_robust raw) F.shift F.phase
   have e := congrArg BatchSafety.cutValue eq
-  change BatchSafety.cutValue (EnvelopeDegree.phaseCuts _ _ _ i) = BatchSafety.cutValue (EnvelopeDegree.phaseCuts _ _ _ j) at e
-  rw [EnvelopeDegree.phaseCuts_represents,EnvelopeDegree.phaseCuts_represents] at e
+  change BatchSafety.cutValue (PhysicalBits.phaseCuts _ _ _ i) = BatchSafety.cutValue (PhysicalBits.phaseCuts _ _ _ j) at e
+  rw [PhysicalBits.phaseCuts_represents,PhysicalBits.phaseCuts_represents] at e
   exact e
 
 theorem count_discrepancy (raw : RawGeometry r h F.shape) (bal : BalancedShape r F.shape) (x : Fin M) :

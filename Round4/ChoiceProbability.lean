@@ -11,7 +11,7 @@ attribute [local instance 10] Classical.propDecidable
 tester together with the empty arc on s other preselected private names.
 The conditioning set may encode arbitrary events on all other names. -/
 theorem choice_probability (scale : SampleScale r M d h cutoff) (st : M=m+Fintype.card S) (mp : 0<m)
-    (enough : d≤s+17) (wide : (r:ℝ)*(4*r+2*T+Fintype.card S+2)/M≤0.25)
+    (enough : d≤s+allowanceLoss r+1) (wide : (r:ℝ)*(4*r+2*T+Fintype.card S+2)/M≤0.25)
     (q : Shape (d+1) M) (t : ZMod M) (j : Fin (d+2)) (c : Choice J) (few : Fintype.card J≤d+2)
     (names : J ↪ S) (selected : Fin (s+1) ↪ J) (part : O ⊕ Fin (s+1) ≃ S)
     (lab : ∀ i, part (.inr i)=names (selected i))
@@ -82,4 +82,3 @@ theorem choice_probability (scale : SampleScale r M d h cutoff) (st : M=m+Fintyp
     rw [offset_congr q (xy o v) y j c t u static,← actual]; exact gate
 
 end Round4.GuardPatterns
-

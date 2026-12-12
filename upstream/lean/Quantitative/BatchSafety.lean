@@ -1,8 +1,9 @@
+import Quantitative.Spikes
 import Quantitative.PositiveSchedule
 import Quantitative.RobustSafety
 
 /-!
-# Robust cuts permit every complete-batch target schedule
+# Wide cuts permit every complete-batch target schedule
 
 The literal positive-update existence theorem requires an empty successor
 cut. Here that premise is proved for every sequence of batches that visits
@@ -30,7 +31,7 @@ def Represents (q : Fin k → ZMod M) (translation : ZMod M)
   ∀ j, cutValue (cuts j) = perturbed q translation phases j
 
 theorem represented_successor_free (hM : 2 ≤ M) (q : Fin k → ZMod M)
-    (hrobust : Robust q) (translation : ZMod M) (phases : Fin k → Bool)
+    (hrobust : Wide q) (translation : ZMod M) (phases : Fin k → Bool)
     (cuts : Fin k → Fin M) (hrep : Represents q translation phases cuts)
     (target : Fin k) : ∀ j, cuts j ≠ successor (by omega) (cuts target) := by
   intro j h
@@ -55,7 +56,7 @@ theorem represents_advance (hM : 0 < M) (q : Fin k → ZMod M)
   · simpa only [advanceCuts, moveCut, if_neg hj, perturbed, mark] using hrep j
 
 /-- Every list of distinct not-yet-updated targets is geometrically safe. -/
-theorem nodup_targets_safe (hM : 2 ≤ M) (q : Fin k → ZMod M) (hrobust : Robust q)
+theorem nodup_targets_safe (hM : 2 ≤ M) (q : Fin k → ZMod M) (hrobust : Wide q)
     (translation : ZMod M) (word : List (Fin k)) (hword : word.Nodup)
     (phases : Fin k → Bool) (cuts : Fin k → Fin M)
     (hrep : Represents q translation phases cuts)
@@ -110,7 +111,7 @@ theorem executeCuts_append (hM : 0 < M) (first second : List (Fin k))
 
 /-- Every sequence of complete target orders is safe from robust initial
 cuts. No restriction on the order of the stationary targets is needed. -/
-theorem complete_batches_safe (hM : 2 ≤ M) (q : Fin k → ZMod M) (hrobust : Robust q)
+theorem complete_batches_safe (hM : 2 ≤ M) (q : Fin k → ZMod M) (hrobust : Wide q)
     (batches : List (List (Fin k)))
     (horders : ∀ order ∈ batches, order.Perm (List.finRange k))
     (translation : ZMod M) (cuts : Fin k → Fin M)

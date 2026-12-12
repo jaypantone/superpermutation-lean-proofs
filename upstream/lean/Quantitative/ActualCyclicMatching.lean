@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.RetainedControlOrder
 import Quantitative.ControlOmissions
 
@@ -34,7 +35,7 @@ theorem translationCut_value (t : ZMod M) : cutValue (translationCut t) = t :=
   ZMod.natCast_zmod_val t
 
 theorem represented_cuts (hM : 2 ≤ M) (q : Fin (n + 1) → Fin M)
-    (hr : Robust (fun i => cutValue (q i))) (hz : q 0 = 0)
+    (hr : Wide (fun i => cutValue (q i))) (hz : q 0 = 0)
     (t : ZMod M) (phase : Fin (n + 1) → Bool) (cuts : Fin (n + 1) → Fin M)
     (hrep : Represents (fun i => cutValue (q i)) t phase cuts) :
     cuts = fun i => phased hM q hr 0 hz phase i + translationCut t := by
@@ -47,7 +48,7 @@ theorem represented_cuts (hM : 2 ≤ M) (q : Fin (n + 1) → Fin M)
 theorem row_projection (hM : 2 ≤ M) (background : Fin M → α) (embed : Control → α)
     (assignment : Role (n + 1) ≃ Control)
     (q : Fin (n + 1) → Fin M) (hmono : StrictMono q)
-    (hr : Robust (fun i => cutValue (q i))) (hz : q 0 = 0)
+    (hr : Wide (fun i => cutValue (q i))) (hz : q 0 = 0)
     (t : ZMod M) (phase : Fin (n + 1) → Bool) (cuts : Fin (n + 1) → Fin M)
     (hrep : Represents (fun i => cutValue (q i)) t phase cuts)
     (gap : Nat) (omitted : Fin (n + 1)) (keep : α → Bool)
@@ -66,7 +67,7 @@ theorem actual_retained_matching (hM : 2 ≤ M) (hn : 0 < n)
     (hcross : ∀ c i, embed c ≠ background i)
     (first second : Role (n + 1) ≃ Control)
     (q q' : Fin (n + 1) → Fin M) (hmono : StrictMono q) (hmono' : StrictMono q')
-    (hr : Robust (fun i => cutValue (q i))) (hr' : Robust (fun i => cutValue (q' i)))
+    (hr : Wide (fun i => cutValue (q i))) (hr' : Wide (fun i => cutValue (q' i)))
     (hz : q 0 = 0) (hz' : q' 0 = 0)
     (t t' : ZMod M) (phase phase' : Fin (n + 1) → Bool)
     (cuts cuts' : Fin (n + 1) → Fin M) (gap gap' : Nat)

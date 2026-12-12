@@ -4,7 +4,7 @@ import Round4.ShapeSeparation
 namespace Round4.AffineBlocks
 open Round4.Catalogue Round4.GuardSampling Round4.RendererRanks CoefficientTwoPrecision FiniteRoles
 variable {K : Type} [Field K] [Fintype K] [DecidableEq K]
-variable {M d r h : Nat} [NeZero M] {x : Fin (d+3) ↪ K} {controls old : List Nat}
+variable {M d r h : Nat} [NeZero M] {x : Fin (d+3) ≃ Option K} {controls old : List Nat}
 
 /-- On a fixed grid line the row itself determines the entire guard placement.
 The same projection test distinguishes different selected shapes even when the

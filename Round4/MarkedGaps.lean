@@ -9,6 +9,15 @@ open Finset
 and the paper uses r=nOrd+2 roles. -/
 abbrev Shape (nOrd M : Nat) := Fin (nOrd+1) → Fin M
 
+/-- The integer representative of the sum of cut coordinates. -/
+def bias {nOrd M : Nat} [NeZero M] (q : Shape nOrd M) : ℤ :=
+  (∑ i, ((q i).val : ZMod M)).val
+
+@[simp] theorem cast_bias {nOrd M : Nat} [NeZero M] (q : Shape nOrd M) :
+    ((bias q : ℤ):ZMod M) = ∑ i, ((q i).val:ZMod M) := by simp [bias]
+
+theorem bias_nonneg {nOrd M : Nat} [NeZero M] (q : Shape nOrd M) : 0 ≤ bias q := by unfold bias; omega
+
 /-- The incoming gap at the anchor exceeds the threshold even after perturbing
 each cut by one site. Every other bare gap stays strictly below it. -/
 structure GapShape {nOrd M : Nat} [NeZero M] (g : Nat) (q : Shape nOrd M) : Prop where
@@ -16,7 +25,7 @@ structure GapShape {nOrd M : Nat} [NeZero M] (g : Nat) (q : Shape nOrd M) : Prop
   separation : ∀ i j, i < j → (q i).val + 1 < (q j).val
   wrap : ∀ i, (q i).val + g + 1 ≤ M
   ordinary : ∀ i : Fin nOrd, (q i.succ).val + 1 < (q i.castSucc).val + g
-  zeroSum : (∑ i, ((q i).val : ZMod M)) = 0
+  shortSum : 8*bias q ≤ nOrd
 
 /-- Physical stationary site, in the coordinate system with the phased mark at y. -/
 def site {nOrd M : Nat} (q : Shape nOrd M) (δ : Fin (nOrd+1) → Bool) (y : ZMod M)

@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.CutExtraction
 import Quantitative.FiniteRoles
 import Quantitative.RobustMatching
@@ -8,7 +9,7 @@ import Quantitative.BatchSafety
 
 Finite bijective role assignments supply shared named controls. The
 concrete renderer and cyclic projection recover their background cuts.
-Robust separation then forces every shared stationary label to retain
+Wide separation then forces every shared stationary label to retain
 its physical slot, and the two batch translations differ by at most one.
 -/
 
@@ -107,7 +108,7 @@ theorem all_matches_diagonal (hk : 3 ≤ k) (backgroundTest : α → Bool)
     (hbackground : Function.Injective background) (hembed : Function.Injective embed)
     (htestBackground : ∀ i, backgroundTest (background i) = true)
     (htestControl : ∀ c, backgroundTest (embed c) = false)
-    (q : Fin k → ZMod M) (hrobust : Robust q)
+    (q : Fin k → ZMod M) (hrobust : Wide q)
     (first second : FiniteRoles.Role k ≃ Control)
     (firstCuts secondCuts : Fin k → Fin M) (firstGap secondGap : Nat)
     (t t' : ZMod M) (phases phases' : Fin k → Bool)
@@ -121,16 +122,7 @@ theorem all_matches_diagonal (hk : 3 ≤ k) (backgroundTest : α → Bool)
       htestBackground htestControl first second firstCuts secondCuts firstGap secondGap hcyclic i j hmatch)
     rw [hfirst i, hsecond j] at hc
     exact hc
-  obtain ⟨i₀, j₀, i₁, j₁, hne, hm₀, hm₁⟩ := two_matches hk first second
-  intro i j hmatch
-  by_cases hi : i = i₀
-  · subst i
-    exact (two_matches_diagonal q hrobust t t' i₀ j i₁ j₁ hne
-      (phases i₀) (phases' j) (phases i₁) (phases' j₁)
-      (hequal i₀ j hmatch) (hequal i₁ j₁ hm₁)).1
-  · exact (two_matches_diagonal q hrobust t t' i j i₀ j₀ hi
-      (phases i) (phases' j) (phases i₀) (phases' j₀)
-      (hequal i j hmatch) (hequal i₀ j₀ hm₀)).1
+  exact pin_matches hk q hrobust first second t t' phases phases' hequal
 
 end CoefficientTwoPrecision.ActualMatching
 

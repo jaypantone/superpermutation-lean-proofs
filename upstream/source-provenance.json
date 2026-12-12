@@ -1,5 +1,5 @@
 {
-  "scope": "Inherited source files included in this release. Original paths refer to the archived development inputs. All released Lean proof sources are byte-for-byte identical to the successful final audit.",
+  "scope": "Sources retained from B-59 with adaptations documented in CHANGES.md. Original paths refer to the archived inputs.",
   "files": [
     {
       "path": "lean/PositiveParking.lean",
@@ -18,12 +18,6 @@
       "original_source": "research/external/coefficient-two-handoff/unpacked/superpermutation_lean_handoff/vendor/pantone/Challenge.lean",
       "original_sha256": "559e5613aa4e211e806f7a2104d79f3223e83e8116a9434ecb490e13b0ad3968",
       "release_sha256": "559e5613aa4e211e806f7a2104d79f3223e83e8116a9434ecb490e13b0ad3968"
-    },
-    {
-      "path": "lean/build_guard.py",
-      "original_source": "/Users/jaypantone/Dropbox/Research/AI-work/other-things/check-lean-bound/research-plan-2026-10/lane-astra-half/submission-prep/2026-10-24/local-completion/author/completion_guard.py",
-      "original_sha256": "ac60b0d45e377babc93c43f1b4996168651c977d65dcc6c7526a6e51d2d6dd53",
-      "release_sha256": "96265452e634e8523e01aa74657d64df5d014a4a53e8dd16cb5437bbaa80c253"
     },
     {
       "path": "lean/SuperpermutationUpperBound/Foundation/Words.lean",
@@ -1764,6 +1758,952 @@
       "original_source": "research/external/coefficient-two-handoff/unpacked/superpermutation_lean_handoff/vendor/jhalfar-superpermutations/proofs/lean/asym/ConstAsym/Remainder8.lean",
       "original_sha256": "c41afb85af784f1d3ae2774c6efe140eca27abe7bb4f166e8066d92a03bd36cb",
       "release_sha256": "c41afb85af784f1d3ae2774c6efe140eca27abe7bb4f166e8066d92a03bd36cb"
+    },
+    {
+      "path": "lean/Quantitative/ActiveGrid.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ActiveGrid.lean",
+      "release_sha256": "7965899d448d7564771372773cd7e97460d6e3116a89d1e019cce7e7353b8541",
+      "original_sha256": "7965899d448d7564771372773cd7e97460d6e3116a89d1e019cce7e7353b8541"
+    },
+    {
+      "path": "lean/Quantitative/ActiveIncidence.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ActiveIncidence.lean",
+      "release_sha256": "625e21bb08481580da951e4bea7e7b347ebd35fdd3c38aeec2d3b7c64a7eaab1",
+      "original_sha256": "625e21bb08481580da951e4bea7e7b347ebd35fdd3c38aeec2d3b7c64a7eaab1"
+    },
+    {
+      "path": "lean/Quantitative/ActualCountEstimates.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ActualCountEstimates.lean",
+      "release_sha256": "f20179d84e5276297ac99ecce7dac8feffa167111c510923a8d3986f2282622c",
+      "original_sha256": "f20179d84e5276297ac99ecce7dac8feffa167111c510923a8d3986f2282622c"
+    },
+    {
+      "path": "lean/Quantitative/ActualCyclicMatching.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ActualCyclicMatching.lean",
+      "release_sha256": "ecebf3029fc613893574110e2447b1647d1dc2ae156303b45dd3171395dee33c",
+      "original_sha256": "a061420904f768fb9a9aec8e0de889f345d45c22e667b88b9ba23cd5c0d2dd26",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/ActualFullRun.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ActualFullRun.lean",
+      "release_sha256": "2f972b5f4a25f1158f74412e64e2f1855823bf27b04ff140a6d8b9f4232bbc66",
+      "original_sha256": "2f972b5f4a25f1158f74412e64e2f1855823bf27b04ff140a6d8b9f4232bbc66"
+    },
+    {
+      "path": "lean/Quantitative/ActualInterval.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ActualInterval.lean",
+      "release_sha256": "f87a63845106a9a468e4564a4bd95350e1b70610d7972c5956f99d0d092e1f1b",
+      "original_sha256": "cc837877f8c051ff0aa4d8c3f01c20cba057e0596f325f748300313c3f35f7e8",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/ActualMatching.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ActualMatching.lean",
+      "release_sha256": "d780aa6b8ed6eac40f43fe554069dacb6e2165216a4d9c79309d72ad43794b31",
+      "original_sha256": "ee79800001e6b5106317d88c4048d0af8145694f92e0260d3cdfdcdf1dc614ed",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/ActualMonodromy.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ActualMonodromy.lean",
+      "release_sha256": "cd48bf4f038237399bf2dee9f0ac1b3f5a4acb1927799b06687443410134903f",
+      "original_sha256": "cd48bf4f038237399bf2dee9f0ac1b3f5a4acb1927799b06687443410134903f"
+    },
+    {
+      "path": "lean/Quantitative/ActualPrefix.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ActualPrefix.lean",
+      "release_sha256": "3a839689457dc2e7cffc54452ef32cba6b84740131cd8659ea5e173376d28270",
+      "original_sha256": "34cac40d061caa13a0f0eb4205159f30df1d98d07a8dd2e427e820d34bf982b1",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/AdjacentBlocks.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/AdjacentBlocks.lean",
+      "release_sha256": "d7800f50ce2ae21e1693e48e3f056eafbaf0372052124c6ba94704002a90c522",
+      "original_sha256": "001a8e8e819f69ad1c4e6ea7af1efb0a5334150a2607acc82f00800a537d6d6f",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/AffineReconstruction.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/AffineReconstruction.lean",
+      "release_sha256": "44aa7583987b6792dc35b1aa37b9351664deb0149ee9d6929f9b90c380683fa8",
+      "original_sha256": "44aa7583987b6792dc35b1aa37b9351664deb0149ee9d6929f9b90c380683fa8"
+    },
+    {
+      "path": "lean/Quantitative/BackgroundPosition.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/BackgroundPosition.lean",
+      "release_sha256": "4c72789c36e3e6044c313e6650ae93c8295d0b8146722c4b049815175d45d649",
+      "original_sha256": "4c72789c36e3e6044c313e6650ae93c8295d0b8146722c4b049815175d45d649"
+    },
+    {
+      "path": "lean/Quantitative/BatchPrefixes.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/BatchPrefixes.lean",
+      "release_sha256": "bad0ec92ae5fc67739ddc915d8de1f1ed5b0c8f57ba0a6832b58ae31405427ba",
+      "original_sha256": "bad0ec92ae5fc67739ddc915d8de1f1ed5b0c8f57ba0a6832b58ae31405427ba"
+    },
+    {
+      "path": "lean/Quantitative/BatchSafety.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/BatchSafety.lean",
+      "release_sha256": "d541f88ccffe03b0a62e080eded5c486094d0cf8c5c94f745701190bfec4eb46",
+      "original_sha256": "8a46aecb90c0b95a20c3e353557a6e5e823008e8d080734bad5e61d7a6b39590",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/BatchTime.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/BatchTime.lean",
+      "release_sha256": "2da9f413a03aa2c6c49ffd3791ec02c2785f3fa69be9c8d358b15a5e76e48e17",
+      "original_sha256": "2da9f413a03aa2c6c49ffd3791ec02c2785f3fa69be9c8d358b15a5e76e48e17"
+    },
+    {
+      "path": "lean/Quantitative/CandidateFactorization.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CandidateFactorization.lean",
+      "release_sha256": "0ed745f071e3de0dcfd47ac1a63cee449cb7dab079984cb242fb3bf679af650a",
+      "original_sha256": "0ed745f071e3de0dcfd47ac1a63cee449cb7dab079984cb242fb3bf679af650a"
+    },
+    {
+      "path": "lean/Quantitative/CandidatePositivity.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CandidatePositivity.lean",
+      "release_sha256": "249d5c62acf87ed824d059cd9b16a01c81310086ba4f4bdb87ebf742670a73e3",
+      "original_sha256": "249d5c62acf87ed824d059cd9b16a01c81310086ba4f4bdb87ebf742670a73e3"
+    },
+    {
+      "path": "lean/Quantitative/CanonicalRowState.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CanonicalRowState.lean",
+      "release_sha256": "3a831bd74aa990a9c2f3912e5106379127089d3966bca4776ef3875831da2728",
+      "original_sha256": "2b53935ef6ca1e590f660d521bc6635f21e4f9092eabb4e3ce00da099f27e025",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/CanonicalSourceFamily.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CanonicalSourceFamily.lean",
+      "release_sha256": "6fdd096c3ca66d1db615a46048cf8ce7ef2983ef3631c3ce17b86b8d3536ec44",
+      "original_sha256": "6fdd096c3ca66d1db615a46048cf8ce7ef2983ef3631c3ce17b86b8d3536ec44"
+    },
+    {
+      "path": "lean/Quantitative/CircleMass.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CircleMass.lean",
+      "release_sha256": "4d836a2fa0913a3048984a29f8d34c16ee5acc9cda8e6eeef1906744d4ec9395",
+      "original_sha256": "4d836a2fa0913a3048984a29f8d34c16ee5acc9cda8e6eeef1906744d4ec9395"
+    },
+    {
+      "path": "lean/Quantitative/ClosedPositive.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ClosedPositive.lean",
+      "release_sha256": "211092ac43620bc94364066a4ef09d9788524fd5cd3ad58da82d28022b268897",
+      "original_sha256": "7711f61aa757b6b3d1f70b3230de4028737269bdb44d03fe540d8d555fc60ac6",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/ClosedTrace.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ClosedTrace.lean",
+      "release_sha256": "7661e60046a2885f7218ed33c57400ac3b10ab363cb6b1173052505151eb7d49",
+      "original_sha256": "b9dfbb5d1e8d287a99ce331894b538dc74674e5f79ad56eb23ea703a45d40ad0",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/CollisionGeometry.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CollisionGeometry.lean",
+      "release_sha256": "561c804e5cec4d2b5b6a9d704f9f9f79b015bcd682674f38c466548650ce9d80",
+      "original_sha256": "561c804e5cec4d2b5b6a9d704f9f9f79b015bcd682674f38c466548650ce9d80"
+    },
+    {
+      "path": "lean/Quantitative/CompletionEstimates.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CompletionEstimates.lean",
+      "release_sha256": "36395ca0e6407889f3ba2c99d81257db4f954f86d205d2eda9412b0ae2aec655",
+      "original_sha256": "36395ca0e6407889f3ba2c99d81257db4f954f86d205d2eda9412b0ae2aec655"
+    },
+    {
+      "path": "lean/Quantitative/ConnectorGrid.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ConnectorGrid.lean",
+      "release_sha256": "c08e2ad3868bdbce91e88af9ba043d23e4aa86869231c06104d002e5b36ab35d",
+      "original_sha256": "c08e2ad3868bdbce91e88af9ba043d23e4aa86869231c06104d002e5b36ab35d"
+    },
+    {
+      "path": "lean/Quantitative/ConnectorPrefixes.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ConnectorPrefixes.lean",
+      "release_sha256": "c51afe38b49532cfd661318d3e0b2c7f810f5353e11aae74919705f24adf1cc4",
+      "original_sha256": "c51afe38b49532cfd661318d3e0b2c7f810f5353e11aae74919705f24adf1cc4"
+    },
+    {
+      "path": "lean/Quantitative/ConnectorRun.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ConnectorRun.lean",
+      "release_sha256": "b024346ed9d301be8f027b62c61a0df26c1da62174414d4c994badab5ab22add",
+      "original_sha256": "b024346ed9d301be8f027b62c61a0df26c1da62174414d4c994badab5ab22add"
+    },
+    {
+      "path": "lean/Quantitative/ConstructionParameters.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ConstructionParameters.lean",
+      "release_sha256": "439b63c14bb9fd83ed2bb5ca5ab0360562d5e617b3905a34e51c4f3640c9c0a0",
+      "original_sha256": "439b63c14bb9fd83ed2bb5ca5ab0360562d5e617b3905a34e51c4f3640c9c0a0"
+    },
+    {
+      "path": "lean/Quantitative/ConstructionSize.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ConstructionSize.lean",
+      "release_sha256": "da447f0174908b08a32ad561fb0bcdfd4f8bb516633426a1f957dd423916da0d",
+      "original_sha256": "da447f0174908b08a32ad561fb0bcdfd4f8bb516633426a1f957dd423916da0d"
+    },
+    {
+      "path": "lean/Quantitative/ContourAggregation.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ContourAggregation.lean",
+      "release_sha256": "e294c5a6e11a004a881cc15f692872ab89e380075afa388e4e6cf48a0b407eb2",
+      "original_sha256": "e294c5a6e11a004a881cc15f692872ab89e380075afa388e4e6cf48a0b407eb2"
+    },
+    {
+      "path": "lean/Quantitative/ContourCollection.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ContourCollection.lean",
+      "release_sha256": "5d3603dc24d178d6397b19bff0102ca36d81045c821396099a91837aecb57e17",
+      "original_sha256": "5d3603dc24d178d6397b19bff0102ca36d81045c821396099a91837aecb57e17"
+    },
+    {
+      "path": "lean/Quantitative/ControlOmissions.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ControlOmissions.lean",
+      "release_sha256": "5e44ebc8bff4fc54729e926d317661699c313ac76fe0d09b61d78b46095485bf",
+      "original_sha256": "5e44ebc8bff4fc54729e926d317661699c313ac76fe0d09b61d78b46095485bf"
+    },
+    {
+      "path": "lean/Quantitative/ControlOrder.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ControlOrder.lean",
+      "release_sha256": "0bd85f52f076f23b7352bba83dc50f4d07c0572f9494dfe2e20e4f77050f8d4b",
+      "original_sha256": "0bd85f52f076f23b7352bba83dc50f4d07c0572f9494dfe2e20e4f77050f8d4b"
+    },
+    {
+      "path": "lean/Quantitative/CountErrorBudget.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CountErrorBudget.lean",
+      "release_sha256": "c668b286af3c58b7358699ff4be7185a45eff7a96e4f407947080ac8d58939af",
+      "original_sha256": "c668b286af3c58b7358699ff4be7185a45eff7a96e4f407947080ac8d58939af"
+    },
+    {
+      "path": "lean/Quantitative/CountNormalization.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CountNormalization.lean",
+      "release_sha256": "78fa2376f7a1218f3ee25aed076d4e590a8058ef542158051ff2dc9f8e19360d",
+      "original_sha256": "78fa2376f7a1218f3ee25aed076d4e590a8058ef542158051ff2dc9f8e19360d"
+    },
+    {
+      "path": "lean/Quantitative/CountingRatios.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CountingRatios.lean",
+      "release_sha256": "a35445c144203af02d3d01c61fa0eeedb155edff26220750bbcfc26f6bc964fa",
+      "original_sha256": "a35445c144203af02d3d01c61fa0eeedb155edff26220750bbcfc26f6bc964fa"
+    },
+    {
+      "path": "lean/Quantitative/CrossBackgroundProjection.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CrossBackgroundProjection.lean",
+      "release_sha256": "8a43873b0a7170ee64dfde41079ea48df0949bb90f13298591672f9a215446b5",
+      "original_sha256": "8a43873b0a7170ee64dfde41079ea48df0949bb90f13298591672f9a215446b5"
+    },
+    {
+      "path": "lean/Quantitative/CrossingInventory.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CrossingInventory.lean",
+      "release_sha256": "79b5ac0f85d7e6129e7b2fe75fb300fc04e7b39713066b872c5d8a99f06f61c1",
+      "original_sha256": "79b5ac0f85d7e6129e7b2fe75fb300fc04e7b39713066b872c5d8a99f06f61c1"
+    },
+    {
+      "path": "lean/Quantitative/CutExtraction.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CutExtraction.lean",
+      "release_sha256": "d97ac1d2c43397d89e13d6dcaa3365b733f4e0894b06ff9f31429ac44ba1f335",
+      "original_sha256": "d97ac1d2c43397d89e13d6dcaa3365b733f4e0894b06ff9f31429ac44ba1f335"
+    },
+    {
+      "path": "lean/Quantitative/CutPersistence.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CutPersistence.lean",
+      "release_sha256": "6418d15fede6ad9e8fdd266b17cbab41dddb2ca5b63b006265a3d331e5514c02",
+      "original_sha256": "6418d15fede6ad9e8fdd266b17cbab41dddb2ca5b63b006265a3d331e5514c02"
+    },
+    {
+      "path": "lean/Quantitative/CyclicMatching.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/CyclicMatching.lean",
+      "release_sha256": "11e51b9928573dfd23635ad1803939c7381913025c2b452db71310fdb5518e36",
+      "original_sha256": "11e51b9928573dfd23635ad1803939c7381913025c2b452db71310fdb5518e36"
+    },
+    {
+      "path": "lean/Quantitative/DenseStageIteration.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/DenseStageIteration.lean",
+      "release_sha256": "62632cabe9aaa47c2049bfc24be6e1b3413dcdb1fcae9b57c5612dc5692327c1",
+      "original_sha256": "62632cabe9aaa47c2049bfc24be6e1b3413dcdb1fcae9b57c5612dc5692327c1"
+    },
+    {
+      "path": "lean/Quantitative/DenseStageStep.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/DenseStageStep.lean",
+      "release_sha256": "2d1107066b457790196d960bbc72a15292b53336f1d681ae701b01c99e803465",
+      "original_sha256": "2d1107066b457790196d960bbc72a15292b53336f1d681ae701b01c99e803465"
+    },
+    {
+      "path": "lean/Quantitative/DoubleTrace.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/DoubleTrace.lean",
+      "release_sha256": "a50d3ce4911b6a9e5bb25f852c554f54a963f48d06a8f960eb8dbf2ab661a7f4",
+      "original_sha256": "a50d3ce4911b6a9e5bb25f852c554f54a963f48d06a8f960eb8dbf2ab661a7f4"
+    },
+    {
+      "path": "lean/Quantitative/ElementaryCountFactors.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ElementaryCountFactors.lean",
+      "release_sha256": "cefd3f4318e7137f0a0dc3e0afbd537cc91e63d4154bc0c0233b9f5df01c0b85",
+      "original_sha256": "cefd3f4318e7137f0a0dc3e0afbd537cc91e63d4154bc0c0233b9f5df01c0b85"
+    },
+    {
+      "path": "lean/Quantitative/EmbeddedLinearCount.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/EmbeddedLinearCount.lean",
+      "release_sha256": "5945f7ed0d30847d67af4b02e395069f211139273c400d0cfc203b3f369adc27",
+      "original_sha256": "5945f7ed0d30847d67af4b02e395069f211139273c400d0cfc203b3f369adc27"
+    },
+    {
+      "path": "lean/Quantitative/FiniteFibers.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/FiniteFibers.lean",
+      "release_sha256": "f2a4a46ce8b0819cacee33dae986d849bd6c6e58275a5f7de683e3197f6ecc1b",
+      "original_sha256": "f2a4a46ce8b0819cacee33dae986d849bd6c6e58275a5f7de683e3197f6ecc1b"
+    },
+    {
+      "path": "lean/Quantitative/FiniteJointStates.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/FiniteJointStates.lean",
+      "release_sha256": "69a2569e5057ca18d1e50367712017e5e402d74a8318e6d6d4a2ea4dc5dd4020",
+      "original_sha256": "69a2569e5057ca18d1e50367712017e5e402d74a8318e6d6d4a2ea4dc5dd4020"
+    },
+    {
+      "path": "lean/Quantitative/FiniteParameters.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/FiniteParameters.lean",
+      "release_sha256": "bc19d6d2facb3a55ee75d7885c6fb20d15fe47b96e545b4b46e93ea67511714e",
+      "original_sha256": "bc19d6d2facb3a55ee75d7885c6fb20d15fe47b96e545b4b46e93ea67511714e"
+    },
+    {
+      "path": "lean/Quantitative/FiniteProgram.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/FiniteProgram.lean",
+      "release_sha256": "47b95076d9423db6833b88e6ac54ee3e3115dd3af92e2ec0f3a8c24874daad80",
+      "original_sha256": "47b95076d9423db6833b88e6ac54ee3e3115dd3af92e2ec0f3a8c24874daad80"
+    },
+    {
+      "path": "lean/Quantitative/FiniteRoleExecution.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/FiniteRoleExecution.lean",
+      "release_sha256": "7be78ccadcc855fdd19062bb67c3223c8a391b7322cf98efa7de4ad986819389",
+      "original_sha256": "7be78ccadcc855fdd19062bb67c3223c8a391b7322cf98efa7de4ad986819389"
+    },
+    {
+      "path": "lean/Quantitative/FiniteRoles.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/FiniteRoles.lean",
+      "release_sha256": "89451bf1579f46e81d535d75828a51a72909ec0b4dbc7188e0aacfbc19fd72a8",
+      "original_sha256": "89451bf1579f46e81d535d75828a51a72909ec0b4dbc7188e0aacfbc19fd72a8"
+    },
+    {
+      "path": "lean/Quantitative/FiniteTransfer.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/FiniteTransfer.lean",
+      "release_sha256": "f64fe6028eec1f5aaf2426e2a8f179def31a9a021053cb5f58a258a12780c6d4",
+      "original_sha256": "f64fe6028eec1f5aaf2426e2a8f179def31a9a021053cb5f58a258a12780c6d4"
+    },
+    {
+      "path": "lean/Quantitative/FrameAlgebra.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/FrameAlgebra.lean",
+      "release_sha256": "9b915691d0f9fb09b1d6069e23d1a73d48112daafd00193dcd998147c1d61434",
+      "original_sha256": "9b915691d0f9fb09b1d6069e23d1a73d48112daafd00193dcd998147c1d61434"
+    },
+    {
+      "path": "lean/Quantitative/FrameCounting.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/FrameCounting.lean",
+      "release_sha256": "8895d804220d52419b7fd5aa1d8a51a27dd0ce471c597d14d34a672181f0fdf7",
+      "original_sha256": "8895d804220d52419b7fd5aa1d8a51a27dd0ce471c597d14d34a672181f0fdf7"
+    },
+    {
+      "path": "lean/Quantitative/FrameOrbits.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/FrameOrbits.lean",
+      "release_sha256": "a1d60a68b9bcaeeddd30beffae2d5f443b398d76c19105880405427fc84dc6d4",
+      "original_sha256": "a1d60a68b9bcaeeddd30beffae2d5f443b398d76c19105880405427fc84dc6d4"
+    },
+    {
+      "path": "lean/Quantitative/FrameSetUniqueness.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/FrameSetUniqueness.lean",
+      "release_sha256": "f06f7635a015a8099ffe597673af8ac2f3d314f7b9e3928112ef79a22cb82a60",
+      "original_sha256": "f06f7635a015a8099ffe597673af8ac2f3d314f7b9e3928112ef79a22cb82a60"
+    },
+    {
+      "path": "lean/Quantitative/FullRunSimplicity.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/FullRunSimplicity.lean",
+      "release_sha256": "fee2377aad28a9a292c3b757a6b41f62219f6e187a2c2be87e294aff5905f9f4",
+      "original_sha256": "fee2377aad28a9a292c3b757a6b41f62219f6e187a2c2be87e294aff5905f9f4"
+    },
+    {
+      "path": "lean/Quantitative/GlobalSimplicity.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/GlobalSimplicity.lean",
+      "release_sha256": "138aa29cb3eb6353bd76265ecfe3dc13b16c3b428364a7926c427ca22830a2a7",
+      "original_sha256": "45a79f775b8bdf54040e26f1ff0970fe085e6e853981c6bafa33dd78e782bfd3",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/GridBackground.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/GridBackground.lean",
+      "release_sha256": "245fa2e021f39ccaa173a8beeda02537e21e707468a58ef2dd8ab0273cdce95e",
+      "original_sha256": "245fa2e021f39ccaa173a8beeda02537e21e707468a58ef2dd8ab0273cdce95e"
+    },
+    {
+      "path": "lean/Quantitative/GuardBackgrounds.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/GuardBackgrounds.lean",
+      "release_sha256": "4ea9783a2815f3cfd071aaac22f3ef2be3bd3ba016b48eaa779a388ac08b9014",
+      "original_sha256": "4ea9783a2815f3cfd071aaac22f3ef2be3bd3ba016b48eaa779a388ac08b9014"
+    },
+    {
+      "path": "lean/Quantitative/GuardCatalogue.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/GuardCatalogue.lean",
+      "release_sha256": "ab8ce4ab763705b24b07804e23bf1b33462fdc4d480979bf36e21ee074dcb1e2",
+      "original_sha256": "ab8ce4ab763705b24b07804e23bf1b33462fdc4d480979bf36e21ee074dcb1e2"
+    },
+    {
+      "path": "lean/Quantitative/GuardCollisionProjection.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/GuardCollisionProjection.lean",
+      "release_sha256": "d5468366a774bd56614bd6533234ee77bd2898b1865041661ce271fb340363a4",
+      "original_sha256": "d5468366a774bd56614bd6533234ee77bd2898b1865041661ce271fb340363a4"
+    },
+    {
+      "path": "lean/Quantitative/GuardCoordinates.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/GuardCoordinates.lean",
+      "release_sha256": "54729b681d498410908e0614aa5dbe8248a0c51543f27c720dfa48d07cfeed32",
+      "original_sha256": "54729b681d498410908e0614aa5dbe8248a0c51543f27c720dfa48d07cfeed32"
+    },
+    {
+      "path": "lean/Quantitative/GuardEvents.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/GuardEvents.lean",
+      "release_sha256": "11408984fee0e34507a762a86358e172ec9f7f8a0a1bae8a1dcbe8ecdc957864",
+      "original_sha256": "11408984fee0e34507a762a86358e172ec9f7f8a0a1bae8a1dcbe8ecdc957864"
+    },
+    {
+      "path": "lean/Quantitative/GuardPositions.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/GuardPositions.lean",
+      "release_sha256": "7eafaba6d34a78b71ded2c1e4092b850f3149381a35a3b47697914d809f7ca87",
+      "original_sha256": "7eafaba6d34a78b71ded2c1e4092b850f3149381a35a3b47697914d809f7ca87"
+    },
+    {
+      "path": "lean/Quantitative/InitialNormalRun.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/InitialNormalRun.lean",
+      "release_sha256": "2d8ce576dc68af28a437315d2231df49e0028f4e5ecd8cc1259fc2d9179baf06",
+      "original_sha256": "63bcbce634642c760793365b293510b9434c8a9ccc783305ebae29893e8c64cd",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/JointStates.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/JointStates.lean",
+      "release_sha256": "b45ec015a06640edb122cff2a6aa7a27e749b6d1bfd38896730d53d503b35809",
+      "original_sha256": "b45ec015a06640edb122cff2a6aa7a27e749b6d1bfd38896730d53d503b35809"
+    },
+    {
+      "path": "lean/Quantitative/LabelCompletion.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/LabelCompletion.lean",
+      "release_sha256": "71f9cdf1e45219ceb2a5fa05edd8053ffc4d844733537eff24df9f6bd1de1a08",
+      "original_sha256": "71f9cdf1e45219ceb2a5fa05edd8053ffc4d844733537eff24df9f6bd1de1a08"
+    },
+    {
+      "path": "lean/Quantitative/LinearCount.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/LinearCount.lean",
+      "release_sha256": "ce462c499027a29e52d8ea557e63f19c40bac6a4063e12a26febf32999f2b5ce",
+      "original_sha256": "ce462c499027a29e52d8ea557e63f19c40bac6a4063e12a26febf32999f2b5ce"
+    },
+    {
+      "path": "lean/Quantitative/LiteralEnvelope.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/LiteralEnvelope.lean",
+      "release_sha256": "9b7faf2799272a4d56c47bb90f6f14091feb40f5456354ab0b72a59f9455fb07",
+      "original_sha256": "9b7faf2799272a4d56c47bb90f6f14091feb40f5456354ab0b72a59f9455fb07"
+    },
+    {
+      "path": "lean/Quantitative/LiteralSchedule.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/LiteralSchedule.lean",
+      "release_sha256": "7817f67d2a17635acc17d383d34ab0bd5e474d261ec349f5c8dc8bc42127b778",
+      "original_sha256": "7817f67d2a17635acc17d383d34ab0bd5e474d261ec349f5c8dc8bc42127b778"
+    },
+    {
+      "path": "lean/Quantitative/LiteralState.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/LiteralState.lean",
+      "release_sha256": "f28ea2217488be79e47a3af8c06114a80141b707418ad9913fb78895d70612e2",
+      "original_sha256": "f28ea2217488be79e47a3af8c06114a80141b707418ad9913fb78895d70612e2"
+    },
+    {
+      "path": "lean/Quantitative/LiteralTrail.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/LiteralTrail.lean",
+      "release_sha256": "ee61196709c3a4201acbd13722e6534a3087f0065f29bd9eddbfa5cc3a2a467b",
+      "original_sha256": "ee61196709c3a4201acbd13722e6534a3087f0065f29bd9eddbfa5cc3a2a467b"
+    },
+    {
+      "path": "lean/Quantitative/MacroCatalogue.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/MacroCatalogue.lean",
+      "release_sha256": "c5f5b30feca926ca62ebf9bbf6758751b998434bee93e54b48867b101dd49d8b",
+      "original_sha256": "c5f5b30feca926ca62ebf9bbf6758751b998434bee93e54b48867b101dd49d8b"
+    },
+    {
+      "path": "lean/Quantitative/ModularRoots.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ModularRoots.lean",
+      "release_sha256": "3c6b07d6918b450e73f8ebae260d925c81ef754c76088029c243a844a2bc97ea",
+      "original_sha256": "3c6b07d6918b450e73f8ebae260d925c81ef754c76088029c243a844a2bc97ea"
+    },
+    {
+      "path": "lean/Quantitative/NearbyBlocks.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/NearbyBlocks.lean",
+      "release_sha256": "5d8c5787fdaa6b433f54a860b40f9b468dfc64ae7604fb78394aff35450977d5",
+      "original_sha256": "463b7cd1369cc22fa0095055b173a598ab5cc7cf33368963d51252919f195085",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/NeighbourGeometry.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/NeighbourGeometry.lean",
+      "release_sha256": "ed93858c15cb1bbfb3e7f502acd5bae95ad661fbe5040f43a8cfa8d4d1cb7a7d",
+      "original_sha256": "ed93858c15cb1bbfb3e7f502acd5bae95ad661fbe5040f43a8cfa8d4d1cb7a7d"
+    },
+    {
+      "path": "lean/Quantitative/NormalActualSweeps.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/NormalActualSweeps.lean",
+      "release_sha256": "20b883a83a744ebf927fcaf125943cb6d194add04fac77d6dbf228c9b324f774",
+      "original_sha256": "ccc9777b06fa01450fa3bcbb6e33b911cba792f131f2003aacb99fb2379cfc63",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/NormalArithmetic.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/NormalArithmetic.lean",
+      "release_sha256": "64a6686d55fe89d63ef146e6f44f21099159e25182b0e366306bab069bb8a6f1",
+      "original_sha256": "64a6686d55fe89d63ef146e6f44f21099159e25182b0e366306bab069bb8a6f1"
+    },
+    {
+      "path": "lean/Quantitative/NormalContour.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/NormalContour.lean",
+      "release_sha256": "67219bbf8eade87634984294b099abf0a70a20063446d3ae6bd3fca7e38a9099",
+      "original_sha256": "6204d84bad62693063125769e38852fd760272e4b5aed4262c08a798187ed3e0",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/NormalCuts.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/NormalCuts.lean",
+      "release_sha256": "db456aa7aad326b47f3a10f5f9fed17c7cdde58034b7007d4702fa900fbfa6c3",
+      "original_sha256": "d4386a1d15bcf991eb3ee0368c78c3abdcc208ea05bb82c5c6fb5874f686cd32",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/NormalExactCount.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/NormalExactCount.lean",
+      "release_sha256": "f0d763a9218e1ded6b55e0870cedf9277e4913bc0ceafbd56409c976a4551fe9",
+      "original_sha256": "af9050f91b04bafff75a515ec386edc756f5386cfbbea4f9b4375a459517b6c9",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/NormalPrefixes.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/NormalPrefixes.lean",
+      "release_sha256": "05809f7293554f96ae1c866262e8d0fea6a8f836ff20495296d17ef1ebaaa885",
+      "original_sha256": "05809f7293554f96ae1c866262e8d0fea6a8f836ff20495296d17ef1ebaaa885"
+    },
+    {
+      "path": "lean/Quantitative/NormalSegments.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/NormalSegments.lean",
+      "release_sha256": "598b44dbad1ca4b52bc21eb2dcf54b10647491adc94b2a443f2c98ad8c5236a7",
+      "original_sha256": "f134c3eb2a16596550481db42f059f042b12ece74acacc74edf4bf0433801f69",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/NormalSweepLocal.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/NormalSweepLocal.lean",
+      "release_sha256": "9fd14eebabe2990df06bb634ed6fe3ff9e6e6f5a8d29c0a3fb7aefdd4e233f7b",
+      "original_sha256": "6872186051be767a78a06068aed5084fc13ad8a1c08e9353c61b0565e3b60bdd",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/NormalTraceHeads.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/NormalTraceHeads.lean",
+      "release_sha256": "e85570a09522b3b70fef60e107b0cb013db1e2690c0b8962336a97021280fa9a",
+      "original_sha256": "e85570a09522b3b70fef60e107b0cb013db1e2690c0b8962336a97021280fa9a"
+    },
+    {
+      "path": "lean/Quantitative/NumericalAssembly.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/NumericalAssembly.lean",
+      "release_sha256": "87531ab4b14b79f0ded04ad198eef3a0894f3a019e0afb7cacd9127690f5da0c",
+      "original_sha256": "87531ab4b14b79f0ded04ad198eef3a0894f3a019e0afb7cacd9127690f5da0c"
+    },
+    {
+      "path": "lean/Quantitative/OldCirclePrefix.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/OldCirclePrefix.lean",
+      "release_sha256": "ca37c28435766f8c452e378a547e6e6d64d73397f246fa2dbd6ce5adb1c8226e",
+      "original_sha256": "ca37c28435766f8c452e378a547e6e6d64d73397f246fa2dbd6ce5adb1c8226e"
+    },
+    {
+      "path": "lean/Quantitative/OldCircleProjection.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/OldCircleProjection.lean",
+      "release_sha256": "056a70076bf78c8430d72f784e54702884b8d146c90972769e527c95daa400ee",
+      "original_sha256": "056a70076bf78c8430d72f784e54702884b8d146c90972769e527c95daa400ee"
+    },
+    {
+      "path": "lean/Quantitative/OneUpdateSimplicity.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/OneUpdateSimplicity.lean",
+      "release_sha256": "215789b20cfc76de20e32623343d04d8c8e440c2470556f39cb1ea40de234e22",
+      "original_sha256": "215789b20cfc76de20e32623343d04d8c8e440c2470556f39cb1ea40de234e22"
+    },
+    {
+      "path": "lean/Quantitative/OriginTransport.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/OriginTransport.lean",
+      "release_sha256": "8658ce578c7d0ac77a75e69ead385805a6903c9e750eb6ac8eb150550c973147",
+      "original_sha256": "8658ce578c7d0ac77a75e69ead385805a6903c9e750eb6ac8eb150550c973147"
+    },
+    {
+      "path": "lean/Quantitative/PhasedControlOrder.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/PhasedControlOrder.lean",
+      "release_sha256": "156082e5e3861174f11f74ba8cbd631d234d724a47c1fdc48f7f23e559a93df4",
+      "original_sha256": "158bfe7c3eb2321460c1b99e6df4015c8eefae4a429fcfb499bd89b82fc08891",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/PhysicalGuardExclusion.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/PhysicalGuardExclusion.lean",
+      "release_sha256": "c7e18510f0337d20302508640e540eeadd7aeaf478ff31857b1b9eea5e250950",
+      "original_sha256": "c7e18510f0337d20302508640e540eeadd7aeaf478ff31857b1b9eea5e250950"
+    },
+    {
+      "path": "lean/Quantitative/PhysicalJointStates.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/PhysicalJointStates.lean",
+      "release_sha256": "ecedbb4e8bd8ad84479a7fb2d540193552b0d4a2c2940dd89bea9b099ae25ba4",
+      "original_sha256": "ecedbb4e8bd8ad84479a7fb2d540193552b0d4a2c2940dd89bea9b099ae25ba4"
+    },
+    {
+      "path": "lean/Quantitative/PhysicalOldCuts.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/PhysicalOldCuts.lean",
+      "release_sha256": "4dcf982b2527b5027648cb978efc4053852d2117114ba3a479d05c6a1cce730d",
+      "original_sha256": "4dcf982b2527b5027648cb978efc4053852d2117114ba3a479d05c6a1cce730d"
+    },
+    {
+      "path": "lean/Quantitative/PortReachability.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/PortReachability.lean",
+      "release_sha256": "32ccea1e2888851dde39cfac26dee10e22d11089459a62607b409d9c3d31fe57",
+      "original_sha256": "32ccea1e2888851dde39cfac26dee10e22d11089459a62607b409d9c3d31fe57"
+    },
+    {
+      "path": "lean/Quantitative/PositiveSchedule.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/PositiveSchedule.lean",
+      "release_sha256": "280aa3b53632cbe4cd85fcbdbf8cb54d09dd771ede48a12aba2cdf03399fd89d",
+      "original_sha256": "280aa3b53632cbe4cd85fcbdbf8cb54d09dd771ede48a12aba2cdf03399fd89d"
+    },
+    {
+      "path": "lean/Quantitative/RationalProducts.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RationalProducts.lean",
+      "release_sha256": "02cfc9f8b5466441c6786b892f9bfc0fd3cab7192a30a5bbbd4720447cb4fa9c",
+      "original_sha256": "02cfc9f8b5466441c6786b892f9bfc0fd3cab7192a30a5bbbd4720447cb4fa9c"
+    },
+    {
+      "path": "lean/Quantitative/RationalTransfer.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RationalTransfer.lean",
+      "release_sha256": "4faf95e2dab1a168f398beb4012192ee426d68dd84866c0f8b6d8ae60d6b132d",
+      "original_sha256": "4faf95e2dab1a168f398beb4012192ee426d68dd84866c0f8b6d8ae60d6b132d"
+    },
+    {
+      "path": "lean/Quantitative/RelativeProducts.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RelativeProducts.lean",
+      "release_sha256": "7e278459a3cd2f162613ec84ac746d33532dcedbfc0616395aa8364a82cfc154",
+      "original_sha256": "7e278459a3cd2f162613ec84ac746d33532dcedbfc0616395aa8364a82cfc154"
+    },
+    {
+      "path": "lean/Quantitative/RendererOffsets.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RendererOffsets.lean",
+      "release_sha256": "667b7515fa785384c5d677e0876081aab43b2543b21261071adf6b8e94a53c62",
+      "original_sha256": "667b7515fa785384c5d677e0876081aab43b2543b21261071adf6b8e94a53c62"
+    },
+    {
+      "path": "lean/Quantitative/RendererReindex.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RendererReindex.lean",
+      "release_sha256": "d9e9c8b3f644f73f1d7305c462ed1f05f8438e40450ade5a5e8f4d8c540816f0",
+      "original_sha256": "d9e9c8b3f644f73f1d7305c462ed1f05f8438e40450ade5a5e8f4d8c540816f0"
+    },
+    {
+      "path": "lean/Quantitative/RepairGroups.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RepairGroups.lean",
+      "release_sha256": "94dd37b918022bff632f0f34e735aa1af0905e2da9b075a8dcfc03d24089afde",
+      "original_sha256": "94dd37b918022bff632f0f34e735aa1af0905e2da9b075a8dcfc03d24089afde"
+    },
+    {
+      "path": "lean/Quantitative/RepairIntervals.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RepairIntervals.lean",
+      "release_sha256": "c86ab44fcffaa94ea428a402be5f7c85ae8df462a36826120e5532f49d7587d3",
+      "original_sha256": "c86ab44fcffaa94ea428a402be5f7c85ae8df462a36826120e5532f49d7587d3"
+    },
+    {
+      "path": "lean/Quantitative/RepairProgram.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RepairProgram.lean",
+      "release_sha256": "b83bdbe7c0eb2952bef3ec19d070cc04234c305b6e23e291ba3a8d1903d25b94",
+      "original_sha256": "b83bdbe7c0eb2952bef3ec19d070cc04234c305b6e23e291ba3a8d1903d25b94"
+    },
+    {
+      "path": "lean/Quantitative/RetainedControlOrder.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RetainedControlOrder.lean",
+      "release_sha256": "c39b1c90fcb8c4312f8869094c387aee6636e52fff303695c17d367518ffd5a7",
+      "original_sha256": "c39b1c90fcb8c4312f8869094c387aee6636e52fff303695c17d367518ffd5a7"
+    },
+    {
+      "path": "lean/Quantitative/RobustMatching.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RobustMatching.lean",
+      "release_sha256": "b2f51f3c9b33879697f3102cfe5c5038e3d2bdddbded5fd87060c0f4c32fd02f",
+      "original_sha256": "b2f51f3c9b33879697f3102cfe5c5038e3d2bdddbded5fd87060c0f4c32fd02f"
+    },
+    {
+      "path": "lean/Quantitative/RobustReindex.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RobustReindex.lean",
+      "release_sha256": "c035731dab5354f14f6f0fd33ef7cabc9037039abd45916faf953773756b2d20",
+      "original_sha256": "c035731dab5354f14f6f0fd33ef7cabc9037039abd45916faf953773756b2d20"
+    },
+    {
+      "path": "lean/Quantitative/RobustSafety.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RobustSafety.lean",
+      "release_sha256": "42cac0853e6b823c818b15872f5a4a7003ed724fba311d047de7876f42e4e77b",
+      "original_sha256": "0f6df3bfbd2c140c067a761c7c7c5f85aa00920a3586a59b6b87f79949fe53cb",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/RoleComparison.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RoleComparison.lean",
+      "release_sha256": "019bffc7203a9b71dfa582f7bf68dfb781ec797da24dfa155035461a6ea5edd2",
+      "original_sha256": "019bffc7203a9b71dfa582f7bf68dfb781ec797da24dfa155035461a6ea5edd2"
+    },
+    {
+      "path": "lean/Quantitative/RowValidity.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/RowValidity.lean",
+      "release_sha256": "36beab02e611ce1683f92b2cf380f55c9df57f5290eac649984cfd4a0d541294",
+      "original_sha256": "36beab02e611ce1683f92b2cf380f55c9df57f5290eac649984cfd4a0d541294"
+    },
+    {
+      "path": "lean/Quantitative/SafeConnectors.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SafeConnectors.lean",
+      "release_sha256": "98e18136956aa5b6da7020c444295d36d5a8eafe6db4fd9947e183b58ee5fe11",
+      "original_sha256": "98e18136956aa5b6da7020c444295d36d5a8eafe6db4fd9947e183b58ee5fe11"
+    },
+    {
+      "path": "lean/Quantitative/ScheduleArithmetic.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ScheduleArithmetic.lean",
+      "release_sha256": "1f9c91c9f96eab2cecea31d35151b44a763e97fece6081f956fcc2a9b7327cce",
+      "original_sha256": "1f9c91c9f96eab2cecea31d35151b44a763e97fece6081f956fcc2a9b7327cce"
+    },
+    {
+      "path": "lean/Quantitative/ScheduleEndpoint.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ScheduleEndpoint.lean",
+      "release_sha256": "4c1de73d1a2d279b17488b670a9a119882632a5032ddde9045b8423b99122421",
+      "original_sha256": "4c1de73d1a2d279b17488b670a9a119882632a5032ddde9045b8423b99122421"
+    },
+    {
+      "path": "lean/Quantitative/ScheduledTransfer.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ScheduledTransfer.lean",
+      "release_sha256": "7c0e7bbb5e8c3027f95ee384e9375b45dd7477fe1ca3033530d6ddaeaccc36c5",
+      "original_sha256": "7c0e7bbb5e8c3027f95ee384e9375b45dd7477fe1ca3033530d6ddaeaccc36c5"
+    },
+    {
+      "path": "lean/Quantitative/ShortBoundarySimplicity.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/ShortBoundarySimplicity.lean",
+      "release_sha256": "57cae399ca985c6bce9df0b6f2dab036219eb03697146719e11a7417ef4d50b9",
+      "original_sha256": "57cae399ca985c6bce9df0b6f2dab036219eb03697146719e11a7417ef4d50b9"
+    },
+    {
+      "path": "lean/Quantitative/SortedCuts.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SortedCuts.lean",
+      "release_sha256": "0551bcb72165a26642fd1561c531ac8ed28110f616050e7d38ce0687f1c11e43",
+      "original_sha256": "0551bcb72165a26642fd1561c531ac8ed28110f616050e7d38ce0687f1c11e43"
+    },
+    {
+      "path": "lean/Quantitative/SortedFrameSupply.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SortedFrameSupply.lean",
+      "release_sha256": "41bf45b3f58c88e33b42cd82dabb7a6f3b980877cf073da36a5887f7ff0dc67e",
+      "original_sha256": "41bf45b3f58c88e33b42cd82dabb7a6f3b980877cf073da36a5887f7ff0dc67e"
+    },
+    {
+      "path": "lean/Quantitative/SortedFrames.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SortedFrames.lean",
+      "release_sha256": "968cfe64914adc9214575e99758f9994f7822f539fa6470fbe067729897317d6",
+      "original_sha256": "968cfe64914adc9214575e99758f9994f7822f539fa6470fbe067729897317d6"
+    },
+    {
+      "path": "lean/Quantitative/SourceAdvancement.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SourceAdvancement.lean",
+      "release_sha256": "c6673fa199c84813aecc28d460a877c70141188e2756131cb77a0bdfc1c83a4a",
+      "original_sha256": "c6673fa199c84813aecc28d460a877c70141188e2756131cb77a0bdfc1c83a4a"
+    },
+    {
+      "path": "lean/Quantitative/SourceAlphabet.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SourceAlphabet.lean",
+      "release_sha256": "3f7dc4e614a7740fbf489d5f0faed76c524dcf2df3939b01ce16d023f5420ed0",
+      "original_sha256": "3f7dc4e614a7740fbf489d5f0faed76c524dcf2df3939b01ce16d023f5420ed0"
+    },
+    {
+      "path": "lean/Quantitative/SourceComplement.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SourceComplement.lean",
+      "release_sha256": "3b56486144e3b3cc3d9f366e103551e373ed574e46bb188de37c2c92daf33186",
+      "original_sha256": "3b56486144e3b3cc3d9f366e103551e373ed574e46bb188de37c2c92daf33186"
+    },
+    {
+      "path": "lean/Quantitative/SourceCountErrors.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SourceCountErrors.lean",
+      "release_sha256": "af458216fdd3ab314012d4d8585de837b43edc046e907a8fa446c10feabd4511",
+      "original_sha256": "af458216fdd3ab314012d4d8585de837b43edc046e907a8fa446c10feabd4511"
+    },
+    {
+      "path": "lean/Quantitative/SourceCountFactors.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SourceCountFactors.lean",
+      "release_sha256": "cb66b6bb8d152cdfb747c6aff9d5fc3134e62e349709ec4c021f9b147c97796c",
+      "original_sha256": "cb66b6bb8d152cdfb747c6aff9d5fc3134e62e349709ec4c021f9b147c97796c"
+    },
+    {
+      "path": "lean/Quantitative/SourceErasure.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SourceErasure.lean",
+      "release_sha256": "826de396bcd817152b1868330b0581460f2f20381700338df2f8530535fd9b71",
+      "original_sha256": "826de396bcd817152b1868330b0581460f2f20381700338df2f8530535fd9b71"
+    },
+    {
+      "path": "lean/Quantitative/SourceFamilyAdapter.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SourceFamilyAdapter.lean",
+      "release_sha256": "0ee283577a24887c36d469b3c3c12fd59b48bbdf4bbdba301d3954607732f288",
+      "original_sha256": "0ee283577a24887c36d469b3c3c12fd59b48bbdf4bbdba301d3954607732f288"
+    },
+    {
+      "path": "lean/Quantitative/SourceGeometry.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SourceGeometry.lean",
+      "release_sha256": "57d97c0eef53c8725950a695c0572304a14566c3175334c9b706fc397a2a0dea",
+      "original_sha256": "57d97c0eef53c8725950a695c0572304a14566c3175334c9b706fc397a2a0dea"
+    },
+    {
+      "path": "lean/Quantitative/SourceInventory.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SourceInventory.lean",
+      "release_sha256": "d931a9cfec1339537ebb352004564ece3afdb80209c9869a3b11281b990ae107",
+      "original_sha256": "d931a9cfec1339537ebb352004564ece3afdb80209c9869a3b11281b990ae107"
+    },
+    {
+      "path": "lean/Quantitative/SourceProjection.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SourceProjection.lean",
+      "release_sha256": "d8a4fe108bb62fe59f068a77f232d2b66b75063f5ce8a45e41045cbbc39c4a64",
+      "original_sha256": "d8a4fe108bb62fe59f068a77f232d2b66b75063f5ce8a45e41045cbbc39c4a64"
+    },
+    {
+      "path": "lean/Quantitative/SourceRelabeling.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SourceRelabeling.lean",
+      "release_sha256": "5041166da45790c987a4b3daaf364d11ff71f5fbeb0942c7f7c3d4c4f630f475",
+      "original_sha256": "5041166da45790c987a4b3daaf364d11ff71f5fbeb0942c7f7c3d4c4f630f475"
+    },
+    {
+      "path": "lean/Quantitative/SourceUniverse.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SourceUniverse.lean",
+      "release_sha256": "457d570c3e738a57cda4afaf60af34caa0d4819e65b6fe3427f31a4b5655c0c4",
+      "original_sha256": "457d570c3e738a57cda4afaf60af34caa0d4819e65b6fe3427f31a4b5655c0c4"
+    },
+    {
+      "path": "lean/Quantitative/SparseStageIteration.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SparseStageIteration.lean",
+      "release_sha256": "d6511713c791bed4024bf971ecbb9b1e272f56c2570dc0e7e0619df96e3eec71",
+      "original_sha256": "d6511713c791bed4024bf971ecbb9b1e272f56c2570dc0e7e0619df96e3eec71"
+    },
+    {
+      "path": "lean/Quantitative/StageEndpoints.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/StageEndpoints.lean",
+      "release_sha256": "d2315a1ab18c256c1597025393309cbec975ac4c59210539a2d9673945db7f47",
+      "original_sha256": "d2315a1ab18c256c1597025393309cbec975ac4c59210539a2d9673945db7f47"
+    },
+    {
+      "path": "lean/Quantitative/StageExtension.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/StageExtension.lean",
+      "release_sha256": "90b63b574170d092ecd8da373294794a06138d4610877594cbad95fc1189d41f",
+      "original_sha256": "90b63b574170d092ecd8da373294794a06138d4610877594cbad95fc1189d41f"
+    },
+    {
+      "path": "lean/Quantitative/StageNormalization.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/StageNormalization.lean",
+      "release_sha256": "1ca8bed9a03181e9cb213e072b896d333c508d87c8c11a8d340ebbe6be706dbe",
+      "original_sha256": "1ca8bed9a03181e9cb213e072b896d333c508d87c8c11a8d340ebbe6be706dbe"
+    },
+    {
+      "path": "lean/Quantitative/StageSourceCertificate.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/StageSourceCertificate.lean",
+      "release_sha256": "f62799aa9d458193f835b4dcb82c3b9c67889f0423a3e6910a4c6b3cdd1f8d4e",
+      "original_sha256": "f62799aa9d458193f835b4dcb82c3b9c67889f0423a3e6910a4c6b3cdd1f8d4e"
+    },
+    {
+      "path": "lean/Quantitative/StageState.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/StageState.lean",
+      "release_sha256": "7ef945b18e6180a13871ff3609158bb159a27ddeffcd1d0f89ab3da732e2859b",
+      "original_sha256": "7ef945b18e6180a13871ff3609158bb159a27ddeffcd1d0f89ab3da732e2859b"
+    },
+    {
+      "path": "lean/Quantitative/StationaryCircle.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/StationaryCircle.lean",
+      "release_sha256": "ff357eb5cf647d4ff7a35876f2cdd34005d97064a79e0592822f08f36158fd89",
+      "original_sha256": "ff357eb5cf647d4ff7a35876f2cdd34005d97064a79e0592822f08f36158fd89"
+    },
+    {
+      "path": "lean/Quantitative/StationaryRelations.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/StationaryRelations.lean",
+      "release_sha256": "e9edc7745c4ca57682125cf93969d7e552e8d3df725e281e80da11d43719cc1e",
+      "original_sha256": "e9edc7745c4ca57682125cf93969d7e552e8d3df725e281e80da11d43719cc1e"
+    },
+    {
+      "path": "lean/Quantitative/StationarySuccessor.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/StationarySuccessor.lean",
+      "release_sha256": "d747df23108dcbd978af9fbceee9751e58fd8c354ad7de7acb714edd895b5f2d",
+      "original_sha256": "d747df23108dcbd978af9fbceee9751e58fd8c354ad7de7acb714edd895b5f2d"
+    },
+    {
+      "path": "lean/Quantitative/StationaryUpdate.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/StationaryUpdate.lean",
+      "release_sha256": "400c1c26f0a464a003feaee40c592c564b26355982d0ee9a7b53e0b7aaf70ff8",
+      "original_sha256": "400c1c26f0a464a003feaee40c592c564b26355982d0ee9a7b53e0b7aaf70ff8"
+    },
+    {
+      "path": "lean/Quantitative/StationaryWeightTransport.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/StationaryWeightTransport.lean",
+      "release_sha256": "c57d65c8b9d8be47a81cf07a4ea3c34fd484a6ff5b61a7b06621785ed3081317",
+      "original_sha256": "c57d65c8b9d8be47a81cf07a4ea3c34fd484a6ff5b61a7b06621785ed3081317"
+    },
+    {
+      "path": "lean/Quantitative/StoppingBound.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/StoppingBound.lean",
+      "release_sha256": "ee2162dd4245b8e7dfc763a2fe5c2fb35e5ef6c066724aabf1fcad9d5479e42d",
+      "original_sha256": "719a7c533e85cde1ad2e04654b201848b9737fafc94b1cf7602e537fb399f09e",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/SumPoint.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SumPoint.lean",
+      "release_sha256": "d096e066c1ec8c4271ab9f52eab14c23ae90f3289338830cc82320b6904c74dd",
+      "original_sha256": "d096e066c1ec8c4271ab9f52eab14c23ae90f3289338830cc82320b6904c74dd"
+    },
+    {
+      "path": "lean/Quantitative/SweepOffsets.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/SweepOffsets.lean",
+      "release_sha256": "1647723b73cdf074ae01e31b4f7a96ac03ecfb2488e4d6707b78497a90d3cd5b",
+      "original_sha256": "1647723b73cdf074ae01e31b4f7a96ac03ecfb2488e4d6707b78497a90d3cd5b"
+    },
+    {
+      "path": "lean/Quantitative/TargetTrace.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/TargetTrace.lean",
+      "release_sha256": "30e69ec0c47f26e3fb27ff6d1c4cc3d541bc0ef8def78fff3666d1efa08d103e",
+      "original_sha256": "30e69ec0c47f26e3fb27ff6d1c4cc3d541bc0ef8def78fff3666d1efa08d103e"
+    },
+    {
+      "path": "lean/Quantitative/TraceComposition.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/TraceComposition.lean",
+      "release_sha256": "1fbe374facf173e18f2d0dce016509595497b08c073716ba666a334b26ab6239",
+      "original_sha256": "1fbe374facf173e18f2d0dce016509595497b08c073716ba666a334b26ab6239"
+    },
+    {
+      "path": "lean/Quantitative/TraceDisplacement.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/TraceDisplacement.lean",
+      "release_sha256": "35d5296cb4429bbfef10b2a5a3c317ddcf94e1f5298b1647aa618c53ab8f925e",
+      "original_sha256": "35d5296cb4429bbfef10b2a5a3c317ddcf94e1f5298b1647aa618c53ab8f925e"
+    },
+    {
+      "path": "lean/Quantitative/TraceLocalSimplicity.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/TraceLocalSimplicity.lean",
+      "release_sha256": "15c037176ea0b502554167341e93422998288727161755590bd2058c2d64fdf1",
+      "original_sha256": "885bb66d8f9fc1316d2ef7db62d81f47aa8ff3d620df90a0316dc67166762d5e",
+      "modified": "Jay Pantone with Codex, 12 December 2026"
+    },
+    {
+      "path": "lean/Quantitative/TraceSteps.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/TraceSteps.lean",
+      "release_sha256": "6b09f8c91a19b4c8443fe0a70cb4a73482bc874333d33590c8d14c192660ae1f",
+      "original_sha256": "6b09f8c91a19b4c8443fe0a70cb4a73482bc874333d33590c8d14c192660ae1f"
+    },
+    {
+      "path": "lean/Quantitative/TranslatedControlOrder.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/TranslatedControlOrder.lean",
+      "release_sha256": "ec68a0bbc9e29e5cd73a6efd95b013f4e4ab502db2ebecb906035a805238c66d",
+      "original_sha256": "ec68a0bbc9e29e5cd73a6efd95b013f4e4ab502db2ebecb906035a805238c66d"
+    },
+    {
+      "path": "lean/Quantitative/TranslatedRenderer.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/TranslatedRenderer.lean",
+      "release_sha256": "a674ac3585df6de913685479e48dad62d2cf9eb14604f3ef041defa9d11c86ec",
+      "original_sha256": "a674ac3585df6de913685479e48dad62d2cf9eb14604f3ef041defa9d11c86ec"
+    },
+    {
+      "path": "lean/Quantitative/WordBounds.lean",
+      "original_source": "B-59/upstream/lean/Quantitative/WordBounds.lean",
+      "release_sha256": "1c50cdef24e49afcd32c6fd4e27c2e92e36880b45a98b1abb326c4e669bca517",
+      "original_sha256": "1c50cdef24e49afcd32c6fd4e27c2e92e36880b45a98b1abb326c4e669bca517"
     }
   ]
 }

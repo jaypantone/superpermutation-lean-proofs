@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.AdjacentBlocks
 import Quantitative.ActualInterval
 
@@ -61,7 +62,7 @@ theorem nearby_blocks_disjoint [DecidableEq α] (hM : 3 ≤ M) (hk : 3 ≤ k)
     (htestBackground : ∀ i, backgroundTest (background i) = true)
     (htestControl : ∀ c, backgroundTest (embed c) = false)
     (assignment : FiniteRoles.Role k ≃ Control) (cuts : Fin k → Fin M)
-    (hrobust : Robust (fun j => cutValue (cuts j)))
+    (hrobust : Wide (fun j => cutValue (cuts j)))
     (batches : List (List (Fin k)))
     (horders : ∀ order ∈ batches, order.Perm (List.finRange k))
     (gap : Nat) (sweeps : List Nat) (finalGap first last : Nat)

@@ -1,9 +1,11 @@
 import Round4.MeetingWindows
 
+set_option maxRecDepth 4096
+
 namespace Round4.AffineBlocks
 open Finset
 variable {K : Type} [Field K] [Fintype K] [DecidableEq K] {d : Nat}
-variable {x : Fin (d+3) ↪ K} {a : Line K}
+variable {x : Fin (d+3) ≃ Option K} {a : Line K}
 
 noncomputable def foreignGuards (b : Neighbour x a) := univ.map (privateGuards b)
 
@@ -23,15 +25,14 @@ theorem one_other (b c : Neighbour x a) (ne : b≠c) :
   have eq := card_le_one.mp (overlap x b.val c.val (fun e => ne (Subtype.ext e))) _ (common i hi) _ (common j hj)
   exact (privateGuards b).injective (Subtype.ext eq)
 
-/-- Private guards reserved for one of sixteen distinct meeting blocks.
-All other fifteen native/gap events ignore these sites. -/
-theorem reserve_private (blocks : Fin 16 ↪ Neighbour x a) (i : Fin 16) :
-    ∃ fresh : Finset (Fin (d+2)), d+3≤fresh.card+16 ∧
+/-- The other tests ignore the private guards retained for this line. -/
+theorem reserve_private {ν : ℕ} (blocks : Fin (ν+1) ↪ Neighbour x a) (i : Fin (ν+1)) :
+    ∃ fresh : Finset (Fin (d+2)), d+3≤fresh.card+(ν+1) ∧
       ∀ l∈fresh, ∀ j, j≠i → privateGuards (blocks i) l∉foreignGuards (blocks j) := by
   classical
   let old (j) := univ.filter (fun l => privateGuards (blocks i) l∈foreignGuards (blocks j))
   let gone := (univ.erase i).biUnion old
-  have limit : gone.card≤15 := (card_biUnion_le_card_mul _ old 1 (fun j hj =>
+  have limit : gone.card≤ν := (card_biUnion_le_card_mul _ old 1 (fun j hj =>
     one_other _ _ (blocks.injective.ne (Ne.symm (ne_of_mem_erase hj))))).trans (by simp)
   refine ⟨goneᶜ,?_,?_⟩
   · rw [card_compl,Fintype.card_fin]; omega
@@ -39,4 +40,3 @@ theorem reserve_private (blocks : Fin 16 ↪ Neighbour x a) (i : Fin 16) :
     exact (mem_compl.mp hl) (mem_biUnion.mpr ⟨j,mem_erase.mpr ⟨ne,mem_univ _⟩,mem_filter.mpr ⟨mem_univ _,inside⟩⟩)
 
 end Round4.AffineBlocks
-

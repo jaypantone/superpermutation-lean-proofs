@@ -9,7 +9,9 @@ attribute [local instance 10] Classical.propDecidable
 
 def DifferenceHit (t : Nat) (w : Fin d → ZMod M) : Prop :=
   let x := labelledSite w
-  ∃ a b c e, NontrivialDiff a b c e ∧ x a-x b-(x c-x e) ∈ signedBox M t
+  ∃ h : Bool, ∃ b c e,
+    let a := if h then (0 : Fin (d+1)).succ else 0
+    NontrivialDiff a b c e ∧ x a-x b-(x c-x e) ∈ signedBox M t
 
 def ScaledHit (t : Nat) (u : ZMod M) (w : Fin d → ZMod M) : Prop :=
   let x := labelledSite w
@@ -29,15 +31,16 @@ private theorem one_comparison {J t : Nat} (d : Nat) (hd : 4≤d+1) (hJ : J≤M)
     exact cap.trans (by gcongr; exact signedBox_card t)
   · simp [nontriv]
 
-/-- Union over all four indexed slots. Comparisons to zero are included
+/-- Union over two pins and three arbitrary indexed slots. Comparisons to zero are included
 by taking a diagonal pair; comparisons identically zero are omitted. -/
 theorem indexed_difference_loss (J t : Nat) (hd : 4≤d+1) (hJ : J≤M) :
     ((truncatedDraws M J (d+1)).filter (DifferenceHit t)).card ≤
-      (d+3)^4 * (4*(2*t+1))*J^d := by
+      (d+3)^3 * (8*(2*t+1))*J^d := by
   classical
   let N := Fin (d+3)
-  let E (v : N × N × N × N) := (truncatedDraws M J (d+1)).filter fun w =>
-    let (a,b,c,e) := v
+  let E (v : Bool × N × N × N) := (truncatedDraws M J (d+1)).filter fun w =>
+    let (h,b,c,e) := v
+    let a := if h then (0 : Fin (d+2)).succ else 0
     NontrivialDiff a b c e ∧
       (1:ZMod M)*(labelledSite w a-labelledSite w b-(labelledSite w c-labelledSite w e)) ∈ signedBox M t
   have cover : ((truncatedDraws M J (d+1)).filter (DifferenceHit t)) ⊆ univ.biUnion E := by
@@ -45,8 +48,8 @@ theorem indexed_difference_loss (J t : Nat) (hd : 4≤d+1) (hJ : J≤M) :
     obtain ⟨inD,a,b,c,e,nontriv,test⟩ := mem_filter.mp hw
     exact mem_biUnion.mpr ⟨(a,b,c,e),mem_univ _,mem_filter.mpr ⟨inD,nontriv,by simpa using test⟩⟩
   have cap := (card_le_card cover).trans (card_biUnion_le_card_mul univ E _ (fun ⟨a,b,c,e⟩ _ =>
-    one_comparison d hd hJ 1 isUnit_one a b c e))
-  simp only [card_univ,Fintype.card_prod,Fintype.card_fin,N] at cap
+    one_comparison d hd hJ 1 isUnit_one (if a then (0 : Fin (d+2)).succ else 0) b c e))
+  simp only [card_univ,Fintype.card_prod,Fintype.card_bool,Fintype.card_fin,N] at cap
   convert cap using 1; ring
 
 /-- A unit scale preserves the four-preimage bound even when the scale is
@@ -69,6 +72,29 @@ theorem scaled_difference_loss (J t : Nat) (hd : 4≤d+1) (hJ : J≤M) (u : ZMod
       · rintro h (⟨eq,_⟩|⟨a,b⟩); exact h eq; exact h (a.trans b.symm)
     simpa [E,eq] using ct
   have cap := (card_le_card cover).trans (card_biUnion_le_card_mul univ E _ each)
+  simp only [card_univ,Fintype.card_prod,Fintype.card_fin,N] at cap
+  convert cap using 1; ring
+
+/-- Only a multiple of a single coordinate has to avoid each of the other coordinates. -/
+def AnchorHit (t : Nat) (w : Fin d → ZMod M) : Prop :=
+  let x := labelledSite w
+  ∃ a c, NontrivialDiff a 0 c a ∧ x a-x 0-(x c-x a) ∈ signedBox M t
+
+theorem anchor_loss (J t : Nat) (hd : 4≤d+1) (hJ : J≤M) :
+    ((truncatedDraws M J (d+1)).filter (AnchorHit t)).card ≤
+      (d+3)^2 * (4*(2*t+1))*J^d := by
+  classical
+  let N := Fin (d+3)
+  let E (v : N × N) := (truncatedDraws M J (d+1)).filter fun w =>
+    let (a,c) := v
+    NontrivialDiff a 0 c a ∧
+      (1:ZMod M)*(labelledSite w a-labelledSite w 0-(labelledSite w c-labelledSite w a)) ∈ signedBox M t
+  have cover : ((truncatedDraws M J (d+1)).filter (AnchorHit t)) ⊆ univ.biUnion E := by
+    intro w hw
+    obtain ⟨inD,a,c,nontriv,test⟩ := mem_filter.mp hw
+    exact mem_biUnion.mpr ⟨(a,c),mem_univ _,mem_filter.mpr ⟨inD,nontriv,by simpa using test⟩⟩
+  have cap := (card_le_card cover).trans (card_biUnion_le_card_mul univ E _ (fun ⟨a,c⟩ _ =>
+    one_comparison d hd hJ 1 isUnit_one a 0 c a))
   simp only [card_univ,Fintype.card_prod,Fintype.card_fin,N] at cap
   convert cap using 1; ring
 

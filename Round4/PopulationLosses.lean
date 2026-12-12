@@ -11,9 +11,9 @@ def DepFits (J : Nat) (w : Fin d → ZMod M) : Prop := -∑ i, w i ∈ truncated
 def TerminalHit (J h : Nat) (w : Fin d → ZMod M) : Prop := ∃ i, J-h ≤ (w i).val
 
 def WithinBins (r : Nat) (w : Fin d → ZMod M) : Prop :=
-  let L := 1000000*r^2
+  let L := 1000000*r
   ∀ i, let v := completeSample w i
-       4*r < v.val%L ∧ v.val%L+4*r<L ∧ v.val+4*r<M
+       9 < v.val%L ∧ v.val%L+9<L ∧ v.val+9<M
 
 /-- On a draw with injective sites inside the truncation, an exceptional
 sorted index supplies this unordered-set witness. -/
@@ -73,7 +73,7 @@ theorem population_losses (s : SampleScale r M d h J) (div : r ∣ M) :
   have size := s.stage
   have ⟨endWindow,lineWindow,pairWindow⟩ := window_numeric s
   have hrh := sample_height_large s
-  let L := 1000000*r^2
+  let L := 1000000*r
   have nD : 2≤d := by omega
   obtain ⟨n,nd⟩ : ∃ n, d=n+2 := ⟨d-2,by omega⟩
   subst d
@@ -85,7 +85,7 @@ theorem population_losses (s : SampleScale r M d h J) (div : r ∣ M) :
   simp only [mem_compl,cards] at dep
   have lineCut : h-30*r<J := by have := s.h_le_J; omega
   have lines := line_spacing_loss (d := n+1) J (h-30*r) hJ lineCut
-  have bins := bin_population_loss (d := n+1) J L (4*r) hJ (by dsimp [L]; positivity)
+  have bins := bin_population_loss (d := n+1) J L (9) hJ (by dsimp [L]; positivity)
   have pairs := raw_exception_bound (M := M) (n+2) J r h (by omega) hJ (by omega) div (by omega) (fun _ => True)
   simp only [true_and,show n+2-2=n by omega] at pairs
   rw [show n+2-1=n+1 by omega] at lineWindow
@@ -125,24 +125,25 @@ theorem population_losses (s : SampleScale r M d h J) (div : r ∣ M) :
       _ ≤ (r:ℝ)*J*(1.005/(3*(r:ℝ))*(J:ℝ)^(n+1)) := by gcongr
       _ = _ := by rw [pow_succ (J:ℝ) (n+1)]; field_simp; ring
   · have count : ((truncatedDraws M J (n+2)).filter fun y => ¬WithinBins r y).card ≤
-        (n+3)*((M/L+2)*(2*(4*r)+1))*J^(n+1) := by
+        (n+3)*((M/L+2)*(2*(9)+1))*J^(n+1) := by
       simpa [WithinBins,L] using bins
     have mb : (M/L:Nat)*L ≤ M := Nat.div_mul_le_self _ _
-    have mbr : ((M/L:Nat):ℝ)*(1000000*(r:ℝ)^2) ≤ M := by exact_mod_cast mb
+    have mbr : ((M/L:Nat):ℝ)*(1000000*(r:ℝ)) ≤ M := by exact_mod_cast mb
     have rr' : (4096:ℝ) ≤ r := by exact_mod_cast rr
-    have c : ((n:ℝ)+3) * ((((M/L:Nat):ℝ)+2)*(2*(4*r)+1)) ≤ 0.001*J := by
+    have c : ((n:ℝ)+3) * ((((M/L:Nat):ℝ)+2)*(2*(9)+1)) ≤ 0.001*J := by
       calc
-        _ ≤ (r:ℝ)*((((M/L:Nat):ℝ)+2)*(9*r)) := by
-          gcongr
-          · exact_mod_cast (by omega : n+3≤r)
-          · linarith
+        _ ≤ (r:ℝ)*((((M/L:Nat):ℝ)+2)*(19:ℝ)) := by
+          have dr : (n:ℝ)+3≤r := by exact_mod_cast (show n+3≤r by omega)
+          gcongr <;> norm_num
         _ ≤ _ := by nlinarith [J_large s]
     have cast := (Nat.cast_le (α := ℝ)).mpr count
     push_cast at cast
     apply cast.trans
     rw [pow_succ (J:ℝ) (n+1)]
     calc
-      _ ≤ (0.001*J)*(J:ℝ)^(n+1) := by gcongr
+      _ ≤ (0.001*J)*(J:ℝ)^(n+1) := by
+        rw [show (2:ℝ)*9+1=19 by norm_num] at c
+        exact mul_le_mul_of_nonneg_right c (by positivity)
       _ = _ := by ring
   · let E := ((truncatedDraws M J (n+2)).filter (RawPairEvent r h J))
     let U := J-(h-6)

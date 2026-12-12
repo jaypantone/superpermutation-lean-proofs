@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.ClosedPositive
 
 /-!
@@ -70,7 +71,7 @@ theorem normal_closed_contour (hM : 2 ≤ M) (hk : 0 < k) (hdiv : k + 1 ∣ M)
     (hbackground : Function.Injective background)
     (hresident : Function.Injective (residents (k := k) labels))
     (hcross : ∀ (j : Fin k) (i : Fin M), residents labels j ≠ background i)
-    (hrobust : Robust (fun j => cutValue (cuts j))) (satellite : α) :
+    (hrobust : Wide (fun j => cutValue (cuts j))) (satellite : α) :
     ∃ sweeps : List Nat, ∃ base : List α,
       sweeps.length = M * k ∧
       LiteralTrail.SuffixSchedule sweeps base ∧

@@ -64,6 +64,7 @@ theorem, whose row bases use increasing stationary indices. -/
 theorem actual_row_state (hM : 0 < M) (background : Fin M → α)
     (embed : Control → α) (assignment : Role (d + 2) ≃ Control)
     (q : Fin (d + 2) → Fin M) (hq : q ∈ SortedFrameSupply.physicalFrames M d)
+    (hwide : Wide (fun i => cutValue (q i)))
     (origin : Fin M) (batches : List (List (Fin (d + 2))))
     (horders : ∀ order ∈ batches, order.Perm (List.finRange (d + 2)))
     (gap : Nat) (sweeps : List Nat) (finalGap : Nat)
@@ -114,7 +115,7 @@ theorem actual_row_state (hM : 0 < M) (background : Fin M → α)
   obtain ⟨_, _, _, _, hrobust, _⟩ := SortedFrameSupply.physicalFrame_properties q hq
   have hphysicalInjective : Function.Injective localCuts := by
     intro i j heq
-    apply perturbed_injective (fun a => cutValue (q a)) hrobust translation physicalPhases
+    apply perturbed_injective (fun a => cutValue (q a)) hwide translation physicalPhases
     rw [← hrep i, ← hrep j, heq]
   have hengineInjective : Function.Injective engineCuts := by
     intro i j heq

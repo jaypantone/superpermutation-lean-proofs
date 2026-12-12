@@ -20,14 +20,14 @@ theorem single_slot {q : Shape (d+1) M} (raw : RawGeometry r h q) (i j : Fin (d+
     (t s y : ZMod M) (δ : ℤ) (times : t-s=δ) (span : |δ|≤(T:ℤ))
     (first : (a:ZMod M)*(t+((q i).val:ZMod M))+y ∈ signedBox M B)
     (last : (a:ZMod M)*(s+((q j).val:ZMod M))+y ∈ signedBox M B)
-    (narrow : 2*(B:ℤ)+r*T≤1024*(r:ℤ)^3) : i=j := by
+    (narrow : 2*(B:ℤ)+r*T≤2^68*(radial r:ℤ)) : i=j := by
   by_contra ne
   obtain ⟨b,small,diff⟩ := box_difference first last
   have types : (a:ZMod M)=1 ∨ (a:ZMod M) = -((d+1:Nat):ZMod M) := by
     rcases scalar with rfl|rfl
     · exact Or.inl (by simp)
     · exact Or.inr (by push_cast; ring)
-  have bound : |b-a*δ|≤1024*(r:ℤ)^3 := by
+  have bound : |b-a*δ|≤2^68*(radial r:ℤ) := by
     rw [Int.natCast_natAbs] at size
     have prod := mul_le_mul size span (abs_nonneg _) (by positivity : (0:ℤ)≤r)
     apply (abs_sub ..).trans; rw [abs_mul]; linarith
@@ -59,4 +59,3 @@ theorem window_scales (hr : 4096≤r) :
       _ ≤ _ := by rw [sq]; ring_nf; gcongr; norm_num
 
 end Round4.GuardPatterns
-

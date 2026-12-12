@@ -1,5 +1,5 @@
 import Round4.FrozenPhases
-import Round4.NativeDecoder
+import Round4.ExceptionalErasure
 import Round4.ExactPrefixes
 
 namespace Round4.RendererRanks
@@ -42,32 +42,4 @@ def SingleTime (q : Shape (d+1) M) (t : ZMod M) (j u : Fin (d+2)) (y : Fin (d+2)
   ∃ (p : Fin (d+2) → Bool) (cut : Fin (d+3)) (s : Prefix (d+1)) (a : ZMod M),
     fullSites v s.mask a=observedSet M (frozenRank q t j u y p) cut.val
 
-/-- On an uncrowded time, at most eight times r foreign shapes can
-occur across both sweeps, every mobile insertion, every mark, and every
-translation. The critical bits are fixed before sampling the catalogue. -/
-theorem single_time_count (q : Shape (d+1) M) (raw : RawGeometry r h q) (t : ZMod M)
-    (j u : Fin (d+2)) (y : Fin (d+2) → Fin M) (stock : Finset (Shape (d+1) M))
-    (geom : ∀ v∈stock, GapShape g v) (gp : 0<g) (size : 2*(d+2)<M)
-    (sparse : (univ.filter (fun l => ∃ x∈univ.image y, (((q l).val:ZMod M)+t).val=x.val)).card≤1) :
-    (stock.filter (SingleTime q t j u y)).card≤8*(d+3) := by
-  classical
-  let A := stock.filter (SingleTime q t j u y)
-  let crit := critical q t j (univ.image y)
-  have enough := critical_size raw t j (univ.image y) sparse
-  have wit (v : A) := (show SingleTime q t j u y v.val from (mem_filter.mp v.property).2)
-  choose p c s a eq using wit
-  let code (v : A) : (crit → Bool) × Fin (d+3) := (fun l => p v l.val,c v)
-  have one : Function.Injective code := by
-    intro v w equal; apply Subtype.ext
-    have phases (l) (hl : l∈crit) : p v l=p w l := congrFun (congrArg Prod.fst equal) (⟨l,hl⟩ : crit)
-    have cuts : c v=c w := congrArg Prod.snd equal
-    apply native_shape_unique (geom _ (mem_filter.mp v.property).1) (geom _ (mem_filter.mp w.property).1)
-      gp size (s v) (s w) (a v) (a w)
-    rw [eq,eq,frozen_agrees raw t j u y (p v) (p w) phases,cuts]
-  have bound := Fintype.card_le_of_injective code one
-  simp only [Fintype.card_coe,Fintype.card_prod,Fintype.card_fun,Fintype.card_bool,Fintype.card_fin] at bound
-  apply bound.trans
-  exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) enough)
-
 end Round4.RendererRanks
-

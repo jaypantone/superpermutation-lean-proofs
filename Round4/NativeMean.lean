@@ -26,13 +26,14 @@ from the current row cancels in this sum. -/
 theorem native_mean (F G : Frame α d M) (rg : RawGeometry r h G.shape)
     (keep : α → Bool) (old : ∀ i, keep (G.bg i)=true) (active : ∀ j, keep (G.label j)=false)
     (meet : F.literal.IsRotated G.literal) :
-    centered (fun i => (erasedRank keep (G.res i) F.anchored:ZMod M)) ∈ signedBox M (d+2) := by
+    centered (fun i => (erasedRank keep (G.res i) F.anchored:ZMod M)) ∈ signedBox M (2*(d+2)) := by
   obtain ⟨t,eq⟩ := foreign_erased_ranks F G rg keep old active meet
-  have z := rg.coding.gaps.zeroSum
+  have z := rg.coding.gaps.shortSum
+  have pos := bias_nonneg G.shape
   have id : centered (fun i => (erasedRank keep (G.res i) F.anchored:ZMod M)) =
-      ((signedMean G.phase:ℤ):ZMod M) := by
+      ((signedMean G.phase + bias G.shape:ℤ):ZMod M) := by
     unfold centered; simp_rw [eq]
-    rw [sum_add_distrib,sum_add_distrib,z,rg.coding.gaps.anchor,cast_signedMean]
+    rw [sum_add_distrib,sum_add_distrib,rg.coding.gaps.anchor,Int.cast_add,cast_bias,cast_signedMean]
     simp [phaseSum]; ring
   rw [id]; apply mem_signedBox; have h := signedMean_bounds G.phase; rw [abs_le]; push_cast; omega
 
@@ -61,10 +62,10 @@ theorem native_reference_mean (F G : Frame α d M) (rf : RawGeometry r h' F.shap
     (resident : ∀ l, l≠v → F.bg (loc l)=G.res l)
     (cut : ∀ s, keep (F.bg s)=true ↔ s∉privateSites) (res : ∀ i, keep (F.res i)=true ↔ i≠j)
     (few : privateSites.card≤d+2) (t : ZMod M) (δ : ℤ) (time : F.shift=t+δ)
-    (span : |δ|+1≤(D:ℤ)) (room : 2*(D:ℤ)≤6*((1000000*r^2:Nat):ℤ)+20) :
+    (span : |δ|+1≤(D:ℤ)) (room : 2*(D:ℤ)≤6*((1000000*r:Nat):ℤ)+20) :
     let ref (l : Fin (d+2)) : ZMod M := if l=v then ((F.shape j).val:ZMod M)+t
       else (reference F.shape t j privateSites (loc l):ZMod M)
-    centered ref+(sharedCoeff d v:ZMod M)*δ ∈ signedBox M (9*(d+2)+(sharedCoeff d v).natAbs*(d+5)) := by
+    centered ref+(sharedCoeff d v:ZMod M)*δ ∈ signedBox M (10*(d+2)+(sharedCoeff d v).natAbs*(d+5)) := by
   intro ref
   let y (l : Fin (d+2)) := erasedRank keep (G.res l) F.anchored
   obtain ⟨u,hu,atShared⟩ := shared_reference F rf keep privateSites j t δ cut few time
@@ -84,7 +85,7 @@ theorem native_reference_mean (F G : Frame α d M) (rf : RawGeometry r h' F.shap
   have cast : centered (fun l => (e l:ZMod M))=((centered e:ℤ):ZMod M) := by simp [centered]
   rw [cast] at tested
   obtain ⟨w,hw,he⟩ := mem_image.mp tested
-  have wc : |w|≤((d+2:Nat):ℤ) := abs_le.mpr (mem_Icc.mp hw)
+  have wc : |w|≤((2*(d+2):Nat):ℤ) := abs_le.mpr (mem_Icc.mp hw)
   have ec := center_noise e v es ev
   have result : centered ref+(sharedCoeff d v:ZMod M)*δ=((w-centered e:ℤ):ZMod M) := by
     push_cast; linear_combination -he
@@ -92,4 +93,3 @@ theorem native_reference_mean (F G : Frame α d M) (rf : RawGeometry r h' F.shap
   push_cast at *; linarith
 
 end Round4.RendererRanks
-

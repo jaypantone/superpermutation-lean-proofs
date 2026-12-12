@@ -4,9 +4,9 @@ import Round4.GuardBackgrounds
 namespace Round4.AffineBlocks
 open Finset Round4.GuardSampling SuperpermutationUpperBound
 variable {K : Type} [Field K] [Fintype K] [DecidableEq K] {M m d : Nat} [NeZero M] [NeZero m]
-variable {x : Fin (d+3) ↪ K}
+variable {x : Fin (d+3) ≃ Option K}
 
-structure StageAlphabet (x : Fin (d+3) ↪ K) (controls old : List Nat) (M : Nat) [NeZero M] where
+structure StageAlphabet (x : Fin (d+3) ≃ Option K) (controls old : List Nat) (M : Nat) [NeZero M] where
   embed : Point (d+3) K ↪ Nat
   oldHead : Nat
   bg : ∀ a : Line K, (Guards x a ↪ Sites M) → Fin M ↪ Nat

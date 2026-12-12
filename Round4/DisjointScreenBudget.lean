@@ -44,11 +44,11 @@ uniform space of guard placements. -/
 theorem disjoint_screen_budget {C Ω : Type} [Fintype Ω] [DecidableEq Ω]
     (s : SampleScale r M d h J) (tot : G=Fintype.card O+d+1) (stage : M=m+G) (mp : 0<m)
     (overhead : (r:ℝ)*(4*r+G+2)/M ≤ 0.009) (D : Nat)
-    (choices : Finset C) (count : choices.card ≤ D^2*r^2) (order : C → Ω ≃ GuardDraw O d M)
+    (choices : Finset C) (count : choices.card ≤ D^2*r) (order : C → Ω ≃ GuardDraw O d M)
     (mark : C → (O ↪ Sites M) → ZMod M) (offset : C → (O ↪ Sites M) → (Fin d → ZMod M) → ZMod M) :
     let B := 112*r*⌈√(r:ℝ)⌉₊
     let hits := choices.biUnion fun c => (disjointHits O d M (h-4*r) B (mark c) (offset c)).image (order c).symm
-    (m:ℝ)*hits.card ≤ 80*(D:ℝ)^2*(r:ℝ)^2*√(r:ℝ)*Fintype.card Ω := by
+    (m:ℝ)*hits.card ≤ 80*(D:ℝ)^2*(r:ℝ)*√(r:ℝ)*Fintype.card Ω := by
   classical
   let B := 112*r*⌈√(r:ℝ)⌉₊
   let E (c : C) := (disjointHits O d M (h-4*r) B (mark c) (offset c)).image (order c).symm
@@ -66,7 +66,7 @@ theorem disjoint_screen_budget {C Ω : Type} [Fintype Ω] [DecidableEq Ω]
     _ ≤ ∑ _c∈choices, (80*√(r:ℝ)*Fintype.card Ω) := by
       rw [mul_sum]; exact sum_le_sum (fun c _ => each c)
     _ = (choices.card:ℝ)*(80*√(r:ℝ)*Fintype.card Ω) := by simp [nsmul_eq_mul]
-    _ ≤ ((D:ℝ)^2*r^2)*(80*√(r:ℝ)*Fintype.card Ω) := by
+    _ ≤ ((D:ℝ)^2*r)*(80*√(r:ℝ)*Fintype.card Ω) := by
       apply mul_le_mul_of_nonneg_right _ (by positivity); exact_mod_cast count
     _ = _ := by ring
 

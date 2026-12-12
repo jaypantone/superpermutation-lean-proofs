@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.NormalExactCount
 import Quantitative.ActualFullRun
 
@@ -19,7 +20,7 @@ variable {M k : Nat} [NeZero M]
 
 theorem initial_normal_run (hM : 2 ≤ M) (hk : 0 < k)
     (q : Fin k → Fin M) (hmono : StrictMono q)
-    (hrobust : Robust (fun i => cutValue (q i))) (hzero : q ⟨0, hk⟩ = 0)
+    (hrobust : Wide (fun i => cutValue (q i))) (hzero : q ⟨0, hk⟩ = 0)
     (background : Fin M → Nat) (labels : Option Nat → Nat)
     (word tail : List (Fin k)) (hword : word = List.finRange k ++ tail)
     (gap : Nat) (sweeps : List Nat) (finalGap : Nat)

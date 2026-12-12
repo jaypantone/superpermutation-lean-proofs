@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.TraceLocalSimplicity
 import Quantitative.OneUpdateSimplicity
 
@@ -21,7 +22,7 @@ variable {M k : Nat} {α : Type} [DecidableEq α]
 theorem adjacent_blocks_disjoint (hM : 3 ≤ M) (hk : 0 < k)
     (background : Fin M → α) (hbackground : Function.Injective background)
     (labels : Option Nat → α) (cuts : Fin k → Fin M)
-    (hrobust : Robust (fun j => cutValue (cuts j)))
+    (hrobust : Wide (fun j => cutValue (cuts j)))
     (batches : List (List (Fin k)))
     (horders : ∀ order ∈ batches, order.Perm (List.finRange k))
     (gap : Nat) (sweeps : List Nat) (finalGap n : Nat)

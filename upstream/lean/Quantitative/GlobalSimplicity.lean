@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.NearbyBlocks
 import Quantitative.DoubleTrace
 import Quantitative.BatchTime
@@ -5,7 +6,7 @@ import Quantitative.BatchTime
 /-!
 # Pairwise cyclic distinctness of the complete actual source contour
 
-There are exactly M complete batches. Robust matching forces equal cyclic
+There are exactly M complete batches. Wide matching forces equal cyclic
 source bases into equal or neighbouring batch times. Ordinary neighbours
 are excluded by the actual interval and adjacent-block theorems. The
 last/first batch comparison is moved into the two consecutive middle
@@ -41,7 +42,7 @@ theorem distinct_blocks_disjoint (hM : 3 ≤ M) (hk : 3 ≤ k)
     (htestBackground : ∀ i, backgroundTest (background i) = true)
     (htestControl : ∀ c, backgroundTest (embed c) = false)
     (assignment : FiniteRoles.Role k ≃ Control) (cuts : Fin k → Fin M)
-    (hrobust : Robust (fun j => cutValue (cuts j)))
+    (hrobust : Wide (fun j => cutValue (cuts j)))
     (batches : List (List (Fin k)))
     (horders : ∀ order ∈ batches, order.Perm (List.finRange k)) (hnumber : batches.length = M)
     (gap : Nat) (sweeps : List Nat) (finalGap first last : Nat)
@@ -130,7 +131,7 @@ theorem scheduleRows_pairwise (hM : 3 ≤ M) (hk : 3 ≤ k)
     (htestBackground : ∀ i, backgroundTest (background i) = true)
     (htestControl : ∀ c, backgroundTest (embed c) = false)
     (assignment : FiniteRoles.Role k ≃ Control) (cuts : Fin k → Fin M)
-    (hrobust : Robust (fun j => cutValue (cuts j)))
+    (hrobust : Wide (fun j => cutValue (cuts j)))
     (batches : List (List (Fin k)))
     (horders : ∀ order ∈ batches, order.Perm (List.finRange k)) (hnumber : batches.length = M)
     (gap : Nat) (sweeps : List Nat) (finalGap : Nat)

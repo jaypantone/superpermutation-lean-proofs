@@ -68,9 +68,18 @@ theorem private_empty_arc {I : Type} [Fintype I] [DecidableEq I]
       exact mem_image.mpr ⟨i,mem_range.mpr ((mem_range.mp hi).trans_le (Nat.sub_le ..)),eq⟩
 
 /-- Uniform avoidance by the guards remaining after reserving a tester,
-a private mark, and the intersections with fifteen other affine lines. -/
+a private mark, and intersections with other affine lines. -/
+noncomputable def allowanceLoss (r : ℕ) := ⌊√(r:ℝ)⌋₊
+
+theorem lossHalf {r : ℕ} (big : 4096 ≤ r) : 2*allowanceLoss r ≤ r := by
+  have rr : (4096:ℝ)≤r := by exact_mod_cast big
+  have lo : (allowanceLoss r:ℝ) ≤ √(r:ℝ) := Nat.floor_le (Real.sqrt_nonneg _)
+  have sq := Real.sq_sqrt (show 0≤(r:ℝ) by positivity)
+  have v : 2*(allowanceLoss r:ℝ)≤r := by nlinarith
+  exact_mod_cast v
+
 theorem local_arc_decay (s : SampleScale r M d h J) {N A : Nat}
-    (count : d≤N+17) (avail : h≤A+(4*r+2*T+G+2))
+    (count : d≤N+allowanceLoss r+1) (avail : h≤A+(4*r+2*T+G+2))
     (overhead : (r:ℝ)*(4*r+2*T+G+2)/M≤0.25) : exp (-(N:ℝ)*A/M)≤1/(r:ℝ) := by
   have rr := s.roles; have dr := s.labels
   have mp : 0<(M:ℝ) := by exact_mod_cast NeZero.pos M
@@ -80,20 +89,29 @@ theorem local_arc_decay (s : SampleScale r M d h J) {N A : Nat}
   have fix := mul_le_mul_of_nonneg_right (show (d:ℝ)≤r by exact_mod_cast (show d≤r by omega))
     (show 0≤4*(r:ℝ)+2*T+G+2 by positivity)
   let K := min d N
-  have cap : d≤K+17 := by dsimp [K]; omega
-  have prod := mul_le_mul_of_nonneg_right (show (d:ℝ)≤K+17 by exact_mod_cast cap) (show 0≤(h:ℝ) by positivity)
+  have cap : d≤K+(allowanceLoss r+1) := by dsimp [K]; omega
+  have prod := mul_le_mul_of_nonneg_right (show (d:ℝ)≤K+(allowanceLoss r+1) by exact_mod_cast cap) (show 0≤(h:ℝ) by positivity)
   have rem := mul_le_mul_of_nonneg_left th (show 0≤(K:ℝ) by positivity)
   have kn := mul_le_mul_of_nonneg_right (show (K:ℝ)≤N by exact_mod_cast min_le_right d N) (show 0≤(A:ℝ) by positivity)
   have kd := mul_le_mul_of_nonneg_right (show (K:ℝ)≤d by exact_mod_cast min_le_left d N)
     (show 0≤4*(r:ℝ)+2*T+G+2 by positivity)
   have exponent := s.exponent; rw [← mul_div_assoc,le_div_iff₀ mp] at exponent
-  have width := s.width; rw [div_le_iff₀ mp] at width overhead
-  have cost : -(N:ℝ)*A/M≤0.31-log (3*(r:ℝ)) := by rw [div_le_iff₀ mp]; nlinarith
-  have ceiling : exp (0.31:ℝ)≤3 := by
-    have z := add_one_le_exp (-0.31); rw [exp_neg,← one_div,le_div_iff₀ (exp_pos _)] at z; linarith
+  have budget : ((allowanceLoss r:ℝ)+1)*h ≤ 0.4*M := by
+    have jp : 0<(J:ℝ) := by exact_mod_cast s.J_pos
+    have jM : J≤M := s.cutoff ▸ Nat.sub_le ..
+    have span : (h:ℝ)/M ≤ (h:ℝ)/J := div_le_div_of_nonneg_left (by positivity) jp (by exact_mod_cast jM)
+    have w := (mul_le_mul_of_nonneg_right span (sqrt_nonneg (r:ℝ))).trans s.scaled
+    rw [div_mul_eq_mul_div,div_le_iff₀ mp] at w
+    have lo : (allowanceLoss r:ℝ) ≤ √(r:ℝ) := Nat.floor_le (Real.sqrt_nonneg _)
+    have v := s.width
+    rw [div_le_iff₀ mp] at v
+    nlinarith
+  rw [div_le_iff₀ mp] at overhead
+  have cost : -(N:ℝ)*A/M≤0.65-log (3*(r:ℝ)) := by rw [div_le_iff₀ mp]; nlinarith
+  have ceiling : exp (0.65:ℝ)≤3 := by
+    have z := add_one_le_exp (-0.65); rw [exp_neg,← one_div,le_div_iff₀ (exp_pos _)] at z; linarith
   apply (exp_le_exp.mpr cost).trans
   rw [exp_sub,exp_log (by positivity)]
   apply (div_le_div_of_nonneg_right ceiling (by positivity)).trans; exact le_of_eq (by field_simp)
 
 end Round4.GuardSampling
-

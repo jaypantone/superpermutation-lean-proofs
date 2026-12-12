@@ -10,7 +10,7 @@ attribute [local instance 10] Classical.propDecidable
 testing a block, provided membership only uses its outside guards.
 The conditional estimate retains the factor from the tested empty arc. -/
 theorem conditional_screen (scale : SampleScale r M d h J) (st : M=m+Fintype.card S) (mp : 0<m)
-    (enough : d≤s+17) (wide : (r:ℝ)*(4*r+2*T+Fintype.card S+2)/M≤0.25)
+    (enough : d≤s+allowanceLoss r+1) (wide : (r:ℝ)*(4*r+2*T+Fintype.card S+2)/M≤0.25)
     (B : Nat) (part : O ⊕ Fin (s+1) ≃ S) (Ω₀ : Finset (S ↪ Sites M))
     (respects : ∀ w∈Ω₀, ∀ w' : S ↪ Sites M, (∀ i, w (part (.inl i))=w' (part (.inl i))) → w'∈Ω₀)
     (mark : (O ↪ Sites M) → ZMod M) (off : (O ↪ Sites M) → (Fin s → ZMod M) → ZMod M) :
@@ -58,4 +58,3 @@ theorem conditional_screen (scale : SampleScale r M d h J) (st : M=m+Fintype.car
   rw [ct,total,Nat.cast_sum,Nat.cast_sum,mul_sum,mul_sum]; exact sum_le_sum (fun i _ => bound i)
 
 end Round4.GuardSampling
-

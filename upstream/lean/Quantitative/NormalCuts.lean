@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.NormalPrefixes
 import Quantitative.PhasedControlOrder
 import Quantitative.ActualCyclicMatching
@@ -42,7 +43,7 @@ theorem normal_cut_value (hM : 0 < M) (hk : 0 < k) (total n : Nat) (hn : n < tot
 /-- This is equality of the actual finite cuts, not only congruence of
 abstract phase coordinates. -/
 theorem normal_cuts_physical (hM : 2 ≤ M) (hk : 0 < k) (total n : Nat) (hn : n < total * k)
-    (q : Fin k → Fin M) (hrobust : Robust (fun i => cutValue (q i)))
+    (q : Fin k → Fin M) (hrobust : Wide (fun i => cutValue (q i)))
     (zeroSlot : Fin k) (hzero : q zeroSlot = 0) :
     (fun i => executeCuts (show 0 < M by omega)
       ((repeatWord total (List.finRange k)).take n) (fun rank => q rank.rev) i.rev) =
@@ -54,7 +55,7 @@ theorem normal_cuts_physical (hM : 2 ≤ M) (hk : 0 < k) (total n : Nat) (hn : n
   ring
 
 theorem phased_rank_value (hM : 2 ≤ M) (q : Fin k → Fin M)
-    (hrobust : Robust (fun i => cutValue (q i))) (zeroSlot : Fin k)
+    (hrobust : Wide (fun i => cutValue (q i))) (zeroSlot : Fin k)
     (hzero : q zeroSlot = 0) (ell : Nat) (rank : Fin k) :
     (phased hM q hrobust zeroSlot hzero (normalPhase ell) rank.rev).val =
       (q rank.rev).val + if rank.val < ell then 1 else 0 := by
@@ -62,7 +63,7 @@ theorem phased_rank_value (hM : 2 ≤ M) (q : Fin k → Fin M)
   split <;> simp_all
 
 theorem target_phase_value (hM : 2 ≤ M) (q : Fin k → Fin M)
-    (hrobust : Robust (fun i => cutValue (q i))) (zeroSlot : Fin k)
+    (hrobust : Wide (fun i => cutValue (q i))) (zeroSlot : Fin k)
     (hzero : q zeroSlot = 0) (ell : Nat) (hell : ell < k) :
     (phased hM q hrobust zeroSlot hzero (normalPhase ell) (⟨ell, hell⟩ : Fin k).rev).val =
       (q (⟨ell, hell⟩ : Fin k).rev).val := by
@@ -70,7 +71,7 @@ theorem target_phase_value (hM : 2 ≤ M) (q : Fin k → Fin M)
   simp
 
 theorem previous_phase_value (hM : 2 ≤ M) (q : Fin k → Fin M)
-    (hrobust : Robust (fun i => cutValue (q i))) (zeroSlot : Fin k)
+    (hrobust : Wide (fun i => cutValue (q i))) (zeroSlot : Fin k)
     (hzero : q zeroSlot = 0) (ell : Nat) (hell : ell < k) (hpos : 0 < ell) :
     (phased hM q hrobust zeroSlot hzero (normalPhase ell)
       (⟨ell - 1, by omega⟩ : Fin k).rev).val =

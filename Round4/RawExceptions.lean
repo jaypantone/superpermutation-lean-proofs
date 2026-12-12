@@ -19,7 +19,7 @@ def ordinarySet {nOrd : Nat} (q : Shape nOrd M) : Finset (ZMod M) :=
 
 theorem pair_of_exception {nOrd h : Nat} (q : Shape nOrd M) (sorted : StrictMono q)
     (gaps : ∀ i : Fin nOrd, (q i.succ).val-(q i.castSucc).val ≤ h)
-    (exception : Exceptional h q) : ∃ u v, PairWitness (nOrd+2) h (ordinarySet q) u v := by
+    (exception : WideException h q) : ∃ u v, PairWitness (nOrd+2) h (ordinarySet q) u v := by
   obtain ⟨j,prev,adj,span,e,lo,hi,eq⟩ := exception
   let u : ZMod M := (q j.castSucc).val
   let v : ZMod M := (q j.succ).val

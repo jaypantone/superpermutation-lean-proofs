@@ -8,7 +8,7 @@ variable {M m d r h T : Nat} [NeZero M]
 
 /-- A concrete collision on one named affine neighbour, at a specified
 physical batch and current slot. The foreign shape is already selected. -/
-structure FlagWitness {x : Fin (d+3) ↪ K} {a : Line K} (b : Neighbour x a)
+structure FlagWitness {x : Fin (d+3) ≃ Option K} {a : Line K} (b : Neighbour x a)
     (embed : Point (d+3) K ↪ α) (q : Shape (d+1) M) (r h : Nat) (w : Guards x a ↪ Sites M)
     (cat : Finset (Shape (d+1) M)) (t : ZMod M) (j : Fin (d+2)) (c : Choice (Fin (d+2))) where
   F : Frame α d M
@@ -33,7 +33,7 @@ structure FlagWitness {x : Fin (d+3) ↪ K} {a : Line K} (b : Neighbour x a)
   selected : G.shape∈cat
 
 namespace FlagWitness
-variable {x : Fin (d+3) ↪ K} {a : Line K} {b : Neighbour x a} {embed : Point (d+3) K ↪ α}
+variable {x : Fin (d+3) ≃ Option K} {a : Line K} {b : Neighbour x a} {embed : Point (d+3) K ↪ α}
 variable {q : Shape (d+1) M} {w : Guards x a ↪ Sites M} {cat : Finset (Shape (d+1) M)}
 variable {t : ZMod M} {j : Fin (d+2)} {c : Choice (Fin (d+2))}
 variable (H : FlagWitness b embed q r h w cat t j c)
@@ -53,7 +53,7 @@ theorem inWindow (start : ZMod M) (δ : ℤ) (time : t=start+δ) (small : |δ|�
     H.fixedTime.trans time,small,H.guards,H.labels,H.mob,H.mark⟩
 
 theorem localHit (hr : 4096≤r) (start : ZMod M) (δ : ℤ) (time : t=start+δ) (small : |δ|≤(T:ℤ))
-    (room : 2*((T:ℤ)+1)≤6*((1000000*r^2:Nat):ℤ)+20) :
+    (room : 2*((T:ℤ)+1)≤6*((1000000*r:Nat):ℤ)+20) :
     possibleMobile q start b j c.mobile h r T w := by
   refine ⟨c,rfl,?_⟩; rw [← H.shape]
   exact local_of_collision H.F H.G H.rawF H.rawG H.balF H.balG hr H.anchor H.collision H.i j H.common
@@ -74,7 +74,7 @@ theorem coarse (hr : 4096≤r) (rk : d+3=r) :
   simpa only [windowGate,H.shape,Nat.mul_zero,Nat.add_zero,Nat.zero_add,add_comm] using gate
 
 theorem native (start : ZMod M) (δ : ℤ) (time : t=start+δ) (small : |δ|≤(T:ℤ))
-    (room : 2*((T:ℤ)+1)≤6*((1000000*r^2:Nat):ℤ)+20) :
+    (room : 2*((T:ℤ)+1)≤6*((1000000*r:Nat):ℤ)+20) :
     referenceOffset q start j (fun l => site w (privateGuards b l)) c+(timeCoeff (d+2) c:ZMod M)*δ∈
       signedBox M (nativeRadius d (timeCoeff (d+2) c)) := by
   obtain ⟨keep,old,active,cut,res⟩ := private_erasure H.F H.G H.i j H.common _ H.names H.sharedName H.positions

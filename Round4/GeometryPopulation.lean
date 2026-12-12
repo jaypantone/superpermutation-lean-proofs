@@ -51,8 +51,8 @@ theorem preliminary_sorted {w : Fin d → ZMod M} {q : Shape (d+1) M} {π}
     h ≤ M-(q (Fin.last (d+1))).val ∧ M-(q (Fin.last (d+1))).val ≤ 2*h ∧
     (∀ i : Fin (d+1), (q i.succ).val-(q i.castSucc).val ≤ h-30*r) ∧
     (∀ i : Fin (d+1), let v := (q i.succ).val
-       4*r < v%(1000000*r^2) ∧ v%(1000000*r^2)+4*r < 1000000*r^2 ∧ v+4*r<M) ∧
-    ¬Exceptional h q := by
+       9 < v%(1000000*r) ∧ v%(1000000*r)+9 < 1000000*r ∧ v+9<M) ∧
+    ¬WideException h q := by
   obtain ⟨dep,near,mesh,bins,clean⟩ := good
   have hJ : J≤M := s.cutoff ▸ Nat.sub_le ..
   have all (i : Fin (d+1)) : completeSample w i ∈ truncatedSites M J := by

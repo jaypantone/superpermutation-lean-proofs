@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.ClosedPositive
 import Quantitative.LiteralEnvelope
 
@@ -50,14 +51,14 @@ theorem trace_last_head (hM : 0 < M) (background : Fin M → α)
         nextGap rest hrest
       simpa using hlast
 
-/-- Robust complete batches with returned role/count data give a single
+/-- Wide complete batches with returned role/count data give a single
 literally closed bounded trace. -/
 theorem closed_complete_trace (hM : 2 ≤ M) (background : Fin M → α)
     (labels : Option Nat → α) (cuts : Fin k → Fin M)
     (hbackground : Function.Injective background)
     (hresident : Function.Injective (residents (k := k) labels))
     (hcross : ∀ (j : Fin k) (i : Fin M), residents labels j ≠ background i)
-    (hrobust : Robust (fun j => cutValue (cuts j)))
+    (hrobust : Wide (fun j => cutValue (cuts j)))
     (batches : List (List (Fin k)))
     (horders : ∀ order ∈ batches, order.Perm (List.finRange k))
     (hcounts : ∀ j, batches.flatten.count j = M)
@@ -71,7 +72,7 @@ theorem closed_complete_trace (hM : 2 ≤ M) (background : Fin M → α)
       ClosedTrail (scheduleRows satellite sweeps (renderedBase background labels cuts gap)) := by
   have hcuts : Function.Injective cuts := by
     intro i j hij
-    apply robust_injective _ hrobust
+    apply wide_injective _ hrobust
     exact congrArg cutValue hij
   have hrep : Represents (fun j => cutValue (cuts j)) 0 (fun _ => false) cuts := by
     intro j
@@ -118,7 +119,7 @@ theorem closed_trace_envelope (hM : 2 ≤ M) (background : Fin M → α)
     (hbackground : Function.Injective background)
     (hresident : Function.Injective (residents (k := k) labels))
     (hcross : ∀ (j : Fin k) (i : Fin M), residents labels j ≠ background i)
-    (hrobust : Robust (fun j => cutValue (cuts j)))
+    (hrobust : Wide (fun j => cutValue (cuts j)))
     (batches : List (List (Fin k)))
     (horders : ∀ order ∈ batches, order.Perm (List.finRange k))
     (hcounts : ∀ j, batches.flatten.count j = M)

@@ -1,4 +1,4 @@
-name = "superpermutation_round4"
+name = "superpermutation_wave"
 version = "0.1.0"
 defaultTargets = ["AlmanacSolution"]
 
@@ -18,6 +18,21 @@ name = "AlmanacChallenge"
 
 [[lean_lib]]
 name = "AlmanacSolution"
+
+[[lean_lib]]
+name = "Sweep"
+
+[[lean_lib]]
+name = "Radius"
+
+[[lean_lib]]
+name = "Arrow"
+
+[[lean_lib]]
+name = "Crest"
+
+[[lean_lib]]
+name = "Wave"
 
 [[lean_lib]]
 name = "Round4"
@@ -205,7 +220,6 @@ globs = [
   "Quantitative.ActualPrefix",
   "Quantitative.AdjacentBlocks",
   "Quantitative.AffineReconstruction",
-  "Quantitative.AnchoredReconstruction",
   "Quantitative.BackgroundPosition",
   "Quantitative.BatchPrefixes",
   "Quantitative.BatchSafety",
@@ -218,7 +232,6 @@ globs = [
   "Quantitative.ClosedPositive",
   "Quantitative.ClosedTrace",
   "Quantitative.CollisionGeometry",
-  "Quantitative.CompiledEventAvoidance",
   "Quantitative.CompletionEstimates",
   "Quantitative.ConnectorGrid",
   "Quantitative.ConnectorPrefixes",
@@ -236,18 +249,14 @@ globs = [
   "Quantitative.CrossingInventory",
   "Quantitative.CutExtraction",
   "Quantitative.CutPersistence",
-  "Quantitative.CyclicLabelCount",
   "Quantitative.CyclicMatching",
-  "Quantitative.CyclicRepairSchedule",
   "Quantitative.DenseStageIteration",
   "Quantitative.DenseStageStep",
   "Quantitative.DoubleTrace",
   "Quantitative.ElementaryCountFactors",
   "Quantitative.EmbeddedLinearCount",
-  "Quantitative.EnvelopeDegree",
   "Quantitative.FiniteFibers",
   "Quantitative.FiniteJointStates",
-  "Quantitative.FinitePacking",
   "Quantitative.FiniteParameters",
   "Quantitative.FiniteProgram",
   "Quantitative.FiniteRoleExecution",
@@ -267,16 +276,13 @@ globs = [
   "Quantitative.GuardEvents",
   "Quantitative.GuardPositions",
   "Quantitative.InitialNormalRun",
-  "Quantitative.JointReconstruction",
   "Quantitative.JointStates",
   "Quantitative.LabelCompletion",
-  "Quantitative.LabelledReconstruction",
   "Quantitative.LinearCount",
   "Quantitative.LiteralEnvelope",
   "Quantitative.LiteralSchedule",
   "Quantitative.LiteralState",
   "Quantitative.LiteralTrail",
-  "Quantitative.LocalSourceContour",
   "Quantitative.MacroCatalogue",
   "Quantitative.ModularRoots",
   "Quantitative.NearbyBlocks",
@@ -296,24 +302,19 @@ globs = [
   "Quantitative.OneUpdateSimplicity",
   "Quantitative.OriginTransport",
   "Quantitative.PhasedControlOrder",
-  "Quantitative.PhysicalEnvelope",
   "Quantitative.PhysicalGuardExclusion",
   "Quantitative.PhysicalJointStates",
   "Quantitative.PhysicalOldCuts",
   "Quantitative.PortReachability",
-  "Quantitative.PositionalCatalogue",
-  "Quantitative.PositionalExtraction",
   "Quantitative.PositiveSchedule",
   "Quantitative.RationalProducts",
   "Quantitative.RationalTransfer",
   "Quantitative.RelativeProducts",
   "Quantitative.RendererOffsets",
   "Quantitative.RendererReindex",
-  "Quantitative.RepairAvoidance",
   "Quantitative.RepairGroups",
   "Quantitative.RepairIntervals",
   "Quantitative.RepairProgram",
-  "Quantitative.RepairProgramSlices",
   "Quantitative.RetainedControlOrder",
   "Quantitative.RobustMatching",
   "Quantitative.RobustReindex",
@@ -358,7 +359,6 @@ globs = [
   "Quantitative.TraceComposition",
   "Quantitative.TraceDisplacement",
   "Quantitative.TraceLocalSimplicity",
-  "Quantitative.TraceRowBounds",
   "Quantitative.TraceSteps",
   "Quantitative.TranslatedControlOrder",
   "Quantitative.TranslatedRenderer",
@@ -493,3 +493,8 @@ globs = [
   "SuperpermutationUpperBound43586371.Uniform.WalkLoops",
   "SuperpermutationUpperBound43586371.WordOfLevel",
 ]
+
+[[lean_lib]]
+name = "LocalProofs"
+roots = []
+globs = ["Quantitative.Spikes", "Verification"]

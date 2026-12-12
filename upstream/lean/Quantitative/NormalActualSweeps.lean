@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.NormalSweepLocal
 import Quantitative.NormalTraceHeads
 import Quantitative.TraceLocalSimplicity
@@ -26,7 +27,7 @@ def normalCost (q : Fin k → Fin M) (rank : Fin k) : Nat :=
 
 theorem actual_sweep [DecidableEq α] (hM : 2 ≤ M) (hk : 0 < k)
     (q : Fin k → Fin M) (hmono : StrictMono q)
-    (hrobust : Robust (fun i => cutValue (q i))) (hzero : q ⟨0, hk⟩ = 0)
+    (hrobust : Wide (fun i => cutValue (q i))) (hzero : q ⟨0, hk⟩ = 0)
     (background : Fin M → α) (total : Nat) (labels : Option Nat → α)
     (gap : Nat) (sweeps : List Nat) (finalGap : Nat)
     (htrace : Trace (by omega) background (repeatWord total (List.finRange k))

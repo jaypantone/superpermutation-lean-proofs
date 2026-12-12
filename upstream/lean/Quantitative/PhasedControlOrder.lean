@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.TranslatedControlOrder
 import Quantitative.RobustSafety
 import Quantitative.BatchSafety
@@ -18,17 +19,17 @@ open RobustMatching RobustSafety BatchSafety
 variable {M k : Nat} [NeZero M]
 
 theorem no_unit_difference (q : Fin k → Fin M)
-    (hrobust : Robust (fun i => cutValue (q i))) (i j : Fin k)
+    (hrobust : Wide (fun i => cutValue (q i))) (i j : Fin k)
     (hne : i ≠ j) (e : Int) (hlo : -4 ≤ e) (hhi : e ≤ 4) :
     cutValue (q i) - cutValue (q j) ≠ (e : ZMod M) := by
   intro heq
-  have h := hrobust (pairIndex i j) none e hlo hhi (by
+  have h := wide_zero hrobust i j e hlo hhi (by
     rw [difference_pairIndex]
     simpa only [difference, zero_add] using heq)
   exact hne (index_zero_implies_diagonal i j h)
 
 theorem increasing_gap (q : Fin k → Fin M) (hmono : StrictMono q)
-    (hrobust : Robust (fun i => cutValue (q i))) (i j : Fin k) (hij : i < j) :
+    (hrobust : Wide (fun i => cutValue (q i))) (i j : Fin k) (hij : i < j) :
     (q i).val + 1 < (q j).val := by
   have hlt : (q i).val < (q j).val := hmono hij
   by_contra hgap
@@ -38,7 +39,7 @@ theorem increasing_gap (q : Fin k → Fin M) (hmono : StrictMono q)
   ring
 
 theorem last_gap (hM : 2 ≤ M) (q : Fin k → Fin M)
-    (hrobust : Robust (fun i => cutValue (q i))) (zeroSlot : Fin k)
+    (hrobust : Wide (fun i => cutValue (q i))) (zeroSlot : Fin k)
     (hzero : q zeroSlot = 0) (i : Fin k) : (q i).val + 1 < M := by
   by_cases hi : i = zeroSlot
   · subst i
@@ -58,7 +59,7 @@ def phaseNat (phase : Bool) : Nat := if phase then 1 else 0
 theorem phaseNat_le (phase : Bool) : phaseNat phase ≤ 1 := by cases phase <;> decide
 
 def phased (hM : 2 ≤ M) (q : Fin k → Fin M)
-    (hrobust : Robust (fun i => cutValue (q i))) (zeroSlot : Fin k)
+    (hrobust : Wide (fun i => cutValue (q i))) (zeroSlot : Fin k)
     (hzero : q zeroSlot = 0) (phases : Fin k → Bool) : Fin k → Fin M :=
   fun i => ⟨(q i).val + phaseNat (phases i), by
     have := last_gap hM q hrobust zeroSlot hzero i
@@ -66,7 +67,7 @@ def phased (hM : 2 ≤ M) (q : Fin k → Fin M)
     omega⟩
 
 theorem phased_strictMono (hM : 2 ≤ M) (q : Fin k → Fin M)
-    (hmono : StrictMono q) (hrobust : Robust (fun i => cutValue (q i)))
+    (hmono : StrictMono q) (hrobust : Wide (fun i => cutValue (q i)))
     (zeroSlot : Fin k) (hzero : q zeroSlot = 0) (phases : Fin k → Bool) :
     StrictMono (phased hM q hrobust zeroSlot hzero phases) := by
   intro i j hij
@@ -76,7 +77,7 @@ theorem phased_strictMono (hM : 2 ≤ M) (q : Fin k → Fin M)
   omega
 
 theorem phased_value (hM : 2 ≤ M) (q : Fin k → Fin M)
-    (hrobust : Robust (fun i => cutValue (q i))) (zeroSlot : Fin k)
+    (hrobust : Wide (fun i => cutValue (q i))) (zeroSlot : Fin k)
     (hzero : q zeroSlot = 0) (phases : Fin k → Bool) (i : Fin k) :
     cutValue (phased hM q hrobust zeroSlot hzero phases i) =
       cutValue (q i) + (bit (phases i) : ZMod M) := by

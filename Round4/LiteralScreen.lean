@@ -71,9 +71,9 @@ the manuscript's probability bound under the one original placement law. -/
 theorem literal_collision_budget {C Ω : Type} [Fintype Ω] [DecidableEq Ω] {J G m : Nat}
     (s : SampleScale r M d h J) (tot : G=Fintype.card O+d+1) (stage : M=m+G) (mp : 0<m)
     (overhead : (r:ℝ)*(4*r+G+2)/M ≤ 0.009) (D : Nat) (choices : Finset C)
-    (count : choices.card ≤ D^2*r^2) (order : C → Ω ≃ GuardDraw O d M) (mark : C → O) :
+    (count : choices.card ≤ D^2*r) (order : C → Ω ≃ GuardDraw O d M) (mark : C → O) :
     let hits := {w ∈ (univ : Finset Ω) | ∃ c∈choices, LiteralHit α r h (order c w) (mark c)}
-    (m:ℝ)*hits.card ≤ 80*(D:ℝ)^2*(r:ℝ)^2*√(r:ℝ)*Fintype.card Ω := by
+    (m:ℝ)*hits.card ≤ 80*(D:ℝ)^2*(r:ℝ)*√(r:ℝ)*Fintype.card Ω := by
   classical
   intro hits
   let P (c : C) := projectedGuards O d M (mark c) (h-4*r) (112*r*⌈√(r:ℝ)⌉₊)

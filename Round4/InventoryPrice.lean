@@ -1,4 +1,4 @@
-import Round4.ContourRows
+import Arrow.Cost
 import Quantitative.CountingRatios
 
 namespace Round4.PeriodicRepair
@@ -94,4 +94,3 @@ theorem inventory_price (hr : 4096≤r) (mM : m≤M) (deep : 1000*r^2≤m)
       _ = _ := by ring
 
 end Round4.PeriodicRepair
-

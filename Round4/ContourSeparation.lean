@@ -1,11 +1,13 @@
 import Round4.ChosenPrograms
 import Round4.BlockProjection
 
+variable [Wave.Plan]
+
 namespace Round4.AffineBlocks
 open Round4.Catalogue Round4.GuardSampling Round4.PeriodicRepair Round4.RendererRanks CoefficientTwoPrecision
 open MacroCatalogue FiniteRoles PhysicalJointStates BatchPrefixes SuperpermutationUpperBound
 variable {K : Type} [Field K] [Fintype K] [DecidableEq K]
-variable {M d r h : Nat} [NeZero M] {x : Fin (d+3) ↪ K} {controls old : List Nat}
+variable {M d r h : Nat} [NeZero M] {x : Fin (d+3) ≃ Option K} {controls old : List Nat}
 variable {E : Finset (Equiv.Perm (Fin (d+2)))} {cats : Line K → Finset (Shape (d+1) M)}
 variable {A : StageAlphabet x controls old M}
 
@@ -21,9 +23,10 @@ private theorem emitted_line {i j : Cell A r h E cats} {P : CellProgram A i} {Q 
     (cellGuards A i) (cellGuards A j) ((reverseRoles _).trans (executing P u F.n))
     ((reverseRoles _).trans (executing Q v G.n))
     (fun t => by rw [F.background]; exact A.guards ..) (fun t => by rw [G.background]; exact A.guards ..)
-    F.names G.names (by rw [F.background,G.background]; exact (A.anchor ..).trans (A.anchor ..).symm) hit G.sweep
-    ((Finset.mem_filter.mp i.2.2.property).2.1) ((Finset.mem_filter.mp j.2.2.property).2.1) cats
-    (G.shape ▸ j.2.1.property) (sharedRole (cellAxis A i)) (fun k => k.rev.val)
+    F.names G.names (by rw [F.background,G.background]; exact (A.anchor ..).trans (A.anchor ..).symm) hit G.sweep F.sweep cats
+    (by rw [F.shape]; exact (Finset.mem_filter.mp i.2.2.property).2.1)
+    (by rw [G.shape]; exact (Finset.mem_filter.mp j.2.2.property).2.1)
+    (F.shape ▸ i.2.1.property) (G.shape ▸ j.2.1.property) (sharedRole (cellAxis A i)) (fun k => k.rev.val)
   have hs : point x nb.val (sharedIndex nb)∈block x (cellLine A i) := nb.property.2.choose_spec
   have coord : point x nb.val (sharedIndex nb)=point x (cellLine A i) (sharedIndex nb) :=
     Prod.ext rfl ((mem_block ..).mp hs)
@@ -39,8 +42,8 @@ theorem contour_index_unique (P : ∀ i : Cell A r h E cats, CellProgram A i)
     (compatible : ∀ a, ∀ q∈cats a, ∀ q'∈cats a, q≠q' → ∀ dir dir' n n' z z',
       ((sweepSites q dir n z)∩(sweepSites q' dir' n' z')).card<d+1)
     (sign : ∀ σ∈E, ∀ τ∈E, Equiv.Perm.sign (circlePerm (axis σ))=Equiv.Perm.sign (circlePerm (axis τ)))
-    (rk : d+3=r) (large : 3≤d+2) (odd : Odd r) (nontrivial : (0:ZMod M)≠1)
-    (i j : Cell A r h E cats) (u v : Fin (r/391)) {f g : Row Nat}
+    (rk : d+3=r) (large : 3≤d+2) (odd : Odd r) (deep : 3≤M)
+    (i j : Cell A r h E cats) (u v : Fin (r/Radius.period)) {f g : Row Nat}
     (F : Emitted (P i) u f) (G : Emitted (P j) v g) (hit : f.base.IsRotated g.base) :
     (i,u)=(j,v) := by
   classical
@@ -57,22 +60,17 @@ theorem contour_index_unique (P : ∀ i : Cell A r h E cats, CellProgram A i)
   have shapeEq : q=t := Subtype.ext (F.shape.symm.trans (shapes.trans G.shape))
   subst t
   have wEq : G.F.bg=F.F.bg := G.background.trans ((congrArg (A.bg a) guards.symm).trans F.background.symm)
-  obtain ⟨gap,dir,bits,read⟩ := program_circle _ (391*u.val) _ (P _).proper F.n F.proper
-  obtain ⟨gap',dir',bits',read'⟩ := program_circle _ (391*v.val) _ (P _).proper G.n G.proper
-  have axes := same_circle_rows F.F G.F raw large nontrivial (rk ▸ odd) wEq shapes.symm
-    ((point x a).trans A.embed) _ _ (axis σ.val) (axis τ.val) F.names G.names gap gap' dir dir'
-    (fun k => by simpa only [F.bits,Fin.rev_rev] using bits k)
-    (fun k => by simpa only [G.bits,Fin.rev_rev] using bits' k)
-    read read' (by simp) (sign _ σ.property _ τ.property) coll
+  subst r
+  let i : Cell A (d+3) h E cats := ⟨(a,σ),q,w⟩
+  let j : Cell A (d+3) h E cats := ⟨(a,τ),q,y⟩
+  obtain ⟨axes,lanes⟩ := Arrow.same_rows deep (P i).size ((P i).program u) ((P j).program v)
+    F.n G.n F.proper G.proper (axis σ.val) (axis τ.val) odd (by simp)
+    (sign _ σ.property _ τ.property) F.F G.F raw wEq shapes.symm ((point x a).trans A.embed)
+    F.names G.names F.time G.time F.bits G.bits coll
   have axesEq : σ=τ := Subtype.ext (axis_injective axes)
   subst τ
   obtain rfl : w=y := Subtype.ext guards
-  let offset (z : Fin (r/391)) : Fin (d+2+1) := ⟨391*z.val,by have hz := z.isLt; omega⟩
-  let i : Cell A r h E cats := ⟨(a,σ),q,w⟩
-  have same := row_offset_eq F.F G.F raw large wEq shapes.symm ((point x a).trans A.embed) (axis σ.val)
-    (P i).program (P i).batches (P i).normals (offset u) (offset v) F.n G.n (P i).cut
-    F.proper.le G.proper.le F.time G.time F.bits G.bits F.names G.names coll
-  have eq : u=v := Fin.ext (by have := congrArg Fin.val same; dsimp only [offset] at this; omega)
+  have eq := lanes (P i).pace u v ((P i).sync u) ((P i).sync v)
   rw [eq]
 
 end Round4.AffineBlocks

@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.TargetTrace
 import Quantitative.BatchSafety
 import Quantitative.SourceUniverse
@@ -21,7 +22,7 @@ open LiteralSchedule RobustMatching RobustSafety BatchSafety
 
 variable {M k : Nat} {α : Type}
 
-theorem two_steps_unoccupied (hM : 3 ≤ M) (q : Fin k → ZMod M) (hrobust : Robust q)
+theorem two_steps_unoccupied (hM : 3 ≤ M) (q : Fin k → ZMod M) (hrobust : Wide q)
     (translation : ZMod M) (phases : Fin k → Bool) (i j : Fin k) :
     perturbed q translation phases i ≠ perturbed q translation phases j + 2 := by
   intro hij
@@ -33,7 +34,7 @@ theorem two_steps_unoccupied (hM : 3 ≤ M) (q : Fin k → ZMod M) (hrobust : Ro
     dsimp only [e]
     cases phases i <;> cases phases j <;> norm_num [bit]
   have heq : pairIndex i j = none := by
-    apply hrobust (pairIndex i j) none e hlo hhi
+    apply wide_zero hrobust i j e hlo hhi
     rw [difference_pairIndex]
     simp only [difference, zero_add, e, Int.cast_add, Int.cast_sub, Int.cast_ofNat]
     change q i + translation + (bit (phases i) : ZMod M) =
@@ -94,7 +95,7 @@ theorem sweep_lt_last_gap (hM : 3 ≤ M) (background : Fin M → α)
     (hbackground : Function.Injective background) (resident : Fin k → α)
     (cuts : Fin k → Fin M) (hcuts : Function.Injective cuts)
     (hnd : (render background resident cuts).Nodup)
-    (q : Fin k → ZMod M) (hrobust : Robust q)
+    (q : Fin k → ZMod M) (hrobust : Wide q)
     (translation : ZMod M) (phases : Fin k → Bool)
     (hrep : Represents q translation phases cuts)
     (previous target : Fin k) (crossed : Fin M)

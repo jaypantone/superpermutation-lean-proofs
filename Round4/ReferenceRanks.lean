@@ -35,7 +35,7 @@ the unphased reference, uniformly over mobile insertions and seam crossings. -/
 theorem static_reference (F : Frame α d M) (raw : RawGeometry r h F.shape) (keep : α → Bool)
     (privateSites : Finset (Fin M)) (j : Fin (d+2)) (x : Fin M) (t : ZMod M) (δ : ℤ)
     (cut : ∀ s, keep (F.bg s)=true ↔ s∉privateSites) (res : ∀ i, keep (F.res i)=true ↔ i≠j)
-    (time : F.shift=t+δ) (span : |δ|+1≤(D:ℤ)) (room : 2*(D:ℤ)≤6*((1000000*r^2:Nat):ℤ)+20) :
+    (time : F.shift=t+δ) (span : |δ|+1≤(D:ℤ)) (room : 2*(D:ℤ)≤6*((1000000*r:Nat):ℤ)+20) :
     |(erasedRank keep (F.bg x) F.anchored:ℤ)-reference F.shape t j privateSites x|≤4 := by
   let e (i) := δ+((F.phase i).toNat:ℤ)
   have bound (i) : |e i|≤(D:ℤ) := by

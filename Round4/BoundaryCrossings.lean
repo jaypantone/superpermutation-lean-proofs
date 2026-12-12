@@ -25,7 +25,7 @@ private def near (q : Shape (d+1) M) (t b : ZMod M) (D : Nat) : Finset (Fin (d+2
   univ.filter fun i => (((q i).val:ZMod M)+t)-b ∈ signedBox M D
 
 private theorem near_one {q : Shape (d+1) M} (raw : RawGeometry r h q) (t b : ZMod M)
-    (room : 2*(D:ℤ)≤6*((1000000*r^2:Nat):ℤ)+20) : (near q t b D).card≤1 := by
+    (room : 2*(D:ℤ)≤6*((1000000*r:Nat):ℤ)+20) : (near q t b D).card≤1 := by
   apply card_le_one.mpr
   intro i hi j hj
   by_contra ne
@@ -43,7 +43,7 @@ changes by at most two between the reference and the witnessed row.
 This holds for any subset of the slots, including omission of the shared one. -/
 theorem slot_count_stable {q : Shape (d+1) M} (raw : RawGeometry r h q)
     (t x : ZMod M) (e : Fin (d+2) → ℤ) (le : ∀ i, |e i|≤(D:ℤ))
-    (keep : Fin (d+2) → Bool) (room : 2*(D:ℤ)≤6*((1000000*r^2:Nat):ℤ)+20) :
+    (keep : Fin (d+2) → Bool) (room : 2*(D:ℤ)≤6*((1000000*r:Nat):ℤ)+20) :
     let base (i : Fin (d+2)) := ((q i).val:ZMod M)+t
     let A := univ.filter fun i => (base i).val<x.val ∧ keep i=true
     let C := univ.filter fun i => (base i+e i).val<x.val ∧ keep i=true

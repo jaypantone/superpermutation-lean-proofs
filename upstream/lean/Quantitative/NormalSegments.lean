@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.NormalExactCount
 
 /-!
@@ -37,7 +38,7 @@ theorem executeCuts_translate (hM : 0 < M) (word : List (Fin k))
 
 theorem normal_cuts_translated (hM : 2 ≤ M) (hk : 0 < k)
     (total n : Nat) (hn : n < total * k)
-    (q : Fin k → Fin M) (hrobust : Robust (fun i => cutValue (q i)))
+    (q : Fin k → Fin M) (hrobust : Wide (fun i => cutValue (q i)))
     (zeroSlot : Fin k) (hzero : q zeroSlot = 0) (translation : Fin M) :
     (fun i => executeCuts (show 0 < M by omega)
       ((repeatWord total (List.finRange k)).take n)
@@ -53,7 +54,7 @@ theorem normal_cuts_translated (hM : 2 ≤ M) (hk : 0 < k)
 
 theorem translated_sweep [DecidableEq α] (hM : 2 ≤ M) (hk : 0 < k)
     (q : Fin k → Fin M) (hmono : StrictMono q)
-    (hrobust : Robust (fun i => cutValue (q i))) (hzero : q ⟨0, hk⟩ = 0)
+    (hrobust : Wide (fun i => cutValue (q i))) (hzero : q ⟨0, hk⟩ = 0)
     (background : Fin M → α) (total : Nat) (labels : Option Nat → α)
     (initialTranslation : Fin M)
     (gap : Nat) (sweeps : List Nat) (finalGap : Nat)
@@ -170,7 +171,7 @@ theorem translated_sweep [DecidableEq α] (hM : 2 ≤ M) (hk : 0 < k)
 /-- Exact row and charge counts for an actual translated normal segment. -/
 theorem translated_counts [DecidableEq α] (hM : 2 ≤ M) (hk : 0 < k)
     (q : Fin k → Fin M) (hmono : StrictMono q)
-    (hrobust : Robust (fun i => cutValue (q i))) (hzero : q ⟨0, hk⟩ = 0)
+    (hrobust : Wide (fun i => cutValue (q i))) (hzero : q ⟨0, hk⟩ = 0)
     (background : Fin M → α) (total : Nat) (labels : Option Nat → α)
     (initialTranslation : Fin M)
     (gap : Nat) (sweeps : List Nat) (finalGap : Nat)

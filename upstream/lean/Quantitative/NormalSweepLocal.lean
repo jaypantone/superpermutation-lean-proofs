@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.NormalCuts
 import Quantitative.TranslatedRenderer
 
@@ -20,7 +21,7 @@ variable {M k : Nat} {α : Type} [NeZero M] [DecidableEq α]
 
 theorem first_sweep (hM : 2 ≤ M) (hk : 0 < k)
     (q : Fin k → Fin M) (hmono : StrictMono q)
-    (hrobust : Robust (fun i => cutValue (q i)))
+    (hrobust : Wide (fun i => cutValue (q i)))
     (hzero : q ⟨0, hk⟩ = 0)
     (background : Fin M → α) (resident : Fin k → α) (translation : Fin M)
     (hnd : (render background resident (fun i => q i + translation)).Nodup)
@@ -49,7 +50,7 @@ theorem first_sweep (hM : 2 ≤ M) (hk : 0 < k)
 
 theorem later_sweep (hM : 2 ≤ M) (hk : 0 < k)
     (q : Fin k → Fin M) (hmono : StrictMono q)
-    (hrobust : Robust (fun i => cutValue (q i)))
+    (hrobust : Wide (fun i => cutValue (q i)))
     (hzero : q ⟨0, hk⟩ = 0)
     (ell : Nat) (hell : ell < k) (hpos : 0 < ell)
     (background : Fin M → α) (resident : Fin k → α) (translation : Fin M)

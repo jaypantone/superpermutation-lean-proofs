@@ -1,3 +1,4 @@
+import Quantitative.Spikes
 import Quantitative.ActualPrefix
 
 /-!
@@ -5,7 +6,7 @@ import Quantitative.ActualPrefix
 
 Both endpoint states below are extracted from one actual flattened batch
 word. The intervening target word is its concrete drop/take interval.
-Robust matching, finite role comparison, and the proved count bounds
+Wide matching, finite role comparison, and the proved count bounds
 leave only an empty interval or a single short update.
 -/
 
@@ -30,7 +31,7 @@ theorem repeated_interval_empty_or_single (hM : 3 ≤ M) (hk : 3 ≤ k)
     (htestBackground : ∀ i, backgroundTest (background i) = true)
     (htestControl : ∀ c, backgroundTest (embed c) = false)
     (assignment : FiniteRoles.Role k ≃ Control) (cuts : Fin k → Fin M)
-    (hrobust : Robust (fun j => cutValue (cuts j)))
+    (hrobust : Wide (fun j => cutValue (cuts j)))
     (batches : List (List (Fin k)))
     (horders : ∀ order ∈ batches, order.Perm (List.finRange k))
     (first last firstGap lastGap : Nat) (horder : first ≤ last)
