@@ -1,0 +1,80 @@
+\section{Counting the rows}\label{sec:counts}
+\subsection{Acceptance and the number of sweeps}
+For fixed raw data the physical vector~\eqref{affine} is uniform. Let $u_0$ be the length of the header and $z_0$ the number of extra digits in $z_*$. The probability of the initial register form is
+\begin{equation}\label{constant}
+    \frac{64}{3^{u_0}}\,3^{-z_0-B_i-1}
+        \prod_\alpha(1-3^{-d_{j(\alpha)}})\ \asymp\ \frac{1}{L}.
+\end{equation}
+Indeed each free time gives a header, every free vector has to be nonzero, and the active one is stored in the signature instead of its phase field. The edge values, counter and $R$ vectors are free. The scalar $M$ is fixed by the edge values. The product is bounded away from zero since there are a bounded number of phases per level and $\sum_{j\ge0}3^{-j-20}$ converges. By Proposition~\ref{inverse}, for each leaf in Lemma~\ref{leaves} the same count of choices is available for the physical vector at that leaf. The form of the records need not be guessed for this count. Every virtual choice supplies one vector, and the readings and the leaf address distinguish all these vectors.
+
+Fix a full order and tags as in Lemma~\ref{typical}. Condition on the gap residues on all tracks. Call a track hit if its residue permits deletion of a singleton. There are at least $A_i/2$ distinct such residues since the decreases in the gap sum are distinct positive labels. Thus hits before conditioning are independent with probabilities bounded below by an absolute constant. On a hit the deletion is unique and the eight additional bits succeed with probability $2^{-8}$. Whatever the mask bounded by the true outside counts, at least $.8L$ leaves supply the possibilities in~\eqref{constant}. The conditional probability of acceptance at a hit is therefore at least an absolute $\eta>0$.
+
+For the event of no winner, each test must fail with no later acceptance supplied to its mask. For the event of winner $i$, each earlier test must fail with $i$ as the least later acceptance. In either case, once all residues are fixed these necessary tests have fixed masks. Each uses only its own track's remaining bits and additive constants. The chance that all these tests fail is at most $(1-\eta)^{\#\text{hits in the interval}}$ conditional on the residues. Averaging over the residues in this initial interval bounds it by $\rho^m$ for an interval of length $m$, with some fixed $\rho<1$. The constants do not depend on the eventual fixed choice of $D_0$. Take $D_0$ large enough that $\rho^T\le n^{-50}$. Consequently if $U$ is the number of full orders with no winner, then
+\begin{equation}\label{none}
+                     \E U=O(n^{-50}\Omega).
+\end{equation}
+
+Let $N_i$ count the retained sweeps for track $i$, counting one per stationary interleaving. Each is counted once at its initial root. Let $E_0$ count open paths over all tracks with the same multiplicity. We claim
+\begin{equation}\label{rare}
+ \frac{\E N_i}{\Omega}
+ \le \frac{C_3}{(k-1)L}\big(\rho^{i-1}+O(n^{-60})\big),
+ \qquad \E E_0=O(n^{-50}\Omega).
+\end{equation}
+For the first inequality, count $A_i(k-2)!$ possible full stationary states. Sample one uniformly and insert its missing letter uniformly. This gives a uniform $W$ because for each missing letter the deletion and insertion position are unique. The event at the root requires the gap residue for that stationary state and the initial register form, of joint probability at most $C_3/(A_i L)$. It also requires all earlier rejections on $W$. Condition on all residues and the other random choices for track $i$. The required earlier rejections have probability at most $(1-\eta)^{\#\text{ earlier hits}}$ on typical $W$ and tags. The upper test just used for the root does not involve earlier residues or any mask. Hence the hit factor averages to at most $\rho^{i-1}$ independently of that upper test. On atypical data use the same root bound without the hit factor. This gives the first estimate.
+
+Every open path ends at a root with some failed $G_7$, since otherwise the next sweep exists with the same priority. Under full outside blocking the offending box still has grade at most seven. Insert the missing letter immediately after the distinguished anchor. This identifies a full order from which we recover the mobile as the next letter, hence also the track and the full stationary order. As the root has at most one incoming sweep and its mask is fixed, this map on terminal roots is injective.
+
+Only one gap changed. Even if the insertion changes the active list of an entire block, that block affects at most one depth for any given test. No outside count changed, so the grade in the offending box is at most eight on this full order. Thus the order fails the root test of Lemma~\ref{typical}. Counting these exceptional orders gives the second inequality. It follows from~\eqref{sizes} and~\eqref{rare} that
+\[
+ \E\sum_i (i+1)N_i
+     =O\left(\frac{\Omega}{k^2}\right)
+\]
+since $\sum_{i\ge1} (i+1)i^4\rho^{i-1}<\infty$. By adding the three nonnegative quantities with their respective normalizations, there is one choice with
+\begin{equation}\label{choice}
+ U+E_0=O(n^{-50}\Omega),\qquad
+                  \sum_i(i+1)N_i=O(\Omega/k^2).
+\end{equation}
+
+\subsection{The missing arcs}
+Fix this choice. Write $V_0$ for the number of emitted runs, counted with stationary interleavings, and $u$ for the number of distinct lifted rows before closing open lists. Fix one lifted walk. Write $m=k-1$ for its stationary length. Cut at a fixed anchor so that gaps occur in decreasing chronological order in the forward direction. For a turning gap $a$, let $d(a)$ be the position of its first resident in this stationary order, numbered from $1$. It is unchanged along the walk by Lemma~\ref{lift}. Put $P(a)=m-d(a)$.
+
+Consider the run with incoming site $a$ and outgoing site $b$. Let $r_b$ be the number of outside letters between the two residents at $b$. The forward distance from just after the first resident at $a$ to just after the first resident at $b$ is
+\[
+ d(b)-d(a)+m\ind_{a<b}.
+\]
+It takes $r_b+1$ more slides to reach the position after the second resident, then $r_b+1$ turns to reach the next boundary. No slide passes the starting position since $a,b$ are in different gaps. Thus the number $\ell$ of literal rows in this run satisfies the exact identity
+\[
+        m-\ell=P(b)-P(a)+m\ind_{b<a}-2(r_b+1).
+\]
+In particular $m-\ell$ can be negative for an individual lift. For example, if the first resident of $a$ immediately follows the next anchor after $b$, there are no outside letters after the second resident at $b$, and $r_b=2$, the forward distance from the first resident of $b$ to the first of $a$ is five. The run has $m-5+6=m+1$ rows.
+
+The potential differences telescope for this particular interleaving. Within a sweep all turn sites are strictly increasing, so wraps occur only at joins. Hence one circumference per sweep suffices on a cycle. On an open list the two end potentials cost at most one further circumference.
+
+Every full order with a winner has at least one selected deletion. The resulting full stationary order and mobile have at most $k-1$ possible insertions. A path has at most two endpoints without runs. Consequently
+\begin{align}
+          (k-1)V_0-u&\le (k-1)\left(\sum_i N_i+ E_0\right),\label{runmass}\\
+          0\le\Omega-u&\le U+2(k-1)E_0+((k-1)V_0-u).
+\end{align}
+Together with~\eqref{choice} these imply
+\[
+          \Omega-u=O(\Omega/k),\qquad
+          V_0\le \frac{\Omega}{k-1}+O(\Omega/k^2).
+\]
+
+\subsection{Charge and joining}
+Each projected turn costs two per interleaving plus the cost of the intervening letters. The sites used in a sweep are in distinct gaps, so Theorem~\ref{priority} bounds the latter total by $2i$ per sweep per interleaving. Every cycle has at least $n^6$ sweeps because its counter returns to the same value. The number of contours $J$ and the number $D$ of extra rows supplied by closure therefore satisfy
+\[
+         J\le E_0+n^{-6}\sum_i N_i,\qquad
+         D\le2k(k-1) E_0.
+\]
+Finally,
+\[
+        Q_0\le 2V_0+2\sum_i iN_i
+           \le 2\Omega/k+O(\Omega/k^2).
+\]
+This verifies all four estimates in~\eqref{goals}. Inserting them in Lemma~\ref{asm} and using $h=k+O(1)$ gives
+\[
+          \frac{S(n)-F_3(n)}{(n-4)!}\le 2+O(1/k).
+\]
+Since $(n-4)/k$ is bounded, this proves the claimed order of the error. Appendix~\ref{sec:effective} supplies a uniform constant and treats the remaining sizes. \hfill$\square$
+

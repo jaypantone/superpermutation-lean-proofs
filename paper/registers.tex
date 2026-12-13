@@ -1,0 +1,94 @@
+\section{Recording the moves}\label{sec:reg}
+\subsection{A prediction with 36 trits}
+A hypothetical turn might be in a box the algorithm never tries. To rule this out we record a little information about the \emph{next} job before doing the present one. We use three weaker tests $G_1,G_2,G_3$, at grades $2,3,4$.
+
+Let $p$ be a tree job, and use the raw data just before it. For each $\lambda=1,2,3$ find
+\[
+ w_\lambda=\min\{h\ge g_p:G_\lambda(T(p,h))\}.
+\]
+For each $\delta=0,1$ compute the barrier in~\eqref{barrier} on these same data, replacing just the readiness bit at $w_\lambda$ by $\delta$. Use $H$ as the default if no ready box remains. Apply Table~\ref{next} with this predicted barrier to predict a successor $e$ and its start $g$. For each $r=1,2,3$ include the two trits given modulo three by
+\begin{equation}\label{pred}
+ \sum_{h=g}^{u_r}m(T(e,h)),\qquad
+ \sum_{h=g}^H\ind_{G_r(T(e,h))},\qquad
+ u_r=\min\{h\ge g:G_r(T(e,h))\}.
+\end{equation}
+If the next job is a final job, include zeros. Empty minima may be set to $H$ and a replacement at an absent $w_\lambda$ omitted. Write $\Phi_p$ for the vector of $3\cdot2\cdot3\cdot2=36$ entries in a fixed order. No mobile data are used here.
+
+\begin{lemma}\label{align}
+If the weak test $G_\lambda$ at the chosen box of $p$ is unchanged by its turn, then $w_\lambda$ is the same before and after. One of the two predictions for this $\lambda$ is correct, obtained by using the \emph{post}-turn readiness at $w_\lambda$. Its data in~\eqref{pred} also apply immediately after the turn.
+\end{lemma}
+\begin{proof}
+All trials before the chosen box failed. The chosen height is therefore at most $w_\lambda$. If it is strictly smaller, the box fails the weak test on both sides, so its readiness cannot have changed. Otherwise the replacement gives the correct readiness. Successor boxes are different from the changed box by the kind or level of the job.
+\end{proof}
+In particular at most one $\lambda$ can fail the premise. Two histories with common post-turn weak tests therefore have a common usable $\lambda$.
+
+\subsection{Affine registers}
+All arithmetic in the registers is over $\F_3$. The entire physical register vector has the form
+\begin{equation}\label{affine}
+      A_0+\sum_{\text{active sites }s}\text{color}(s)\,\Delta_s .
+\end{equation}
+The coordinates of $A_0$ are independent uniform constants. The vector $\Delta_s$ is fixed for each assigned site. In a box give one section to each possible increment for the job at that box and use it as $\Delta_s$ throughout that section. Equal vectors get just one section. Include even the active sites in skipped blocks in~\eqref{affine}. Any legal rotation between active pairs at one such site adds exactly its increment. This rule will enforce the specified increments on \emph{all} intervening sites as well as the chosen ones.
+
+We describe the registers and all admissible increments. It is helpful to distinguish free data and redundant copies. For ordinary forward operation, start at $\Bj_H(0)$ with arbitrary free data of the specified types and all copies correct. We will later count the choices of constants producing this condition and its analogues at other cuts.
+
+\paragraph{Time and phases.}
+There is a time $\tau\in\Z/64\Z$ with arbitrary initial value, increased by one per job. A header is a coordinate unit vector indexed by time and kind. There are kinds $\Bj,\Vj,\Wj$ and a fixed list of other kinds for the final jobs. A phase $\alpha$ is a kind with its level $j$, using the level of the displayed subscript in $\Bj,\Vj,\Wj$ and level $H$ for other kinds. For each phase there is a register $P_\alpha$ of length
+\[
+                    d_j=j+20 .
+\]
+Choose a free nonzero vector $P_\alpha^0$ of that length. Each $P_\alpha$ holds its free value, except that the current one holds zero and its free value is copied to a temporary location described below. On changing phase restore the old vector and clear the new one.
+
+\paragraph{Address and edge values.}
+Use a vector $z$ consisting of a fixed number of extra digits $z_*$ and fields $z_1,\ldots,z_H$ of lengths $\beta_1,\ldots,\beta_H$. Above level $j$ of a phase the fields are the indices along the path. At $\Bj_j(a),\Vj_j(a),\Wj_j(a,r)$ use $z_j=a$ when $j>0$. At $\Bj_0(0)$ all the ordinary fields are path indices. Indices are written in base three with leading zeros allowed.
+
+There is a free trit $l_f$ on each tree edge $f$ and on a dummy edge above the root. One more trit $M$ satisfies
+\begin{equation}\label{lights}
+              M+\sum_{f\text{ on the current path}}l_f=0 .
+\end{equation}
+The dummy edge is always included. For $\Bj_j,\Vj_j$ take just the path down to the node. For $\Wj_j$ include also the edge to child $a$. At each tree job of level $j$ and candidate height $h$ add one to the following edge value.
+\begin{itemize}
+\item At home use the incoming edge to the node of level $j$, using the dummy edge at the root.
+\item At $h>j$ use the ancestor edge of height $h$ containing the physical box.
+\end{itemize}
+In either case this edge is on both paths and strictly above the job's level. If $l$ is the value on the child edge at level $j$, change $M$ by
+\begin{equation}\label{lightadd}
+ \begin{array}{c|cccc}
+       &\downj&\callj&\upj&\stepj\\\midrule
+ \Delta M&-1&-1-l&-1&-1+l .
+ \end{array}
+\end{equation}
+These increments maintain~\eqref{lights}.
+
+\paragraph{Phase copies.}
+In the unused lower part of $z$ store a signature for the current phase. It contains the active $P_\alpha^0$, a copy of $a$ at positive level, and a copy of $l$ for edge $a$ if it exists, zero otherwise. At $\Wj_j$ it also contains $r$ in $\beta_{j-1}$ digits, taking $\beta_0=0$. At $\Bj_0$ the signature just holds $P_\alpha^0$. Use disjoint positions for even and odd times. For a fixed coding, put the edge trit first, followed by the interleaved ternary digits of the phase vector, boundary count and return count, starting with the least significant digit. Absent fields and unused high digits are zero. For a counter copy use the two counts for the chunk and carry. Erase the old signature and write the new one. These changes read edge values only at heights at most the level of the job.
+
+\paragraph{Two outstanding records.}
+Index the jobs in a sweep from zero, with $\tau_q$ the time just before job $q$. For the tree jobs of levels $j_q$ put $I(q)=(\tau_q,j_q)$. Give every possible such index a free vector $R_{I(q)}$ of length 36. At tree job $q$ form
+\begin{equation}\label{zrecord}
+             Z_q=R_{I(q)}+\Phi_q .
+\end{equation}
+A record consists of $j_q$ and $Z_q$. Its time is implicit. Use two sets of four slots in the lower part of $z$, each set indexed by time modulo four. One set holds records, the other receipts. Every slot starts empty. The instructions for one record are
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Job & Changes for this record\\ \midrule
+$q$ & write the record, keeping $R_{I(q)}$ unchanged\\
+$q+1$ & leave the record and $R_{I(q)}$ unchanged\\
+$q+2$ & erase the record, write an identical receipt, set $R_{I(q)}=Z_q$\\
+$q+3$ & erase the receipt\\
+\bottomrule
+\end{tabular}
+\end{center}
+A record or receipt uses $j_q$ ones, a two, then the 36 trits, padded by zeros. An empty slot is zero. At most two records and one receipt are present. In particular the $R$ increment at $q+2$ is exactly $\Phi_q$. The receipt makes the new value readable after the old record has been erased. No copy of the old $R_{I(q)}$ is made.
+
+Use the term \emph{virtual data} for the free values, including time, the $P_\alpha^0$, edge values and counter, with $R_{I(q)}$ replaced by $Z_q$ \emph{immediately} on job $q$. These values can be read from the physical registers at any reached cut. For either outstanding record use the value in that record. There is no conflict of indices. In computing~\eqref{zrecord}, physical and virtual values agree at the index being used.
+
+\paragraph{Final jobs.}
+After $\Bj_H(K_H)$ use three jobs to complete the outstanding instructions in the table, starting no new records. At the first clear $z_H$. The next jobs increment a free counter of $2048$ chunks of $\beta_H$ ternary digits each, starting at the least significant chunk. Use two jobs per chunk. In the first copy the current chunk and a carry bit into the new signature. The carry is one if all lower chunks already updated are zero, including the empty case. In the second erase the copy and add the carry to that chunk modulo $3^{\beta_H}$. This implements addition of one on the whole counter. At each partial stage it is bijective on the free counter, since the lower chunks determine the carry into the current one.
+
+All intermediate phases here have distinct extra kinds in the header and use the same $P$ convention. Their signatures need only the active vector and the chunk and carry when present. The path contains just the dummy edge. Final jobs change no edge values or $M$. The last one produces $\Bj_H(0)$ with its prescribed signature. There are always at least four tree jobs.
+
+\paragraph{Placement and request convention.}
+All unused slots are zero. For definiteness interleave ten streams in the digits of $z$ in order $z_*,z_1,\ldots,z_H$, using one residue class modulo ten per stream. Use two for the alternating signatures and eight for the record and receipt slots. Data in each stream start at its beginning. At a job of level $j$ all the temporary data on both sides fit below field $z_{\max(1,j-1)}$, leaving the fields used for indices separate. Indeed the levels change by at most one per job, so the record lengths are at most $j+41$. The space estimates are given in Section~\ref{sec:alloc}.
+
+The address changes, signatures, records, receipts and header are made by adding the differences indicated above. For each physical box enumerate these differences for its kind, level, $a$ and, for $\upj$, $r$, using all local values of the input and output fields of the stated forms. At home $a$ is the physical child number. The only dependence of the increment on ancestors is the \emph{location} of the one increment of an edge value, fixed by the box. New records may take every value and retired records may use every difference in $\F_3^{36}$. Erasing and copying a record must use the very same record and index. The same consistency is required of every duplicated field in an increment, including the terms of~\eqref{lightadd}. In particular one may list the requests independently of all actual tags and constants. The job's request is its specified increment at that candidate. Apart from the location of the edge increment, it is the same throughout the candidate list.

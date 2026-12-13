@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": "3d74427fa23fd079aa8bffdb07818ef353b5445904394d57f54a30d8b806ad8c",
+  "suite": "full",
+  "imports": [
+    "Triad.Normalized",
+    "AlmanacSolution"
+  ],
+  "declarations": [
+    "AlmanacSubmission.inverse_linear_upper",
+    "Barrier.explicit_upper",
+    "Barrier.Effective.quantitative",
+    "Barrier.fifth_factorial_upper",
+    "Barrier.fifth_factorial_lower",
+    "Barrier.sandwich",
+    "Barrier.fifth_factorial",
+    "Barrier.ratio_error",
+    "Barrier.inverse_linear",
+    "Barrier.leading_coefficient",
+    "Barrier.explicit_sandwich"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "export": {
+    "program": "leanexport",
+    "returncode": 0,
+    "seconds": 13.16,
+    "peak_sampled_RSS_MiB": 3412.3,
+    "result": ""
+  },
+  "proof_bytes": 251446412,
+  "proof_sha256": "064ee85f288ceab143ca9dfb27a9a82fd8989ee1fb18b00cfd3b84398f4051d8",
+  "nanoda": {
+    "program": "nanoda_bin",
+    "returncode": 0,
+    "seconds": 24.32,
+    "peak_sampled_RSS_MiB": 654.9,
+    "result": "Checked 31671 declarations with no errors"
+  },
+  "statements_sha256": "93b5bc203b987b02deb35657051c54a61a7b42525acdf80f1bde481c33a4a69d",
+  "lean": {
+    "program": "leanchecker",
+    "returncode": 0,
+    "seconds": 34.92,
+    "peak_sampled_RSS_MiB": 452.1,
+    "result": "Lean default kernel accepts the solution"
+  },
+  "lean_modules": 648,
+  "audit_results": 796,
+  "compiled_in_seconds": 1819,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "warnings_by_earlier_library": {
+    "SuperpermutationUpperBound": 10,
+    "Hunter": 24,
+    "PreimageChain": 25,
+    "LowerBounds": 4
+  },
+  "compiler_options": [
+    "-M4096",
+    "-j1"
+  ],
+  "targets": [
+    "Triad.FifthFactorial",
+    "Triad.Normalized",
+    "Triad.BarrierAudit",
+    "AlmanacSolution",
+    "Triad.ExplicitAudit",
+    "AlmanacChallenge"
+  ]
+}

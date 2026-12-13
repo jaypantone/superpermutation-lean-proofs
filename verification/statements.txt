@@ -1,0 +1,153 @@
+theorem AlmanacSubmission.inverse_linear_upper : Barrier.FifthBound := _
+
+theorem Barrier.explicit_upper :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 5) n → Exists
+    (fun (w : List (Fin n)) =>
+    And (SuperpermutationBounds.Covers w)
+      (LE.le (List.length w)
+        (HAdd.hAdd (Barrier.centre n) (HMul.hMul Barrier.multiplier (Nat.factorial (HSub.hSub n (OfNat.ofNat 5))))))) :=
+  _
+
+theorem Barrier.Effective.quantitative :
+  forall {n D : Nat},
+  LE.le (OfNat.ofNat 10000000000000000) D → LE.le (OfNat.ofNat 5) n →
+  SuperpermutationUpperBound.HasSuperpermutationOfLengthAtMost n
+    (Barrier.Cost.envelope n (HPow.hPow (OfNat.ofNat 3) (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd D (OfNat.ofNat 30))))) :=
+  _
+
+theorem Barrier.fifth_factorial_upper :
+  Exists
+    (fun (C : Nat) =>
+    Exists
+      (fun (N : Nat) =>
+      forall (n : Nat),
+      LE.le N n → Exists
+        (fun (w : List (Fin n)) =>
+        And
+          (forall (p : List (Fin n)),
+          Eq (List.length p) n → List.Nodup p → Exists
+            (fun (u : List (Fin n)) =>
+            Exists (fun (v : List (Fin n)) => Eq w (HAppend.hAppend (HAppend.hAppend u p) v))))
+          (LE.le (List.length w)
+            (HAdd.hAdd
+              (HAdd.hAdd
+                (HAdd.hAdd (HAdd.hAdd (Nat.factorial n) (Nat.factorial (HSub.hSub n (OfNat.ofNat 1))))
+                  (Nat.factorial (HSub.hSub n (OfNat.ofNat 2))))
+                (HMul.hMul (OfNat.ofNat 2) (Nat.factorial (HSub.hSub n (OfNat.ofNat 4)))))
+              (HMul.hMul C (Nat.factorial (HSub.hSub n (OfNat.ofNat 5))))))))) :=
+  _
+
+theorem Barrier.fifth_factorial_lower :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 7) n → (forall (w : List (Fin n)),
+  SuperpermutationBounds.Covers w → LE.le (Barrier.centre n)
+    (HAdd.hAdd (List.length w) (HMul.hMul (OfNat.ofNat 2) (Nat.factorial (HSub.hSub n (OfNat.ofNat 5)))))) :=
+  _
+
+theorem Barrier.sandwich :
+  Exists
+    (fun (C : Nat) =>
+    Exists
+      (fun (N : Nat) =>
+      forall (n : Nat),
+      GE.ge n N → And
+        (LE.le (Barrier.centre n)
+          (HAdd.hAdd (Barrier.shortest n) (HMul.hMul (OfNat.ofNat 2) (Nat.factorial (HSub.hSub n (OfNat.ofNat 5))))))
+        (LE.le (Barrier.shortest n)
+          (HAdd.hAdd (Barrier.centre n) (HMul.hMul C (Nat.factorial (HSub.hSub n (OfNat.ofNat 5)))))))) :=
+  _
+
+theorem Barrier.fifth_factorial :
+  Asymptotics.IsBigO Filter.atTop
+    (fun (n : Nat) =>
+    HSub.hSub (Nat.cast (Barrier.shortest n))
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (Nat.cast (Nat.factorial n)) (Nat.cast (Nat.factorial (HSub.hSub n (OfNat.ofNat 1)))))
+          (Nat.cast (Nat.factorial (HSub.hSub n (OfNat.ofNat 2)))))
+        (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Nat.factorial (HSub.hSub n (OfNat.ofNat 4)))))))
+    (fun (n : Nat) => Nat.cast (Nat.factorial (HSub.hSub n (OfNat.ofNat 5)))) :=
+  _
+
+theorem Barrier.ratio_error :
+  Exists
+    (fun (C : Nat) =>
+    Exists
+      (fun (N : Nat) =>
+      forall (n : Nat),
+      GE.ge n N → LE.le (abs (HSub.hSub (Barrier.normalized n) (OfNat.ofNat 2)))
+        (HDiv.hDiv (Nat.cast C) (Nat.cast n)))) :=
+  _
+
+theorem Barrier.inverse_linear :
+  Asymptotics.IsBigO Filter.atTop (fun (n : Nat) => HSub.hSub (Barrier.normalized n) (OfNat.ofNat 2))
+    (fun (n : Nat) => HDiv.hDiv (OfNat.ofNat 1) (Nat.cast n)) :=
+  _
+
+theorem Barrier.leading_coefficient : Filter.Tendsto Barrier.normalized Filter.atTop (nhds (OfNat.ofNat 2)) := _
+
+theorem Barrier.explicit_sandwich :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 7) n → And
+    (LE.le (Barrier.centre n)
+      (HAdd.hAdd (Barrier.shortest n) (HMul.hMul (OfNat.ofNat 2) (Nat.factorial (HSub.hSub n (OfNat.ofNat 5))))))
+    (LE.le (Barrier.shortest n)
+      (HAdd.hAdd (Barrier.centre n) (HMul.hMul Barrier.multiplier (Nat.factorial (HSub.hSub n (OfNat.ofNat 5)))))) :=
+  _
+
+def Barrier.FifthBound :
+  Prop :=
+  forall (n : Nat),
+  LE.le (OfNat.ofNat 5) n → Exists
+    (fun (w : Almanac.Word n) =>
+    And (Almanac.IsSuperpermutation n w)
+      (LE.le (List.length w)
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd (HAdd.hAdd (Almanac.fact n) (Almanac.fact (HSub.hSub n (OfNat.ofNat 1))))
+              (Almanac.fact (HSub.hSub n (OfNat.ofNat 2))))
+            (HMul.hMul (OfNat.ofNat 2) (Almanac.fact (HSub.hSub n (OfNat.ofNat 4)))))
+          (HMul.hMul Barrier.multiplier (Almanac.fact (HSub.hSub n (OfNat.ofNat 5)))))))
+
+def Barrier.multiplier : Nat := Barrier.factor (OfNat.ofNat 10000000000000000)
+
+def Barrier.factor (n : Nat) : Nat :=
+  HPow.hPow (OfNat.ofNat 3) (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd n (OfNat.ofNat 30)))
+
+def Almanac.IsSuperpermutation (n : Nat) (w : Almanac.Word n) : Prop :=
+  forall (p : Almanac.Word n), List.Nodup p → Eq (List.length p) n → List.IsInfix p w
+
+def Almanac.fact (n : Nat) : Nat := Nat.brecOn n Almanac.fact._f
+
+def Barrier.shortest (n : Nat) : Nat :=
+  InfSet.sInf
+    (Set.ofPred
+      (fun (m : Nat) =>
+      Exists (fun (w : List (Fin n)) => And (SuperpermutationBounds.Covers w) (Eq (List.length w) m))))
+
+def Barrier.centre (n : Nat) : Nat :=
+  HAdd.hAdd
+    (HAdd.hAdd (HAdd.hAdd (Nat.factorial n) (Nat.factorial (HSub.hSub n (OfNat.ofNat 1))))
+      (Nat.factorial (HSub.hSub n (OfNat.ofNat 2))))
+    (HMul.hMul (OfNat.ofNat 2) (Nat.factorial (HSub.hSub n (OfNat.ofNat 4))))
+
+def Barrier.normalized (c : Nat) : Real :=
+  HDiv.hDiv
+    (HSub.hSub (Nat.cast (Barrier.shortest c))
+      (HAdd.hAdd (HAdd.hAdd (Nat.cast (Nat.factorial c)) (Nat.cast (Nat.factorial (HSub.hSub c (OfNat.ofNat 1)))))
+        (Nat.cast (Nat.factorial (HSub.hSub c (OfNat.ofNat 2))))))
+    (Nat.cast (Nat.factorial (HSub.hSub c (OfNat.ofNat 4))))
+
+def SuperpermutationBounds.Covers :
+  forall {K : Nat}, List (Fin K) → Prop :=
+  fun {K : Nat} (w : List (Fin K)) =>
+  forall (p : List (Fin K)),
+  Eq (List.length p) K → List.Nodup p → Exists
+    (fun (u : List (Fin K)) => Exists (fun (v : List (Fin K)) => Eq w (HAppend.hAppend (HAppend.hAppend u p) v)))
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

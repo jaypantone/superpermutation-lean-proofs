@@ -1,0 +1,77 @@
+\section{Choosing a turn}\label{sec:match}
+Our elementary operation takes one mobile letter $x$ and two residents $a,b$ to
+\begin{equation}\label{rotate}
+             (x\,;\,a,b)\longmapsto(a\,;\,b,x).
+\end{equation}
+The semicolon separates the mobile letter from the stationary pair. This is the effect of $S$ on removing the respective mobile letters. We order possible sites in \emph{chronological order}, opposite to forward order on the circle. Each new target lies behind the last one, so the mobile letter can make nearly a full circuit before reaching it.
+
+\subsection{One digit}
+For the moment a site has a color in $\F_3$. A move at $i$ is legal if its color equals the mobile color $c$. It increases both by one. Consider two copies of all states, joined by the legal moves from left to right.
+\begin{lemma}\label{local}
+On a block of $t$ sites there is a partial matching with the following properties.
+\begin{enumerate}
+\item A state has a forward match precisely when it has an inverse match.
+\item On any legal edge at $i$, if the left endpoint chooses a site strictly earlier than $i$, the right endpoint also chooses a site strictly earlier than $i$.
+\item For any fixed mobile color and independent uniform site colors, the probability $\rho_t$ of failure tends to zero.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In each state take the longest suffix whose counts are $(v,v,v)+\mathbf e_c$ for some $v\ge0$, with $\mathbf e_c$ the unit vector of the mobile color. A state with no such suffix is unused in both copies. A legal move in the suffix leaves its starting position unchanged. Indeed the count vector less the mobile unit vector is invariant on every suffix containing the site.
+
+Use the following cancellation rule, temporarily in the opposite direction. In the selected suffix write $1$ for $c$, $0$ for $c+1$, and ignore the third color. Cancel adjacent $10$ pairs until no such pair remains. Equivalently pair a zero with the most recent still unpaired one on its left. There is one more one than zero. Change the first surviving one to zero. At the right endpoint use the same two values of the colors, now taking the mobile color as zero. Change the last surviving zero to one. These rules undo each other since the reduced string consists of zeros followed by ones and flipping at their boundary preserves all cancelled pairs.
+
+For this temporary rule, if the right endpoint of a legal edge at $i$ uses a site earlier than $i$, the left endpoint does too. In fact $i$ then belongs to the common suffix. Equality of the left choice with $i$ is excluded by inversion. If the left choice were later than $i$, the one at $i$ would be paired before that choice. Just before the first surviving one the stack of unpaired ones is empty. Consider the balanced portion from the last empty stack immediately before the excursion containing $i$ through its return to zero. Changing the one at $i$ to zero leaves two excess zeros in that portion, at most one of which can be at or before $i$. An unmatched zero strictly after $i$ therefore survives, a contradiction.
+
+To obtain the stated orientation, negate every color and interchange the two copies. A legal edge is again legal in the reversed direction. The common failure test is unchanged and the preceding implication becomes part 2.
+
+For the probability, read the colors from the end and count the first two color counts minus the third. The resulting walk on $\Z^2$ takes the three steps $(1,0),(0,1),(-1,-1)$ with equal probabilities. Its probability of returning to zero at time $3v$ is
+\[
+ \frac{(3v)!}{(v!)^3\,3^{3v}}\ \sim\ \frac{\sqrt{3}}{2\pi v}.
+\]
+Thus the expected number of returns is infinite. Restarting at a return shows that the probability of ever returning is one, since otherwise the number of returns would have a geometric tail. At each visit the next color is $c$ with probability $1/3$, producing a qualifying suffix. This proves part 3.
+\end{proof}
+
+\subsection{Boxes and tags}
+Each mobile or resident letter receives a tag, a string of ternary digits. Fix integers
+\[
+ 0=s_0<s_1<\cdots<s_H .
+\]
+A \emph{box} of height $h$ has a finite set of requests, each served by its own section. Within a section place the depths
+$\ell=s_{h-1}+1,\ldots,s_h$ in increasing chronological order. At each depth provide one block per prefix $v\in\F_3^{\ell-1}$. A site assigned to this block qualifies when its two resident tags start with $v$ and their next digits are $m+1,m+2$ for some $m\in\F_3$. Its color is $m$. Give the block $t$ ordered subblocks of consecutive sites. Blocks at the same depth and different sections may interleave, respecting the order of boxes and the indicated internal orders. In each subblock take its first qualifying site as active if there is one. Activity is decided before any obstruction test.
+
+A fixed mask may forbid some sites. Skip a block if it has fewer than $t$ active sites or has any forbidden active site. At each depth try just the block of the current mobile prefix. Apply Lemma~\ref{local} to its next digit and stop at the first success. The inverse rule uses the same order of depths and the inverse matching.
+
+If the site is active before and after~\eqref{rotate}, comparison of $a,b$ with $b,x$ forces $x$ to have the specified prefix and digit $m$. The move increases the site color and the mobile digit by one and preserves the shorter prefix. Conversely, at a matched site the rotation has exactly these properties. In particular all qualifications and active sets survive the move. Other digits of the new mobile tag after the changed digit may be arbitrary.
+
+\begin{lemma}\label{box}
+At a fixed request the forward and inverse box rules are inverse partial maps with the same domain. Suppose a legal move at a site $i$ in that section relates two states even if the algorithm skips its block. If the left state chooses an earlier site of that section, the right state has an earlier inverse choice.
+\end{lemma}
+\begin{proof}
+At each earlier depth the relevant prefixes agree, the blocks are unchanged and the success tests coincide. At the depth of $i$ both states consult the same block. If it is used, apply Lemma~\ref{local}. The inverse restores the entire ordered triple of letters. If that block is skipped, an earlier choice must be at an earlier depth.
+\end{proof}
+
+For each box $T$ record the following two numbers on the stationary data.
+\begin{align}
+ m(T)&=\sum_{\text{active sites of }T}\text{color}\quad\text{in }\F_3,\label{mass}\\
+ \gamma(T)&=\min_{\text{request, mobile tag}}\ 
+       \#\{\text{successful depths in the section}\}.\label{grade}
+\end{align}
+In \eqref{grade} test all depths on the unchanged tag without stopping, using the mask. Forward and inverse give the same number. A box is \emph{ready} when $\gamma\ge6$. A failed request implies $\gamma=0$. A legal move in an active site adds one to $m$ and changes $\gamma$ by at most one, since only one depth can change for each test. The same holds at any site that is active before and after a hypothetical rotation, whether or not the site was tried.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.97cm,y=.73cm,font=\small,>=Stealth]
+\draw[->,navy,thick] (0,2.3)--(12.1,2.3) node[above left]{chronological order};
+\foreach \x/\w/\letter in {0/1.5/0,1.65/1.5/1,3.3/1.5/2,5.4/1.2/00,6.75/1.2/01,8.1/1.2/02,9.45/1.2/10,10.8/1.2/11}{
+ \draw[navy,rounded corners=2pt] (\x,.5) rectangle +(\w,1);
+ \node at (\x+.5*\w,1) {$\letter$};}
+\foreach \x/\w/\letter in {1.65/1.5/1,9.45/1.2/10}{
+ \draw[jade,fill=jade!10,thick,rounded corners=2pt] (\x,.5) rectangle +(\w,1);
+ \node[jade] at (\x+.5*\w,1) {$\letter$};}
+\node at (12.45,1){$\cdots$};
+\node at (2.4,0){depth 2};
+\node at (8.7,0){depth 3};
+\draw[->,navy,thick] (12.1,-.9)--(0,-.9) node[below right]{forward motion of the mobile letter};
+\end{tikzpicture}
+\caption{Two depths of a section. A tag starting with $10$ tries the two shaded blocks in that order if the first fails.}
+\end{figure}

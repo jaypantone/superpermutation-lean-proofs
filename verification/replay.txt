@@ -1,0 +1,22 @@
+Run the following commands at the repository root with the pinned Lean
+toolchain, the specified Mathlib commit and its dependencies available.
+The two replay commands read the same exported proof. The export can
+occupy hundreds of megabytes. Keep it outside synchronized storage.
+
+lake build Triad.BarrierAudit Triad.ExplicitAudit AlmanacSolution
+lake env leanexport Triad.Normalized AlmanacSolution -- AlmanacSubmission.inverse_linear_upper Barrier.explicit_upper Barrier.Effective.quantitative Barrier.fifth_factorial_upper Barrier.fifth_factorial_lower Barrier.sandwich Barrier.fifth_factorial Barrier.ratio_error Barrier.inverse_linear Barrier.leading_coefficient Barrier.explicit_sandwich > proof.ndjson
+touch replayed-statements.txt
+lake env nanoda_bin verification/nanoda.json
+lake env leanchecker --from-export proof.ndjson
+
+The advertised result is AlmanacSubmission.inverse_linear_upper. The
+additional declarations include the exact word-level statement, the
+explicit finite estimates, the bound on the minimum, its normalization
+and the inherited lower estimate in the form used here.
+
+The local run used the Lean distribution binaries directly with a search
+path restricted to the isolated build directory and the pinned libraries.
+The sources field in evidence.json is SHA-256 of the lines of SHA256SUMS
+for files ending in .lean, sorted by relative path. Clock times, memory
+samples, and the serialized proof hash describe that particular run.
+Warnings from inherited files are counted by module, not by occurrence.

@@ -1,0 +1,89 @@
+\section{Scheduling a sweep}\label{sec:control}
+For the next three sections work on a single track and fix its mask. A gap with positive mask is forbidden. The \emph{raw data} of a state will mean the stationary order and mobile letter, with the geometry and tags fixed. We use auxiliary registers below. Each register is a function of the stationary order, with a randomly prescribed additive constant. They will allow us to recognize the particular turn being attempted, even on comparing two states from unrelated sweeps.
+
+\subsection{The tree}
+Use a rooted ordered tree of height $H$. Every node of height $j\ge1$ has $K_j=3^{\beta_j}-1$ children numbered $0,\ldots,K_j-1$. Write
+\[
+ L_0=1,\qquad L_j=\prod_{\ell=1}^j K_\ell,\qquad L=L_H .
+\]
+A tree edge has the height of its parent. Its address is the string of indices from the root down to and including this edge. There are four jobs on an edge of height $j$ with child number $a$, in the order
+\[
+         \downj_j(a),\quad \callj_j(a),\quad
+           [\text{possible recursion}],\quad
+         \upj_j(a,r),\quad \stepj_j(a).
+\]
+We call $j$ the \emph{level} of these jobs. The addresses of the ancestors are understood. At the node use a boundary $\Bj_j(a)$ when $a$ children have been processed. Thus the transitions are
+\begin{align*}
+ \Bj_j(a)&\xrightarrow{\downj_j(a)}\Vj_j(a)
+             \xrightarrow{\callj_j(a)}\Bj_{j-1}(0),\\
+ \Bj_{j-1}(r)&\xrightarrow{\upj_j(a,r)}\Wj_j(a,r)
+             \xrightarrow{\stepj_j(a)}\Bj_j(a+1).
+\end{align*}
+The intermediate index $r$ counts the children processed at the next node. Put $K_0=0$. At a leaf or on suppressing recursion use $r=0$. We retain $r$ in $\Wj$ even when recursion did take place. The letters in sans serif refer to jobs, each performing one turn of type $S$ in~\eqref{fs}.
+
+\subsection{Physical order}
+A job $e$ of level $j$ has one candidate box $T(e,h)$ at each height $h=j,\ldots,H$. Its first candidate is called its home. The other candidates lie on the path above it. More precisely, at each edge of height $h$, in chronological order, put
+\begin{enumerate}
+\item the home boxes for $\downj_h,\callj_h$ at that edge,
+\item the entire arrangement for its child node,
+\item for each $j=1,\ldots,h-1$ in increasing order, boxes for $\downj_j,\callj_j,\upj_j,\stepj_j$ in that order, split by $a$ and for $\upj_j$ also by $r$,
+\item the home boxes for $\upj_h$ (split by $r$) and $\stepj_h$.
+\end{enumerate}
+Use the child edges of a node in order. In item 3 the box for $e$ depends on the ancestor edge at height $h$ and the data $(j,\text{kind},a,r)$ of $e$, with $r$ used only for $\upj$. It is shared between descendants that give the same data. Each box uses the depths of its physical height $h$. Finally, there is a fixed number of separate boxes at height $H$ for clearing records and operating a counter. Their order continues the same chronological order.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.65cm,>=Stealth,font=\small]
+\draw[-{Stealth},navy,thick] (0,2.8)--(14.4,2.8) node[above left]{chronological order};
+\foreach \x/\w/\lab in {0/1/{\downj_3},1.1/1/{\callj_3},2.2/3.2/{\text{child}},12.1/1/{\upj_3},13.2/1/{\stepj_3}}{
+ \draw[navy,rounded corners=2pt] (\x,.6) rectangle +(\w,1.35);
+ \node at (\x+.5*\w,1.27){$\lab$};}
+\foreach \x/\d in {5.6/1,8.85/2}{
+ \draw[jade,fill=jade!7,rounded corners=2pt] (\x,.6) rectangle +(3.08,1.35);
+ \node[jade] at (\x+1.54,1.27){$\downj_{\d}\ \callj_{\d}\ \upj_{\d}\ \stepj_{\d}$};}
+\draw[jade] (5.6,.36)--(5.6,0)--(11.93,0)--(11.93,.36);
+\node[jade] at (8.75,-.5){higher candidates for descendants};
+\draw[navy,->,thick] (14.2,-1.1)--(0,-1.1) node[below right]{forward order on the circle};
+\end{tikzpicture}
+\caption{Arrangement at an edge of height three. The shaded boxes are split by the child index at the job's level and, for $\upj$, also by the terminal index. A job that reaches one of these boxes can force several following jobs to use the same height.}
+\end{figure}
+
+\subsection{The stopping rule}
+Write $G_r(T)$ for the test $\gamma(T)\ge r+1$, so readiness is $G_5$. Require $G_7$ initially in every box at height $H$. A job $e$ starts at a height $g_e\ge j$. It has a definite request at each candidate before trying any of them. Use the \emph{first successful match} starting at $g_e$, say at $k_e$, and perform its turn. On the resulting stationary order define the \emph{barrier}
+\begin{equation}\label{barrier}
+ b_e=\min\{h\ge g_e:G_5(T(e,h))\}.
+\end{equation}
+In particular $k_e\le b_e$, since any earlier trial failed and its box still has grade zero. The boxes through $b_e$, including any after the match, are said to be consulted for the barrier. No box beyond $b_e$ is needed to locate the barrier. Other tests used for making a request will look farther.
+
+Start with $\downj_H(0)$ at height $H$. Table~\ref{next} specifies the next job and its start in terms of $e$ and $b=b_e$. The root finishes all its children, then runs the final jobs, once each in order, each with its single box. Call the whole calculation from $\Bj_H(0)$ back to $\Bj_H(0)$ a sweep.
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{llll}
+\toprule
+Job & Condition & Next job & Start \\ \midrule
+$\downj_j(a)$ & always & $\callj_j(a)$ & $b$\\
+$\callj_j(a)$ & $b=j>1$ & $\downj_{j-1}(0)$ & $j-1$\\
+ & otherwise & $\upj_j(a,0)$ & $b$\\
+$\upj_j(a,r)$ & always & $\stepj_j(a)$ & $b$\\
+$\stepj_j(a)$ & $b=j$, $a+1<K_j$ & $\downj_j(a+1)$ & $j$\\
+ & otherwise, $j<H$ & $\upj_{j+1}(*,a+1)$ & $\max(b,j+1)$\\
+ & otherwise, $j=H$ & first final job & $H$\\
+\bottomrule
+\end{tabular}
+\caption{The symbol $*$ denotes the index of the current node at its parent. If recursion is suppressed we still enter $\Bj_{j-1}(0)$ and return from it.}\label{next}
+\end{table}
+
+\begin{lemma}[Order and freshness]\label{fresh}
+The consulted boxes are strictly increasing in chronological order. In fact, at any job $e$, \emph{all} its candidate boxes, even those below $g_e$, are disjoint from the boxes consulted for all earlier barriers. The sweep terminates. Its history of jobs, starts and barriers up to any given cut can be read from the stationary order at that cut.
+\end{lemma}
+\begin{proof}
+For one job the higher boxes are later. A finish above home forces the next job to start at least that high. At the same edge the order there is exactly the order of the remaining jobs, since we proceed from $\downj$ to $\callj$ to $\upj$ to $\stepj$ without recursion once delayed, and pass to the next level after $\stepj$. On returning at the home height of the parent we are still before its $\upj$. A finish at home allows the usual traversal in tree order. This proves the order assertion by Table~\ref{next}.
+
+A home box is private to its occurrence. If a job at level $d<h$ consults a box at height $h$, its barrier is at least $h$. From then on the schedule must ascend through the return at height $h$ before another node at level $d$ can be entered. The remaining jobs of this visit at level $d$ are of different kinds. There can therefore be no later job sharing that consulted box, even as an untried candidate.
+
+Thus on reaching a top box we still have its initial grade, and after a change it passes $G_6$. All matches and barriers exist. The traversal either processes another child or ascends after the last processed child, so it ends. Every earlier barrier can be computed on the present stationary data because later turns have not touched any box up to and including that barrier in its search. Starting at the root and applying the table proves the decoding assertion. To specify a cut it suffices to give its phase, level and address, distinguishing the two ends of the sweep. Each such boundary or intermediate phase occurs at most once.
+\end{proof}
+
+\begin{example}
+Suppose a job $\downj_1(0)$ starts at $1$, matches at $1$, but leaves that box with grade $5$ and finds a ready box at $2$. Its barrier is $2$. The following $\callj_1(0),\upj_1(0,0),\stepj_1(0)$ all start at $2$ if each finishes there. The next job is then $\upj_2(*,1)$ at $2$, even if more children at level one remain. A decoder needs the barrier to make this decision. The height of the match alone would give the wrong answer.
+\end{example}

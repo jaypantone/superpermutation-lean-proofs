@@ -1,0 +1,84 @@
+\section{Recovering a sweep}\label{sec:replay}
+There are two different issues. We must determine the previous state from any state actually reached. We also want to prescribe a state at many possible cuts, without assuming that it was reached. We prove both using the same computation.
+
+A \emph{reset} is a job $\callj_j$ with barrier $j$, including at $j=1$. Consider a job $q$ whose increment is to be determined. Begin the calculation just after the last reset strictly before $q$, or at the beginning if none exists. Call this interval through $q$ the segment. If there was a reset, include also as seeds that $\callj_j$ and its preceding $\downj_j$. The seeds both matched and finished at home since $g_{\callj}=b_{\downj}$.
+
+\begin{lemma}[Locality]\label{locality}
+The following properties hold for a prefix of the schedule ending with job $q$.
+\begin{enumerate}
+\item Within the segment the levels are nondecreasing and the barrier of each job other than $q$ is at most the next start. Count final jobs as level $H$ with start and barrier $H$.
+\item The indices $I$ of the tree jobs in the segment, the seeds and the one job immediately before the seeds, when present, are distinct.
+\item The full candidate lists of the segment and seeds are disjoint from one another. For each of these jobs $p$, any successor predicted from a possible barrier $b\ge g_p$ has its candidate list disjoint from all actual jobs later than $p+1$ in that interval.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Only a reset can lower the level or the start after a barrier. At any level in the segment there is at most one initial $\upj,\stepj$ from an earlier descent and then at most one group $\downj,\callj,\upj,\stepj$ for a new child. Indeed another $\callj$ at home would start a new segment, and one finishing higher forces a return after $\stepj$. The two groups, if both present, have distinct child numbers. This applies also at level one. The final jobs are separate and do not write records.
+
+If the seeds have level $j$, the segment starts at $j-1$ or $j$ and its tree levels increase by at most one per job. The job preceding the seeds, if present, has level at most $j+1$. Any equal levels among the jobs in part 2 are thus at distance at most $3+3\cdot6<64$, as only levels $j-1,j,j+1$ need be counted across the restart. This proves part 2.
+
+At a fixed level of the segment the jobs belong to a single node and have distinct kind and child data. The seeds at level $j$ precede the return to the same child there, and any later $\downj,\callj$ at that level refer to the next child. This proves disjointness even for higher candidates, which retain the level, kind and child number. It remains to check alternatives to the immediate successor. After $\callj_j$, a suppressed descent would use $\upj_j(a,0)$, whereas a genuine descent at $j>1$ must return with $r\ge1$. If there was no descent, the alternative lower-level job cannot appear later in the segment. After $\stepj_j(a)$, a return to the parent would use $r=a+1$. If another child is processed, the eventual return has $r\ge a+2$. Conversely, a return prevents the alternative $\downj_j(a+1)$ from appearing later in the segment. This is why the boxes for $\upj$ must be split by $r$. The other predictions can vary the start but have a single successor kind and address.
+\end{proof}
+
+\subsection{Reading the increment}
+Suppose the prefix is known, including its barriers, and we have the raw and virtual data just after $q$. The time at each earlier job follows by subtraction. By Lemma~\ref{locality}, reading the virtual $R$ values at the indicated indices gives all $Z$ values needed below.
+
+The increment of a tree job $e$ is determined, apart from the prescribed location of the edge increment, by its position in the prefix, the free phase vectors, the local edge values used in the signatures, and
+\begin{equation}\label{needed}
+                    Z_e,\quad Z_{e-2},\quad\Phi_{e-2},\quad Z_{e-3},
+\end{equation}
+omitting terms with absent or non-tree indices. Indeed the newly written record uses only $Z_e$. Erasing the old record and writing the receipt uses $Z_{e-2}$, and the simultaneous change to $R$ is $\Phi_{e-2}$. The old receipt uses $Z_{e-3}$. For the first three final jobs omit $Z_e$. For the counter jobs we know the old chunk and carry by the triangular inverse, or directly at a copy job. On the segment the required edge values for an earlier job are still present since later changes are strictly above its level.
+
+Here is a forward computation on the data at the cut. For each seed and each job $e$ of the segment strictly before $q$, in order, recover enough information about its boxes \emph{before} it acted to compute a prediction. Final jobs have no predictions.
+\begin{enumerate}
+\item At the seeds the match was at the barrier. Otherwise test the inverse box match at heights $g_e\le h<b_e$ in increasing order, using the increment given by~\eqref{needed}. The information for $\Phi_{e-2}$ will already be available. Stop at the first success.
+\item If such a success occurs, undo it locally for the purpose of computing the former mass and tests of that box. Do not change the data used for the other trials. If none occurs, or for a seed, take the match to be at $b_e$. In that box subtract one from the mass and retain the present weak tests and readiness.
+\item For the computation of $\Phi_p$ with $p=e-1$, use the restored summaries of $p,e$ and the observed summaries elsewhere. Do this only for $p$ in the segment or among the seeds. Use these same rules to obtain $\Phi_{q-2}$ once $q-1$ has been processed.
+\end{enumerate}
+
+\begin{lemma}[Replay]\label{readback}
+On any actual prefix this computes the increment of $q$ at each candidate height. Given the prefix and $Z_q$ if applicable, this computation does not need the following information:
+\begin{enumerate}
+\item any raw data in the candidate boxes of $q$,
+\item mobile digits beyond $s_{g_q-1}$,
+\item the old value of $R_{I(q)}$ for a tree job or any edge value changed by $q$ at any of its candidates.
+\end{enumerate}
+The same restrictions on the inputs hold on arbitrary data with this specified prefix.
+\end{lemma}
+\begin{proof}
+For an actual earlier job $e$, any trial before its match failed. At those smaller heights the matching tests and mobile prefixes still have their old values, as the match occurred higher and all subsequent turns in the segment were at least as high as $b_e$. Failure is the same in the inverse direction by Lemma~\ref{box}. If the match was below $b_e$, its own post-turn prefix through that height is still present. The inverse thus finds the exact site. Only the appropriate digit of the inverse mobile letter is needed to restore the old color, and so the old grade and mass. Even if later digits or the identity of the mobile letter have changed, these summaries are exact.
+
+If the match was at $b_e$, the post-turn grade is at least six. The former grade was at least five, so all three weak tests are correct. The only possible error is in the former readiness of that box. For the predictions made by $e$ itself the first weak success is there for every $\lambda$, since all earlier trials failed. Every version explicitly replaces that readiness bit. For a prediction using $e$ as the next job only its mass and weak bits occur. This also proves the assertion for both seeds without having to know their increments.
+
+Part 3 of Lemma~\ref{locality} now ensures that whenever $\Phi_p$ is needed, the only subsequent change affecting its predicted successor boxes could have been at $p+1$, which has just been accounted for. No later turn has altered the other boxes of $p$ either. These observations prove correctness by induction in the stated order, since the first job following the seeds needs just the forecast of the first seed and the two seed summaries suffice for it. With no seeds the first two jobs need no earlier forecast.
+
+For the input restrictions, the latest forecast used is $\Phi_{q-2}$, so the same disjointness avoids even unchosen candidate boxes of $q$. A probe reads mobile digits at heights strictly below $b_e\le g_q$. The index separation and the edge heights give the last restriction. These facts refer to the locations inspected and continue to hold when the data are supplied arbitrarily. For such inputs the computation is defined by the same rules, taking the first inverse success or the barrier as specified.
+\end{proof}
+
+\paragraph{A shortcut at the root.}
+In fact the final jobs do not require a replay through the tree. Write $p,q$ for the last $\upj_H,\stepj_H$. For both jobs the only possible forecast height is $H$. Every entry of $\Phi_q$ is zero, since the next job is final. For $\Phi_p$, each of the eighteen pairs is
+\[
+                     (m(T(q,H))-1,\,1)
+\]
+with the mass evaluated \emph{after} $q$. Indeed the successor in every version is $q$ with start $H$. The box passes all weak tests before $q$ and its mass increases by one. None of the final jobs touches this box. The two pending amounts can thus be read directly, even while undoing the first two final jobs. The third only clears the last receipt.
+
+Even the levels of the records are known without a scan. In reverse order the last three tree jobs have levels $H,H,\max(1,H-1)$. Indeed the last $\upj_H$ follows a $\stepj_{H-1}$ for $H>1$, since the root cannot suppress recursion. For $H=1$ it follows $\callj_1$. The three indices use distinct times modulo $64$, so their recorded values can all be read from the virtual file, including the receipt erased by the first final job. This also defines the readout on arbitrary data at a final cut.
+
+\subsection{Inverting a cut}
+When a job and barrier are specified we can use the preceding computation as follows. Determine the increment for the last job $q$, using the virtual value $Z_q$ for a tree job. Take the first inverse success at $g_q,\ldots,b_q$ with the indicated requests. There is one even for arbitrary data, by readiness at the barrier. Undo that turn. Subtract the edge increment at its actual location, decrease time by one and reverse any counter change. For a tree job compute $\Phi_q$ on the restored raw data and put
+\begin{equation}\label{rback}
+                 R_{I(q)}=Z_q-\Phi_q
+\end{equation}
+in the virtual data. All this leaves the earlier barriers unchanged by Lemma~\ref{fresh}.
+
+\begin{proposition}[Two-sided inversion]\label{inverse}
+At any reached cut, the current state and physical registers together with the cut determine the initial state and the whole prefix uniquely. Conversely, take any raw data passing the deletion checks with $G_8$ at all top boxes. Scan the barriers on these fixed data from the root to any cut of this scan. Every choice of virtual data at this cut, with the specified phase and address and nonzero free phase vectors, is realized by a sweep for some choice of the additive constants.
+\end{proposition}
+\begin{proof}
+For a reached cut use Lemma~\ref{fresh} and read the virtual data. The inverse step finds the true match, since failed trials at smaller heights are unaffected by the turn, and Lemma~\ref{box} applies at the match. The other fields are restored by~\eqref{rback} and the explicit increments. Iterate to the beginning. The initial physical registers are fixed by those free data and the initial phase, so the constants in~\eqref{affine} are determined too.
+
+For the converse run the inverse step repeatedly, now on arbitrary data. In particular do not assume a physical history when computing an increment by replay. Every earlier barrier is retained, so this procedure reaches the initial boundary. Each top box changes at most once, leaving $G_7$ initially. All deletion checks survive because inverse matches undo legal turns. Choose the unique additive constants giving the required initial registers.
+
+We verify in forward order that this sweep realizes the proposed sequence of cuts. Assume the earlier prefix has been realized with its specified virtual data. At the next tree job $q$, equation~\eqref{rback} makes the actual newly computed $Z_q$ the prescribed one. To recover the other inputs in~\eqref{needed}, run the replay computation through $q-1$ on the actual prefix. Its result for the earlier forecasts is correct by the proof of Lemma~\ref{readback}. It agrees with the computation used at the inverse step, since that step changed only the candidate box of $q$, mobile digits above $s_{g_q-1}$, its indicated edge value, time and the old value in~\eqref{rback}. Time is compared at the same job by subtraction. The counter case uses its explicitly inverted chunk. Thus the actual requests agree at every candidate. At all smaller heights the inverse failures are forward failures, and at the selected height the inverse match is undone exactly. This gives the required raw data, hence the required barrier, and all virtual data agree. The same verification applies to the final jobs with the absent terms omitted. This proves the induction. The sweep continues from the given cut by the top condition.
+\end{proof}
+
+In particular, at a fixed raw state and a fixed cut, different virtual choices give different physical register vectors, since the virtual values can be read back from them. At different leaves the address fields distinguish the cuts as well.

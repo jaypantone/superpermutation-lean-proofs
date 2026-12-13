@@ -1,0 +1,126 @@
+Python 3.13.7
+
+assembly.py
+local target classes 45904
+joined full charts 5 letters, length 153
+joined full charts 6 letters, length 874
+joined full charts 7 letters, length 5922
+joined full charts 8 letters, length 46296
+joined full charts 9 letters, length 409560
+charged contours with extras 3 to 6 letters, length 1776
+charged contours with extras 4 to 7 letters, length 18000
+charged contours with extras 4 to 8 letters, length 140400
+charged contours with extras 5 to 8 letters, length 187200
+
+ternary.py 11
+t= 1 matched 1/3, checked 1 edges
+t= 2 matched 3/9, checked 6 edges
+t= 3 matched 9/27, checked 27 edges
+t= 4 matched 33/81, checked 108 edges
+t= 5 matched 99/243, checked 405 edges
+t= 6 matched 297/729, checked 1458 edges
+t= 7 matched 975/2187, checked 5103 edges
+t= 8 matched 2925/6561, checked 17496 edges
+t= 9 matched 8775/19683, checked 59049 edges
+t=10 matched 27801/59049, checked 196830 edges
+t=11 matched 83403/177147, checked 649539 edges
+930022 directed edges checked with one incoming color fixed
+
+gaps.py
+1 3
+2 18
+3 81
+4 324
+5 1215
+6 4374
+7 15309
+8 52488
+9 177147
+10 590490
+
+tunnels.py
+All outside orders through size 6: 874 orders, 136370 literal rows
+Including one outside order at each further size through 40: 908 orders, 407452 literal rows
+No overlaps or missing lifts. All heads, tails, row counts, charges and endpoints agree.
+
+arcs.py
+Lifted runs 14318 literal rows 139029 runs longer than the circumference 369
+Endpoints, projection, deletion, disjointness and exact potential verified.
+
+schedule.py
+all (0, 3, 2) {'span': 10, 'cuts': 980, 'sweeps': 169}
+all (0, 2, 1, 1) {'span': 10, 'cuts': 262, 'sweeps': 49}
+all (0, 1, 2, 1) {'span': 12, 'cuts': 844, 'sweeps': 157}
+all (0, 1, 1, 1, 1) {'span': 10, 'cuts': 789, 'sweeps': 145}
+seeded 4 500 sweeps 17740 cuts, max span 20
+seeded 7 200 sweeps 13180 cuts, max span 26
+seeded 18 200 sweeps 3692 cuts, max span 30
+seeded 64 40 sweeps 352 cuts, max span 10
+long ascents 4 48 cuts, max span 20
+long ascents 17 256 cuts, max span 98
+long ascents 31 480 cuts, max span 182
+long ascents 70 1104 cuts, max span 416
+
+detectors.py
+paired predecessors 88150
+early, late, between, equal predictions, rejected by count [160360, 27376, 100770, 55868, 31282]
+
+registers.py
+81 random schedules {'changes': 2553, 'chunks': 405, 'other_height': 852, 'foreign_edge_rejected': 852}
+height 4 long ascent or full carry {'changes': 4147, 'other_height': 40, 'foreign_edge_rejected': 40, 'chunks': 2048}
+height 70 long ascent or full carry {'changes': 1127, 'other_height': 1096, 'foreign_edge_rejected': 1096, 'reused_R': 66, 'chunks': 10}
+uninterrupted binary tree {'changes': 1037, 'other_height': 1008, 'foreign_edge_rejected': 1008, 'reused_R': 796, 'chunks': 9}
+
+symbolic.py
+Z3 4.15.3
+no counterexample: grade changes by at most one
+no counterexample: one common weak threshold for two edits
+no counterexample: one common weak threshold at a shared target
+no counterexample: aligned forecast and actual barrier
+no counterexample: prefix rejects before start
+no counterexample: prefix rejects after barrier
+no counterexample: equal counts force identical predictions at every position
+no counterexample: replay may keep post-readiness at the barrier
+no counterexample: unchanged old register and record identify prediction
+no counterexample: forced receipt identifies the actual retired increment
+
+local_rules.py
+Z3 4.15.3
+no counterexample: a successor has a valid start and changes level by at most one
+no counterexample: only a reset can reduce level or start below the old barrier
+no counterexample: order inside one physical edge
+no counterexample: up one physical height enters the parent's own return
+no counterexample: lower start enters next child after its parent's C
+no counterexample: change of sibling goes to a later edge of the same node
+no counterexample: freshness invariant begins after an ancestor consultation
+no counterexample: freshness invariant persists until exit from that edge
+no counterexample: freshness invariant forbids reuse of this shared box
+no counterexample: the slot invariant starts at a reset
+no counterexample: the slot invariant persists and rank strictly increases
+no counterexample: the child number is determined within a level
+no counterexample: level, kind and child number cannot recur within a segment
+no counterexample: no time-index wrap at equal level even including seeds
+no counterexample: C predicting descent when a return occurs
+no counterexample: S predicting a sibling when an ascent occurs
+no counterexample: a genuine descent separates the predicted U with r=0
+no counterexample: a sibling separates the predicted early parent return
+no counterexample: a difference of distinct units fixes the ordered phases
+no counterexample: two phase supports with different kinds fix both levels
+no counterexample: the path equation detects an increment on a foreign edge
+no counterexample: stability of edge values read during replay
+no counterexample: a lower inverse probe sees only a preserved mobile prefix
+
+replay.py 600
+600 forward-first sweeps {'jobs': 10628, 'higher than home': 3947, 'succeeded before barrier': 1042, 'first matching attempt failed': 302, 'ready became unready': 290}
+600 reverse-first sweeps {'jobs': 11316, 'higher than home': 4196, 'succeeded before barrier': 1023, 'first matching attempt failed': 405, 'ready became unready': 0}
+
+hooks.py
+64 points. All nonparallel and two-coordinate tests passed.
+The ten positions near a pair have distinct local codes.
+m = 128 checks of full rows, local decoding and checkpoint recovery = 209920
+m = 140 checks of full rows, local decoding and checkpoint recovery = 243040
+m = 156 checks of full rows, local decoding and checkpoint recovery = 290784
+m = 180 checks of full rows, local decoding and checkpoint recovery = 370080
+64 complete contours. 1113824 rows tested. All tests passed.
+
+Completed all 12 checks.

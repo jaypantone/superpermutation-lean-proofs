@@ -1,0 +1,106 @@
+\section{Stationary orders and priorities}\label{sec:order}
+Choose disjoint tracks $I_1,\ldots,I_T$ of letters. All remaining letters are anchors $G$. At a given track write $I=I_i$, $A=|I|$. Only the letters of $I$ need tags. The letters of the other tracks are outside letters. A projected circular order keeps just $G$ and $I$. A stationary state records the mobile letter $x\in I$ and a projected order with $x$ removed. Each gap, from an anchor up to the next one, carries a list of residents. Always start the list of gaps at a fixed distinguished anchor. Allocate the sites of Section~\ref{sec:match} to distinct gaps, in chronological order, using only the anchor order. A site can qualify only if its list consists of exactly two letters.
+
+For a fixed mask, we will select stationary states and connect them by turns~\eqref{rotate}. A full circular order is accepted on this track if its projection comes from some selected state by inserting the mobile letter anywhere. Thus we need to control the number of possible deletions. We first specify invariant tests, then describe how to put the outside letters back.
+\subsection{A deletion test}
+Here is a test with a single modulus of order $|I|$ and a fixed number of binary tests. It will also be useful for priority. Label the $A=|I|$ letters by the integers from $1$ to $A$. For each anchor gap fix a map from $I$ to $\{0,1,2\}$, called its digit. For an assigned gap use the tag digit at its assigned depth. Unassigned gaps use any fixed digit. A qualifying pair has two different digits.
+
+Given a gap list $w$ of letters of $I$, omit nothing if fewer than two digits are present. Otherwise omit the first letter of each of the two least digits present. Let $f(w)$ be the sum of the labels that remain. Demand a prescribed value for
+\[
+                   \sum_w f(w) \pmod {2A+1}
+\]
+on the projected stationary order. A permitted turn preserves this check because $f$ is zero on both pairs. Slides do not change the stationary order.
+
+\begin{lemma}\label{gap}
+In any projected circular order, all deletions of one letter of $I$ that restore the prescribed residue take place in a single gap, if any exist.
+\end{lemma}
+\begin{proof}
+Upon deletion the decrease in $f$ is the positive or negative label of a letter of the same gap. Deleting a counted letter simply removes its own label. If an omitted letter is deleted, its place among the omissions may be taken by the next of its digit, or by the first letter of the third digit. The decrease is the label of that replacement. If the remaining list is monochromatic, the other omitted letter becomes counted, giving the negative of its label. The signed labels are distinct modulo $2A+1$, so the decrease names a letter in the affected gap.
+\end{proof}
+
+For completeness we describe how much ambiguity is left within that gap. Use the qualification and activity rules from Section~\ref{sec:match}. Only active pairs are used, and a turn preserves qualification. In addition to the gap residue prescribe the following eight bits.
+\begin{enumerate}
+\item The sign of the permutation of $I$ read mobile first and then gap by gap from a fixed anchor.
+\item The parity of the number of qualifying gaps.
+\item For each digit, the parity of its number of occurrences and of the sum of its positions within the lists, counted only in inactive gaps.
+\end{enumerate}
+These tests are invariant. In particular the change in the sign test at a turn is a three-cycle.
+
+\begin{lemma}\label{pair}
+There are at most two successful deletions. If there are two, the gap reads $a,b,x$, they delete its endpoints and the two stationary pairs are active.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{gap} the gap is fixed. The two positions have even distance by the sign. The lists of qualifying gaps agree by parity, since only one gap can differ. Hence so do the active sets. For an active gap the assertion follows from its stationary length two.
+
+If inactive, the two deleted letters have the same digit by the count parities. Deleting two different counted letters cannot give the same decrease. At most one of the two is omitted. To equal the positive decrease from the counted deletion, that omitted deletion must cause the other letter to be omitted. Consequently the two are the first and second occurrences of their digit. Deleting the first or second gives position sums for this digit differing by the distance minus one, which is odd. This contradicts the position test.
+\end{proof}
+
+\subsection{Lifting a projected walk}
+We consider projected walks in which every turn is followed by at least one slide. Just before the turn the mobile letter $x$ is immediately after a pair $a,b$ in the same gap. These are the two residents in that gap. The turn changes the mobile letter from $x$ to $a$ and the stationary pair from $a,b$ to $b,x$.
+
+\begin{theorem}\label{pass}
+Suppose the full stationary gap at that step reads
+\[
+                 P\,a\,R\,b\,Q ,
+\]
+where $P,R,Q$ are lists of outside letters. Start with $x$ immediately after $b$ on the full circle. With $r=|R|$, replace the projected $SF$ by $S^{r+1}F^{r+1}$. The new stationary gap is $P\,b\,R\,x\,Q$. The mobile letter $a$ is immediately after $x$. The increase in charge is $2r$.
+
+Allow all splits $P,R,Q$ of a fixed list of outside letters, and keep the rest of the circle fixed. Each full circular order projecting onto either input row of $SF$ is realized exactly once.
+\end{theorem}
+
+\begin{proof}
+Write the linear base at the start as $H a R b x$, so $H$ starts with $Q$ and ends with $P$. A turn interchanges the two letters immediately before the mobile letter and makes the earlier of those two mobile. Each of the first $r$ turns moves $b$ back across one member of $R$. The next takes it across $a$. The base is now $R x H b a$. Sliding $a$ across $R$ and then $x$ gives $H b R x a$, as asserted.
+
+For uniqueness, write $R=UV$. The inputs to the turns, in descending order of $|U|$, have gaps
+\[
+                 P\,a\,U\,b\,V\,x\,Q.
+\]
+The inputs to the slides, in ascending order of $|U|$, have gaps
+\[
+                 P\,b\,U\,a\,V\,x\,Q.
+\]
+In either family an arbitrary distribution into four lists is realized uniquely. Recover $P,Q$ directly, set $R=UV$ and use the position of the split to locate the row. There are $r+1$ turns, which proves the charge formula.
+\end{proof}
+
+For example, with intervening letters $u,v$ and the mobile letter underlined, the complete replacement is
+\[
+\begin{array}{ccccccc}
+ auvb\underline{x} &\xrightarrow{S}& aub\underline{v}x
+ &\xrightarrow{S}& ab\underline{u}vx &\xrightarrow{S}& b\underline{a}uvx\\
+ &&&&&&\big\downarrow F\\[-1mm]
+ && buvx\underline{a} &\xleftarrow{F}& buv\underline{a}x
+ &\xleftarrow{F}& bu\underline{a}vx .
+\end{array}
+\]
+
+\begin{lemma}[Boundaries after the first resident]\label{lift}
+Consider a projected run that starts with the mobile between the residents at its incoming site and ends with a turn at a different outgoing site. Lift it on a full stationary interleaving by starting immediately after the first resident at the incoming site. Slide all the way to immediately after the second resident at the outgoing site. There use the $r+1$ turns of Theorem~\ref{pass}, stopping before the slides in that theorem. The result is in the required starting position for the next run. The occupied resident positions in the stationary order are preserved.
+
+Every lifted row projects onto a row of this projected run. Given the projected run, the full circular order of a lifted row determines the original stationary interleaving and the step in the lift.
+\end{lemma}
+\begin{proof}
+The turn sequence ends at $R x H b a$. Its stationary gap is $P b R x Q$ and its mobile $a$ is just after $b$. This proves the boundary assertion. If another run follows, its first slides pass $R$ and $x$, as required by Theorem~\ref{pass}. The last run of a path can simply stop before these slides.
+
+A slide projects to the insertion of the projected mobile $x$ in the indicated projected run. The slides start between the two incoming residents. They stop short of the position after the second outgoing resident. At a slide input, deleting $x$ recovers the full stationary order, and the position of $x$ determines the step since the slides traverse less than one circuit. The turn inputs all project to the remaining position after the second outgoing resident. For them the decomposition $P a U b V x Q$ in Theorem~\ref{pass} gives $R=UV$ and the step. The projected mobile for this reading remains $x$ even if the literal mobile at the step is an outside letter.
+\end{proof}
+
+\subsection{Priority}
+For a full order $W$ let $c_i$ count the letters of track $i$ gap by gap. Let $d_i$ be the same vector with one subtracted in the gap of Lemma~\ref{gap}, if such a gap exists. Both are defined from the projection to $G\cup I_i$. At any row of a lifted walk accepted by $i$, $d_i$ counts precisely the stationary letters of the track. It is constant throughout by the gap test, including on the intermediate rows in Theorem~\ref{pass}.
+
+Process the tracks in decreasing order. For track $i$, let $j$ be the least already accepted index, when there is one. Use the mask
+\[
+     M_i = \sum_{k<i} d_k + \sum_{k>i} c_k
+           - \begin{cases}c_j-d_j&\text{if $j$ exists},\\0&\text{otherwise}.\end{cases}
+\]
+A track's acceptance is computed from its own projection and this mask. It requires a deletion satisfying the gap test and may require other conditions. For a fixed mask our whole projected walk will stay accepted, by construction. The winner is the least accepting index. We insist on $M_i(g)=0$ at any gap $g$ used for a turn by track $i$.
+
+\begin{theorem}\label{priority}
+If track $i$ wins at one order of such a walk then it wins throughout the lift. The choices of outside letters in a gap can be handled by Theorem~\ref{pass}. In any collection of turns using different gaps with the same outside counts and mask, the total additional charge is at most $2i$.
+\end{theorem}
+\begin{proof}
+All other track projections remain unchanged, since no outside letter crosses an anchor or another outside letter. The tests at indices greater than $i$ see the moving track only through $d_i$, so their results remain fixed by descending induction. The mask $M_i$ is therefore fixed. Track $i$ stays accepted. At $i-1$ the least later acceptance is $i$, so the only dependence on the moving track is again through $d_i$. The former rejection persists. Descending induction proves this for every earlier rejection.
+
+In replacing $\sum_{k\ne i}c_k$ by $M_i$, at most one unit has been subtracted for each of the $i-1$ earlier tracks and at most one for all the later tracks together. Thus the sum of the true outside counts over distinct zero-mask gaps is at most $i$. The extra charge is at most twice that sum.
+\end{proof}
+
+In particular, to work with stationary states of track $i$, fix the outside lists in every gap. Later acceptances and $M_i$ can be determined before inserting the mobile letter whenever the gap test holds, since $d_i$ is then known. If the state is selected, the winner test also has the same outcome at all its insertions. No test uses the interleaving of two different tracks within a gap.

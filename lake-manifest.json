@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "superpermutation_wave",
+  "name": "superpermutation_triad",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

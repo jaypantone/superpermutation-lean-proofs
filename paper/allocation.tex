@@ -1,0 +1,92 @@
+\section{Fitting the construction}\label{sec:alloc}
+Fix $C=1000$ for the sizes in this section. Use $T=\ceil{D_0\log n}$ tracks with
+\[
+            A_i=|I_i|=\floor{\alpha n/i^2} .
+\]
+Here $\alpha>0$ is sufficiently small. All remaining letters are anchors, in particular $|G|>.9 n$ for large $n$. Each track uses the same set of gaps for its own layout. Draw the tags of all track letters independently and uniformly. Draw all prescribed residues, bits and additive constants independently and uniformly, also independently between tracks. Constants in the estimates below may be large. They are uniform for $1\le i\le T$, for any fixed $D_0$.
+
+\subsection{Lengths and numbers of requests}
+Choose a sufficiently large fixed integer $s\ge10100$, and set
+\[
+ s_1=s,\quad s_{h+1}=s_h+\floor{s_h/100},\qquad Cs_h\le\beta_h\le 2Cs_h .
+\]
+Write $D_h=\sum_{a=1}^h s_a$. Since $s_h/101\le\floor{s_h/100}\le s_h/100$, summing the successive differences gives
+\begin{equation}\label{geom}
+     100(s_{h+1}-s)\le D_h\le101(s_{h+1}-s).
+\end{equation}
+Put $M_0=3^{100Cs}$ and $c=1/(4M_0)$. On track $i$ target $B_i=\floor{\log_3(c n/i^4)}$ digits. Take the largest $H$ with $CD_H\le B_i$. Uniformly over the tracks, $B_i/\log_3 n\to1$ and hence $H\to\infty$. For $H\ge2$, $s_{H+1}\le D_H$ by~\eqref{geom} at $H-1$ and $D_{H-1}\ge s$. Thus $B_i<CD_{H+1}\le 2CD_H$. Starting with $\beta_h=Cs_h$, distribute the remaining digits within the displayed intervals until their sum is $B_i$. By~\eqref{geom} we have $100C(s_H-s)\le B_i<105Cs_H$. In particular
+\begin{equation}\label{sizes}
+ \frac{\log_3 n}{210 C}\le s_H\le\frac{\log_3 n}{90 C},
+ \qquad L\asymp3^{B_i}\asymp c n/i^4 .
+\end{equation}
+Indeed $L/3^{B_i}=\prod_{h\le H}(1-3^{-\beta_h})\ge 1-\sum_{h\le H}3^{-Cs_h}>1/2$. The counter period $3^{2048\beta_H}$ is at least $n^6$.
+
+Take $100Cs$ extra digits in $z_*$. For $j\ge1$ put $b_j=2Cs_j$, and put $b_0=b_1$. A signature at level $j$ needs at most $3b_j+1$ digits, including a possible counter copy. A record needs at most $j+41\le b_j$ digits. If $j\ge2$, below $z_{j-1}$ there are at least
+\[
+  100Cs+CD_{j-2}\ \ge\ 100Cs_{j-1}\ \ge\ 10(3b_j+1)
+\]
+digits. For $j=0,1$ the extra field suffices. Thus for two adjacent levels all ten streams fit below the first ordinary field that could be needed on either side of the turn.
+
+Charge the final boxes to the first root edge. At an edge of height $h$ put $b=b_h$. It suffices to reserve $4103h\,3^{2b}\le3^{3b}$ boxes, allowing every job kind, level, local child and possible return index. In one box the two signature streams take $6b+2$ digits together. They specify the phase vectors transferred, the edge compensation and any counter increment. The box fixes the location of the changed edge and the address difference. For the three records written or erased, the change to a retired $R$, and the time, allow another $3(h+41)+36+4$ digits. Hence at most $3^{12b}$ sections suffice even with unused sections. No unchanged part of the path is specified.
+
+At each depth of each section allocate to each prefix a block of $t$ subblocks, each with
+\[
+                        i^4\,3^{4s_h}
+\]
+raw anchor gaps. There are at most $s_h3^{s_h}$ depth and prefix choices per section. Since $t$ is fixed before $s$, take $t\le3^s$. Even the loose bound $i^4\,3^{22b_h}$ gaps per edge suffices. There are $L/L_{h-1}\le 3^{B_i-CD_{h-1}}$ edges of height $h$. From~\eqref{geom},
+\[
+          h+22b_h\le 100Cs_h\le100Cs+CD_{h-1}.
+\]
+Thus the total number of allocated gaps is at most
+\[
+ i^4 M_0\,3^{B_i}\sum_{h=1}^H 3^{-h}\ \le\ n/8 .
+\]
+This leaves room even to set aside the first $s_H t$ ranks for unused positions. The layout uses only ranks in the anchor order.
+
+\subsection{A typical order}
+For fixed raw data call an edge good if all boxes charged to it pass $G_8$, including the higher candidates for descendants. For this test forbid \emph{every} gap containing outside letters. A smaller mask can only increase grades. A node is good if all its child edges are good. We call a leaf good if all internal nodes on its path are good.
+
+\begin{lemma}\label{typical}
+For a uniform full circular order $W$ and the random tags, with probability $1-O(n^{-60})$ the following hold simultaneously in all tracks, taking the entire track as residents.
+\begin{enumerate}
+\item The root is good, and at least $.8L$ leaves are good.
+\item At least $A_i/2$ track letters lie alone among their track in their respective gaps.
+\end{enumerate}
+
+\end{lemma}
+\begin{proof}
+Fix the track and condition on the anchor order. Use three categories of sizes $g=|G|$, $A=A_i$ and $b$ outside letters. At each of the $g$ gaps independently draw categories with probabilities proportional to these sizes, stopping at the first anchor. Give all track draws independent uniform tags. Conditioning the totals of the two other categories to be $A,b$ produces the correct distribution, since every list of gap strings then has the same probability. The labels, if needed, can be permuted uniformly within categories. This conditioning costs only a polynomial factor. Indeed with $N=g+A+b$ the probability of the totals is
+\[
+   \frac{g}{N}\frac{N!}{g!\,A!\,b!}
+       (g/N)^g(A/N)^A(b/N)^b ,
+\]
+at least a constant times $n^{-2}$ by Stirling's formula. Work first before conditioning.
+
+Ignoring outside letters, the track count in a gap has the geometric law with stopping probability $g/(g+A)$. The expected number of singletons is $A(g/(g+A))^2>.9A$ for small $\alpha$. Independence and the binomial tail bound give the singleton assertion with failure $\exp(-\Omega(A))$.
+
+A raw gap qualifies for a specified block at depth $\ell$ with probability at least
+\[
+                 c_1\alpha^2 i^{-4}3^{-2s_h}
+\]
+for a numerical $c_1>0$. Indeed require two residents, both with the prescribed prefix, and one of the three allowed digit pairs. Conditional on this test the color is uniform. The expected number of qualifiers in each subblock is at least $c_1\alpha^2 3^{2s_h}$. The probability of any empty subblock in a block is at most $t\exp(-c_1\alpha^2 3^{2s_h})$ by independence and the union bound. Conditional on exactly two track letters, the probability of an outside letter in the gap is $1-((g+A)/N)^3=O(\alpha)$, by the three intervals before the two draws and the stop. This is independent of the tags. Thus, given the qualifying locations, the active colors are independent uniform and the chance any of their gaps is blocked is at most $O(t\alpha)$.
+
+Fix a request and a tag. Its depth trials take place in disjoint blocks, so they are independent. Take $t$ first to make $\rho_t$ in Lemma~\ref{local} sufficiently small, then $\alpha$ sufficiently small, and then $s$ sufficiently large for the shortage bound. We can require failure probability at most $\delta=3^{-10^{13}C}$ per depth. The number of trials $d=s_h-s_{h-1}$ is at least $s_h/120$ and at least 18. Fewer than nine successes has probability at most $2^d\delta^{d/2}$. Taking the union over all sections at an edge and all $3^{s_h}$ relevant tags, we obtain
+\begin{equation}\label{badedge}
+       \Prob(\text{edge fails})\le 3^{-10^8 C s_h}.
+\end{equation}
+
+For all levels with $s_h\ge(\log_3 n)/(1000 C)$ the union bound over even all edges gives failure $O(n^{-100})$. This includes the root level. Below this threshold take the largest remaining height $m$, with the assertion immediate if none remain. Subtrees of height $m$ have
+\[
+                   L_m\le 3^{2C\sum_{h\le m}s_h}\le n^{1/2}
+\]
+for large $n$. In each such subtree the expected fraction of leaves with a bad node on their path within it is at most
+$\sum_{h=1}^m 3^{2Cs_h}3^{-10^8 C s_h}<.01$, by testing all child edges of each path node. These fractions are independent between the $L/L_m$ subtrees because their blocks are disjoint. The bounded independent variable tail bound gives probability at most $\exp(-c_2 L/L_m)$ that their mean exceeds $.2$, for a constant $c_2>0$. This is smaller than any inverse power of $n$ by~\eqref{sizes}. Conditioning and summing over tracks gives the lemma.
+\end{proof}
+
+\begin{lemma}\label{leaves}
+Every good leaf is reached in the barrier scan on the fixed raw data if the root is good. Deleting a singleton from a full order preserves all these goodness tests.
+\end{lemma}
+\begin{proof}
+At a good node of height $j$, all its own home jobs are ready, and every job within a child that starts at or below height $j$ finds a ready candidate by height $j$. This is because the higher boxes on that child edge include all kinds, indices and return indices of lower levels. Starting the node at home, induction on successive jobs inside it bounds their starts and barriers by $j$ until the return from each child. Its own $\upj_j,\stepj_j$ thus start and finish at home. The node processes all children, entering each nonleaf child at its own level. Apply this observation down the good path. Deleting a singleton changes neither the qualifying sites nor any active color, as that gap changes from length one to length zero. Outside letters stay fixed.
+\end{proof}
+

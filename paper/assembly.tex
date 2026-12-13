@@ -1,0 +1,108 @@
+\section{From circular orders to a word}\label{sec:asm}
+A circular order is a list of distinct letters considered up to rotation. We use the row constructions of~\cite{assembly,prev,wave}. On an alphabet of $m$ letters a row has a linear base $w$ listing them and a charge $q$, initially zero or two. A common satellite letter outside this alphabet is understood. Write $\rho^j$ for left rotation by $j$ places. The \emph{head} is the prefix of length $m-2$ of $w$. The \emph{tail} is that of $\rho^{m+1-q}w$. A row is compatible with its successor if its tail is the next head. Here are two rules, with $H$ a string of the required length.
+\begin{equation}\label{fs}
+\begin{array}{ccll}
+ &\text{charge}&\text{base}&\text{successor}\\ \midrule
+ F&0&c H x&H c x\\
+ S&2&H a b x&x H b a
+\end{array}
+\end{equation}
+The last letter is mobile. A slide $F$ moves $x$ forward past $c$. A turn $S$ interchanges $a,b$ on the circle and makes $a$ mobile. We count the input of each move as a row. A contour is a nonempty cyclic list of compatible rows.
+
+Put $h=n-3$ and take $k$ to be the largest multiple of four at most $h-16$. Write $\Omega=(k-1)!$.
+
+\begin{lemma}[Assembly]\label{asm}
+Suppose there are $J$ contours on $k$ letters of total charge $Q_0$. Designate $u$ rows whose circular orders are pairwise distinct. The other $D$ rows may repeat any orders. Then
+\[
+ \frac{S(n)-F_3(n)}{(n-4)!}
+ \ \le\ \frac{h Q_0}{\Omega}+
+ O\left(\frac{n^3 J}{\Omega}+\frac{\Omega-u}{\Omega}
+                    +\frac{n^4 D}{\Omega}\right).
+\]
+\end{lemma}
+For completeness we give the local rules for this lemma. The spelling, transport, completion and full charts are inherited from the sources of~\cite{assembly,prev,wave}. Here a direct count of contours will suffice, with one special join for full charts.
+
+\subsection{Transport to one more letter}
+Write $w=H a b$ with $|w|=m$. For a fresh letter $z$, write $I_j$ for $w$ with $z$ inserted just before letter number $j$, using indices $0,\ldots,m-1$. The head $H$ has $m-1$ insertion ports, numbered by the number of letters preceding the insertion. For each input port $j$ use the listed path of bases, all of charge $q$.
+\begin{center}
+\begin{tabular}{cclc}
+\toprule
+$q$ & Input port & Bases & Output port\\ \midrule
+$0$ & $1\le j\le m-2$ & $I_j$ & $j-1$\\
+$0$ & $0$ & $I_0,\ I_{m-1}$ & $m-2$\\
+$2$ & $0\le j<m-2$ & $I_j$ & $j+1$\\
+$2$ & $m-2$ & $I_{m-2},\ b H a z$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first head inserts $z$ at the input port of the old head and the last tail inserts it at the output port of the old tail. This follows by rotating left one for a full row ($q=0$) and right one for a short row ($q=2$). On the two exceptional paths the intermediate head is $Ha$ or $bH$, respectively. Across the ports these are precisely the $m$ circular insertions, since $bHaz$ is a rotation of $I_{m-1}$.
+
+Follow ports from row to row. A circuit of a contour with $N$ rows and total charge $Q$ shifts the port by $Q-N$ modulo $m-1$. Take one transported contour per orbit, going around as often as required. Each old row occurrence contributes all $m$ rows of its transport once in total. Thus row count and charge multiply by $m$, and contour count multiplies by at most $m-1$.
+
+\subsection{Coverage before the last insertion}
+Reserve two letters $s,z$ for the satellite and the last insertion. First construct contours on the other $h+1=n-2$ letters whose bases include every circular order. The original $k$ letters are fixed among these. Put
+\[
+ M=k+16,\qquad V=(M-1)!/\Omega,\qquad P=\Omega-u,\qquad p=P/\Omega .
+\]
+Add the ordinary letters in a fixed order. Transport the original contours all the way to size $h+1$. These give $(u+D)h!/\Omega$ rows, charge $Q_0h!/\Omega$ and at most $J(h-1)!/(k-2)!$ contours. Every order whose restriction is designated is covered.
+
+For each of the $P$ other orders at size $k$, apply Appendix~\ref{sec:ext} to the first sixteen added letters. At size $M$ we obtain $A$ distinct orders in contours, each contour of length $k(k+77)/2$ and with at most fifteen orbits under the first transport. We have
+\[
+ 1-A/V=O(1/k),\qquad Q_1=60A/(k+77)
+\]
+for their total charge $Q_1$ per old order. Transport these contours from $M$ to $h+1$. There is always at least one transport. This adds $P A h!/(M-1)!$ rows of total charge $P Q_1 h!/(M-1)!$. The number of new contours is at most
+\[
+      \frac{15 P A}{k(k+77)/2}\ \frac{(h-1)!}{(M-1)!}.
+\]
+Consequently the number $J_*$ of contours so far satisfies
+\begin{equation}\label{jpre}
+      \frac{J_*}{(h-1)!}\le (k-1)J/\Omega+O(p/k^2).
+\end{equation}
+
+At size $h$ there are $P_h=P(V-A)(h-1)!/(M-1)!$ orders still to treat, counting extensions of the nondesignated complement even when extra rows also cover them. For each such order $d$ take a full chart at size $h+1$, the $h$ full rows with bases $\rho^j(d)\,y$, $0\le j<h$, in that order, where $y$ is the last ordinary letter added. This is a contour and covers every insertion of $y$. We have $P_h/(h-1)!=O(p/k)$. Altogether the row count $N_*$ and charge $Q_*$ at size $h+1$ satisfy
+\begin{equation}\label{precount}
+      N_*=(1+D/\Omega)h!,\qquad
+      Q_*/h!=Q_0/\Omega+O(p/k).
+\end{equation}
+
+\subsection{Last insertion and spelling}
+Now $m=h+1$. A final row has base $u'$ of length $m+1=n-1$, a satellite $s'$ and visibility $v'$ equal to its base length minus its charge. This row covers the rotations of
+\[
+                  (\rho^i u')\,s',\qquad 0\le i<v'.
+\]
+Indeed start with $u's'u'$. To pass from index $i$ to $i+1$, append the first letter of $\rho^i u'$, then $s'$, then $\rho^{i+1}u'$. For each index we now have the indicated rotated base on both sides of $s'$, giving all its cyclic windows. The word has length $(n+1)v'+1+h$. It starts at the head and ends at the tail, since dropping two initial letters of $\rho^{v'-1}u'$ leaves the first $h$ letters of $\rho^{v'+1}u'$. Thus a linear list of compatible rows costs $\sum((n+1)v'+1)$ plus $h$ by overlapping the ends.
+
+For each row $w=Hab$ at size $m$ let $v=m-q$. Use the previous transport table for $z$, with satellite $s$, except that the last line is replaced by
+\[
+\begin{array}{c|cccc}
+ \text{base}& H z a b & a b H s & b H a s & H a z b\\
+ \text{satellite} & s&z&z&s\\
+ \text{visibility} &m-2&m+1&m+1&m-2 .
+\end{array}
+\]
+The three intermediate heads are $abH^-, bH, Ha$, where $H^-$ drops the last letter of $H$. The same input and output ports are respected, so we again obtain at most $m-1=h$ contours per old contour.
+
+In all, we used $I_j$ for $0\le j<m$ with satellite $s$ and visibility $v+\ind_{j<v}$, and $(\rho^i w)s$ for $v\le i<m$ with satellite $z$ and full visibility. These give $m+q$ rows and total visibility $m(m+1)$. To check coverage, delete $z$ from a desired circular order and cut just after $s$ to get $(\rho^i w)s$ for some old row and index $i$. If $i\ge v$, its full row covers all insertions of $z$. If $i<v$, deleting $s$ instead gives the circular order of some $I_j$. Its rotation starting just after $s$ begins at $i+\ind_{j\le i}$ if the first letter is the old letter at $i$. If the first letter is $z$, then $j=i$ and it starts at $i$. Both are strictly below $v+\ind_{j<v}$. Taking rotations covers the desired permutation.
+
+Use the $h$ extra letters of spelling cost separately on each completed contour from~\eqref{jpre}. For a pending full chart use a simpler order of the rows. For each $w=(\rho^j d)y$, take the full chart of $w$ with $z$, starting at $wz$. This represents exactly the same circular insertions as the completion of $w$. Since every row has full visibility and satellite $s$, rotating its base leaves its coverage unchanged. Its contour spelling starts and ends with $\rho^j d$. Join these $h$ words in order of $j$ by overlaps of length $h-1$. Their \emph{total} extra cost is $h^2-(h-1)^2=2h-1$ per pending chart. Finally concatenate the words. The resulting length is bounded by
+\[
+ \big((n+1)m(m+1)+m\big)N_*+Q_*+h^2 J_*+2h P_h .
+\]
+The coefficient of $N_*$ times $h!$ equals $F_3(n)$. Subtract $F_3(n)$, divide by $(h-1)!$ and use~\eqref{jpre} and~\eqref{precount}. This proves Lemma~\ref{asm}. \hfill$\square$
+
+\subsection{Closing paths}
+\begin{lemma}[Closure]\label{close}
+A nonempty open list of compatible rows of the two kinds in~\eqref{fs} can be closed with at most $2k(k-1)$ extra rows, all of charge zero.
+\end{lemma}
+\begin{proof}
+Take the prescribed successor of the final row as the current base. At this boundary we may swap the last two letters freely, since the head does not see either one. The same freedom is available after each new row. A full slide rotates the first $k-1$ letters one step to the left. Thus we can exchange any letter with the last in $k-1$ full slides. Rotate until the desired letter is penultimate, make the free swap, and rotate the first $k-1$ letters the rest of the way around.
+
+Match the first base of the list from left to right. Bring each desired letter to the last position and then put it in place, skipping unnecessary exchanges. Previously matched positions stay fixed after each exchange. At most two exchanges per position suffice, and matching the head closes the list.
+\end{proof}
+
+It will suffice to have
+\begin{equation}\label{goals}
+ \Omega-u=O(\Omega/k),\quad Q_0\le 2\Omega/k+O(\Omega/k^2),
+ \quad J=O(\Omega/k^4),\quad D=O(\Omega/k^5).
+\end{equation}
+The rest of the proof constructs these contours. We work for sufficiently large $n$ throughout.

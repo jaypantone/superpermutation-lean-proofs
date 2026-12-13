@@ -1,0 +1,114 @@
+\section{Sixteen new letters}\label{sec:ext}
+We give the extension used in Lemma~\ref{asm}. Here $k$ denotes the enlarged size, locally in this appendix. Use the rows of~\eqref{fs}.
+
+Fix a circular order of $m$ old letters $o_0,\ldots,o_{m-1}$. We distinguish $o_0$, and number the gaps modulo $m$, so that gap $i$ is just before $o_i$. An extension is a circular order obtained by inserting sixteen given fresh letters. There are
+\[
+ V=m(m+1)\cdots(m+15)
+\]
+extensions, by inserting the fresh letters one at a time in a fixed order. In the theorem, $k=m+16$.
+
+\begin{theorem}\label{width16}
+For every sufficiently large multiple $m$ of four, there are contours above the given old order with the following properties.
+\begin{enumerate}
+\item All row orders are distinct. Their number $A$ is at least $(1-O(1/m))V$.
+\item Every contour has $(m/2)(m+77)$ rows, total charge $30m$, and at most fifteen port orbits for transport through one more letter.
+\end{enumerate}
+In particular the total charge is $60A/(m+77)$.
+\end{theorem}
+
+\subsection{A choice using affine lines}
+
+Label the fresh letters by the vectors $u\in\mathbb F_4^2$. Write $\mathbb F_4=\{0,1,\alpha,1+\alpha\}$, where $\alpha^2=1+\alpha$. The map $D(a,b)=(\alpha b,a+b)$ has no eigenvalue in this field, since $z^2+z$ takes only the values $0$ and $1$. Use the sixteen lines
+\[
+ L_u=\{(t,u+tDu):t\in\mathbb F_4\},\qquad e_u=(1,Du).
+\]
+They have distinct directions, and they partition $\mathbb F_4^3$ because $I+tD$ is invertible for every $t$. The sum of the sixteen $e_u$ is zero.
+
+Given a circular order, write $q_u$ for the gap of $u$ and $r_u$ for its position in the cyclic list of the fresh letters alone, numbered from zero with any chosen starting point. Read a residue $0,1,2,3$ as the field element $0,1,\alpha,1+\alpha$, respectively, by the map $b$. Define
+\[
+       s_u=b\big((q_u+2r_u)\bmod 4\big),\qquad
+       Z=\sum_{u\in\mathbb F_4^2}s_u e_u .
+\]
+Because $4\mid m$, the choice of representative for $q_u$ is immaterial. Changing the start of the cyclic list adds the same field element, either zero or $\alpha$, to every $s_u$, and so leaves $Z$ unchanged.
+
+\begin{lemma}\label{line}
+Suppose $Z$ lies on $L_x$. Changing only $s_x$ leaves it on $L_x$. If $y\ne x$, changing only $s_x,s_y$ cannot put it on $L_y$. In addition, if $s_y$ changes by a nonzero amount, the point leaves $L_x$.
+\end{lemma}
+\begin{proof}
+The change in the $x$ coordinate is parallel to $L_x$. The change in the $y$ coordinate is parallel to $L_y$. Hence arrival on $L_y$ would require an intersection of the two lines, and staying on $L_x$ after a nonzero change of $s_y$ would require parallel directions.
+\end{proof}
+
+\subsection{A lap}
+
+Choose a fresh letter $x$, called the principal letter. Call the other fifteen fresh letters residents. Let $y_0$ be a distinguished resident depending only on $x$. Place the residents at gaps with cyclic spacings at least seven. Place $x$ immediately after $y_0$, in the same gap. This is a checkpoint. Retain the checkpoint exactly when $Z\in L_x$.
+
+The principal letter passes the old letters by $F$. At each resident $y$, perform the seven moves below, called a hook. The letters $a,b$ are the next two old letters. The underlined letter is mobile.
+\[
+\begin{array}{ccccc}
+ \underline{x}yab&\xrightarrow{F}&y\underline{x}ab
+ &\xrightarrow{F}&ya\underline{x}b\\
+ &&&&\big\downarrow S\\[-1mm]
+ a\underline{x}by&\xleftarrow{F}&ax\underline{y}b
+ &\xleftarrow{F}&a\underline{y}xb\\
+ \big\downarrow S&&&&\\[-1mm]
+ ab\underline{x}y&\xrightarrow{F}&aby\underline{x}&&
+\end{array}
+\]
+This takes $y$ forward by two gaps. Its position among the fresh letters goes back by one when the principal letter passes it. These changes cancel in $q_y+2r_y$ modulo four. Every other resident has the same coordinate, with compatible choices of origin. Therefore $Z$ is on $L_x$ before and after each hook, and on the ordinary parts of the motion as well.
+
+A lap ends just after the hook at $y_0$. At that point all the residents have advanced by two gaps. The successor is another retained checkpoint. We have a permutation of the retained checkpoints, with each orbit of length $m/2$, since the positions of the labeled residents return exactly at that time. Every lap is legal. During a lap the spacings between residents can decrease by at most two, as each resident is moved just once and by two. If a hook is under way, the same inequality holds using the intermediate resident position.
+
+If $d$ is the current forward distance from the most recently processed resident to the next, there are $d$ ordinary $F$ moves and then seven hook moves. The sum of these distances in a lap is $m-2(15-1)$. Indeed the first spacing is measured from the checkpoint and each later spacing has been shortened by two. The number of rows is thus $m+77$, and the charge is $4\cdot15=60$. Join the laps of each orbit, taking each base with the mobile letter last.
+
+\subsection{Recovery of a row}
+
+Call a pair of fresh letters close if they share a gap or their gaps differ by one in either cyclic direction. At most one pair is close, and it must consist of the principal letter and a resident. We show how to recover the checkpoint and row from the circular order.
+
+If there is no close pair, the row is on an ordinary part of a lap, and its principal letter $x$ is given by the line containing $Z$. The preceding resident in the fresh order identifies the last hook, and the position of $x$ gives the number of ordinary moves already taken since that hook.
+
+Suppose there is a close pair. Denote the letters temporarily by $x,y$, with $x$ a possible principal letter, and let $i$ be the gap of $y$ at the start of its hook. Write $t=0$ for the row just before that hook, and count moves relative to it. Then the possible local data are
+\[
+\begin{array}{c|rrrrrrrrrr}
+ t&-1&0&1&2&3&4&5&6&7&8\\\midrule
+ \text{fresh order}&xy&xy&yx&yx&yx&xy&xy&xy&yx&yx\\
+ q_x-i&-1&0&0&1&1&1&1&2&2&3\\
+ q_y-i&0&0&0&0&1&1&2&2&2&2
+\end{array}
+\]
+The two outside columns account for the ordinary positions one gap before and after the hook. The entries at $t=7,8$ belong to the next ordinary stretch, possibly in the next lap.
+
+For each possible interpretation, normalize the pair to $x,y$ in that order in gap $i$, leaving all other letters in their gaps. This is the circular order at the start of the hook, so its point must lie on $L_x$. Two possible normalizations have the same coordinates outside the pair, using a fresh origin not in the pair. By Lemma~\ref{line} the other member cannot be the principal letter. If both interpretations use $x$, the same lemma forces the same $s_y$ after normalization, hence the same $i$ modulo four. Now $q_y-i$ is in $\{0,1,2\}$, so $i$ itself is known. The order of the pair and the signed difference of the two gap numbers determine the column together with $q_y-i$. This proves uniqueness of the local interpretation.
+
+In both cases we now know the most recent completed hook, the positions of all the residents just after that hook, and the number of further moves. For a position with $-1\le t<7$ use the hook preceding $y$, taking $y$ at its original position $i$. For $t=7,8$ use the completed hook at $y$. To recover the lap checkpoint, subtract two from the positions of those residents strictly after $y_0$ up to and including the most recently processed one, in forward cyclic order starting at $y_0$. Subtract nothing if that resident is $y_0$ itself. This operation is unique because the residents never change cyclic order. We have recovered the checkpoint and position within its lap. In particular no row order is used twice.
+
+
+\subsection{Counting and transport}
+
+We count a subset of the orbits directly. Write $B=m/4$. Each orbit has precisely one checkpoint with $y_0$ in gap $p\in\{0,1\}$, because the gaps advance by two at each lap. Fix $x$. For each of the fourteen residents other than $y_0$, choose a block $v_y$ in $[2,B-10]$, with all block numbers at pairwise distance at least two. There are at least
+\[
+       B^{14}-(14\cdot11+91\cdot3)B^{13}=B^{14}-427B^{13}
+\]
+assignments. Out of the $B$ possible values from $0$ to $B-1$, the ends exclude eleven per resident. Each pair forbids at most three values for one resident once the other is fixed.
+
+List these fourteen residents as $y_1,\ldots,y_{14}$ in increasing block order. Choose offsets $a_j\in\{0,1,2,3\}$. Set $t_j=4v_{y_j}+a_j$ and place $y_j$ in gap
+\[
+                    p+t_j+2(j-1)\pmod m.
+\]
+The first spacing from $y_0$ is at least eight. Internal spacings are at least $8-3+2=7$, and the final spacing to $y_0$ is at least eleven. Conversely, reading from $y_0$ determines the $t_j$ by subtracting $2(j-1)$ from the distance to $y_j$, hence recovers the whole assignment.
+
+Number the fresh letters starting with $y_1$. Then $s_{y_j}=b((p+a_j)\bmod4)$ and $s_{y_0}=b(p)$. Temporarily use all four choices for $p$ and a free uniform $s_x$. The resulting sixteen coordinates are independent and uniform. The three vectors $e_{(0,0)},e_{(1,0)},e_{(0,1)}$ form a basis by invertibility of $D$. Thus $Z$ is uniform on the $64$ points. By Lemma~\ref{line} fixing $s_x$ back to its actual value preserves membership in $L_x$. Exactly $1/16$ of the choices are retained. Replacing $p$ by $p+2\bmod4$ preserves the test by uniform translation of the coordinates, so this fraction is unchanged on restricting to $p=0,1$.
+
+Summing over $x$, we obtain at least $2\cdot4^{14}(B^{14}-427B^{13})$ orbits. Each supplies $(m/2)(m+77)$ different orders. Using just $m$ in place of $m+77$ gives $A\ge m^{16}-1708m^{15}$ for large $m$. Also
+\[
+  1-\frac{m^{16}}{V}=
+  1-\prod_{j=0}^{15}\left(1-\frac{j}{m+j}\right)\le\frac{120}{m}.
+\]
+It follows that $1-A/V\le1828/m$.
+
+For a contour of $N$ rows and charge $Q$, the port translation is $Q-N$ modulo $k-1$. For our contours
+\[
+ Q-N=-\frac m2(m+17)\equiv -m\equiv 15\pmod{m+15}.
+\]
+The number of orbits is at most fifteen. This finishes the proof of Theorem~\ref{width16}.
+
+The two short turns of a hook occur in the earlier three-letter walks of the \texttt{UniR} construction in~\cite{assembly,prev}. The line selection rule allows a principal letter to use such turns at every resident.

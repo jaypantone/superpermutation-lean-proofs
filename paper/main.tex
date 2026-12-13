@@ -1,638 +1,110 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,tikz}
-\usepackage[hmargin=1.04in,vmargin=1in]{geometry}
-\usepackage{xcolor}
-\definecolor{navy}{HTML}{10385D}
+\usepackage[hmargin=1.06in,top=.98in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{navy}{HTML}{133853}
 \definecolor{jade}{HTML}{006856}
+\definecolor{ochre}{HTML}{9C480E}
 \usepackage[colorlinks=true,linkcolor=navy,citecolor=jade,urlcolor=navy]{hyperref}
-\hypersetup{pdftitle={Short superpermutations with error exponent approaching one third}}
+\hypersetup{pdftitle={Short superpermutations by reversible sweeps},pdfauthor={Research draft prepared for Jay Pantone with Codex}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}Short superpermutations by reversible sweeps}
+\fancyhead[R]{\small\color{navy}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
 \newcommand{\E}{\mathbb E}
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
-\newcommand{\module}[1]{\texttt{Sweep.#1}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\sites}{\mathcal S}
+\newcommand{\work}{\mathcal W}
+\newcommand{\entry}{\mathcal B}
+\newcommand{\guard}{\gamma}
+\newcommand{\op}[1]{\mathsf{#1}}
+\newcommand{\downj}{\op{D}}
+\newcommand{\callj}{\op{C}}
+\newcommand{\upj}{\op{U}}
+\newcommand{\stepj}{\op{S}}
+\newcommand{\Bj}{\op{B}}
+\newcommand{\Vj}{\op{V}}
+\newcommand{\Wj}{\op{W}}
+\newcommand{\first}{\operatorname{first}}
+\newcommand{\dat}{\mathcal D}
+\newcommand{\rec}{\mathcal R}
+\newcommand{\ready}{\mathrm{ready}}
+\newcommand{\sig}{\sigma}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
 \setlength{\emergencystretch}{1.3em}
+\setlist{itemsep=.22em,topsep=.4em,leftmargin=1.72em}
 \raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
 \begin{document}
+\thispagestyle{plain}
 \begin{center}
-{\LARGE Short superpermutations with error exponent\par approaching one third\par}
+{\LARGE\bfseries\color{navy} Short superpermutations by reversible sweeps\par}
 \medskip
-{\small December 2026 \quad$\cdot$\quad AI research draft for Jay Pantone\par}
-{\small The results have Lean proofs. The exposition has not undergone human review.\par}
+{\small Research draft prepared for Jay Pantone with Codex\quad$\cdot$\quad December 2026\par}
+{\small Includes a Lean formalization of the bound\par}
 \end{center}
 \begin{abstract}
-Let $S(n)$ be the length of a shortest word containing every permutation of $n$ letters as a consecutive factor. For $n\ge 2^{50\,466\,870}$ we prove
+Write $S(n)$ for the minimum length of a word containing every permutation of $n$ letters as a contiguous factor. We prove
 \[
- \frac{S(n)-n!-(n-1)!-(n-2)!}{(n-4)!}
- \le 2+n^{-1/3}\exp\!\left(\sqrt{192\log 2\,\log n}\right).
+ S(n)= n!+(n-1)!+(n-2)!+2(n-4)!+O((n-5)!).
 \]
-This gives every fixed error exponent below $1/3$. We use a projective family of sets of letters meeting in one letter each, protect against collisions with two checksums, and vary the speed at which the sets are traversed. The number of simultaneous tests, the dimension of a code for lost positions, and the order of a finite field grow together. The argument gives ordinary words and is formalized in Lean.
+A moving letter passes almost all of a circle before exchanging places with two residents. A tree orders the exchanges. If a local choice fails, a larger interval supplies the move, and a separate stopping rule records how far the search progressed. Two successive records suffice to exclude repetitions, including at sites for moves that were never tried. The total missed distance in a sweep is at most a constant times the circumference. A final construction on sixteen new letters handles the remaining circular orders.
 \end{abstract}
 
-\section{The result}
-
-A superpermutation on $n$ symbols is a word containing each of the $n!$ permutations as a contiguous factor. Write $S(n)$ for its least possible length, and set
+\section{The target}
+Put
 \[
  F_3(n)=n!+(n-1)!+(n-2)!,\qquad B(n)=F_3(n)+2(n-4)!.
 \]
-\begin{theorem}\label{thm:main}
-For every integer $n\ge 2^{50\,466\,870}$, with $\log$ the natural logarithm,
+\begin{theorem}\label{main}
+For every $n\ge7$ and the absolute constant $C$ in Appendix~\ref{sec:effective},
 \[
- B(n)-2(n-5)!\ \le S(n)\ \le B(n)+n^{-1/3}\exp\!\left(\sqrt{192\log 2\,\log n}\right)(n-4)! .
+ B(n)-2(n-5)!\ \le\ S(n)\ \le\ B(n)+C(n-5)! .
 \]
 \end{theorem}
-The lower estimate was proposed by Fritsch and proved by Halfar~\cite{lower}. Our upper estimate improves the exponent $2/13$ in Pantone's bound~\cite{prev}. The earlier theorem applies starting at a much smaller threshold. For every $\epsilon>0$ our result gives
-\[
- |S(n)-B(n)|\le n^{-1/3+\epsilon}(n-4)!
- \quad\text{if}\quad
- \floor{\log_2 n}\ge\max\{50\,466\,870,192/\epsilon^2\}.
-\]
-Indeed the exponential factor is then at most $n^\epsilon$. In particular the error is $o(n^{-\alpha}(n-4)!)$ for every fixed $\alpha<1/3$. The unbounded factor at $\alpha=1/3$ remains.
-
-Here is a version that makes the parameter choices visible.
-\begin{theorem}\label{thm:R}
-Let $J\ge4098$ be even. Define
-\[
- s=J(J+1),\qquad R=2^{s-14J},\qquad C(J)=3J(J+1)+18J .
-\]
-If $2^{C(J)}\le n<2^{C(J+2)}$, then
-\[
- S(n)\le B(n)+\frac{4.175}{R}(n-4)! .
-\]
-\end{theorem}
-
-We use the framework of~\cite{assembly,prev}. Above an old cyclic order one can build long closed walks by moving a letter past the others. When it arrives at one of several prescribed positions, it exchanges roles with the resident letter there. The ratio of the charge of these walks to the number of cyclic orders they supply is excellent if there are many residents. The issue is obtaining enough walks with disjoint sets of orders. The next four changes work together to do this.
-
-\begin{enumerate}
-\item Use $D^2$ sets of $r=D+1$ letters such that any two sets have exactly one letter in common. This removes a factor of $r$ from a count of choices where a collision is independent of the moving letters.
-\item Take many placements, grouped by a code that still works if one position is lost. The ordinary sum of the positions is allowed to vary. We spend the increase in population on recording the alternating sum modulo $r$.
-\item Change speed inside short intervals so that each possible start can avoid collisions independently. The phase at the start of a short interval restricts the slot of any dangerous collision to a bounded list. This saves a factor of $r$ in each of two probability bounds. The two orders share a single checksum despite their different patterns of partial updates.
-\item Bound the variation of the alternating sum after averaging over the background. As a cut advances through many stationary letters, their contributions cancel in pairs. Each cut now contributes a bounded random variable. This permits a second test even in the absence of any shared stationary letter.
-\end{enumerate}
-
-The role of the fourth change is to reduce a contribution of order $r^{7/2}/m$ to order $r^3\log r/m$, where $m$ is the current alphabet size. This leaves two probabilities that behave like
-\[
- r^3\left(\frac{2^{O(J)}r^3}{m}\right)^{J-1}.
-\]
-Holding $J$ fixed would force a fixed loss in the exponent. We let $J$ grow. The price in the final estimate comes from three sources. The simultaneous tests require extra space, the code has to distinguish more coordinates, and there is a gap between successive compatible field sizes. Each costs at most $2^{O(J)}$. Taking $J$ of order $\sqrt{\log n}$ balances that cost against the factor $(r^3)^{1/(J-1)}$ in the required space. The formal details are in the \texttt{Wave}, \texttt{Sweep}, \texttt{Radius}, \texttt{Arrow} and \texttt{Crest} libraries. See \texttt{CHANGES.md} for adaptations of the earlier results.
-
-\section{The extension problem}
-
-We recall the counting rules of~\cite{assembly,prev}. Each cyclic order on $m$ old letters has
-\[
- U(m,W)=m(m+1)\cdots(m+W-1)
-\]
-extensions by $W$ given letters. Each new letter may be placed in any gap. The construction keeps a fraction $p$ of the old cyclic orders pending, initially $p=1$. It also keeps normalized charge $y$ and normalized connector count $z$, both initially zero. Set $X=y+z$. In one step choose, above each pending class, $u$ distinct cyclic orders among its $U=U(m,W)$ extensions. Use rows with total charge $q$ and connector count $c$ whose compatibility is guaranteed by the contour construction in~\cite{prev}. Then
-\begin{equation}\label{eq:step}
- p'=p(1-u/U),\qquad X'=X+p(q+c)/U,\qquad z'=z+pc/U .
-\end{equation}
-An empty extension has $u=q=c=0$. At $m=n-3$ the assembly theorem gives a single covering word of length at most
-\begin{equation}\label{eq:end}
- F_3(n)+(nX+nz+2np)(n-4)! .
-\end{equation}
-These statements use the actual row count and all connectors. In particular, the pieces need not form a single cycle at intermediate stages.
-
-Set $D=2^s$, $r=D+1$, $b=2^J$ and $H=b+1$. Since $D=b^{J+1}$ and $J+1$ is odd, $H\mid r$. Since $s$ is even, $r\equiv2\pmod 3$. Write $P=b/4$. A grid in $J+2$ dimensions will yield a gain $A_*=b^{J-11}$ in the number of shapes we can use. Retaining only offsets spaced $H$ apart costs at most $2b$. Thus we use the parameters
-\begin{equation}\label{eq:pars}
- b^{J+2}\ge r,\qquad A=b^{J-12}=2^{s-13J},\qquad HA\le2A_* .
-\end{equation}
-Write
-\[
- W=rD,\quad G=W-r,\quad M=m+G,\quad k=r-1,\quad d=r-3.
-\]
-Put $S_0=\ceil{\sqrt r}$, $\ell=\floor{\log_2r}+1$ and $B_r=r(1+S_0)$. The hypotheses of Theorem~\ref{thm:R} imply
-\[
- 2P^{12}r^3\ell\le n,\qquad (2P^{12})^{J-1}r^{3J+3}\le n^{J-1},\qquad 2n\le r^4 .
-\]
-Indeed $r\le2^{s+1}$ and $\ell\le s+2\le2^J$. The exponent in the middle inequality is controlled by
-\[
- (J-1)(12J-23)+(3J+3)(s+1)=(J-1)C(J)-8J+26 .
-\]
-For the last inequality use $C(J+2)+1\le4s$. See \texttt{Wave.Window}. We arrange at each step
-\begin{equation}\label{eq:size}
- n/2\le m\le n,\qquad M\equiv r\pmod {r(r-2)} .
-\end{equation}
-Consequently $r\mid M$ and $\gcd(r-2,M)=1$. In particular,
-\begin{equation}\label{eq:ample}
- m\ge P^{12}r^3\ell,\quad m^{J-1}\ge P^{12(J-1)}r^{3J+3},\quad M\le2m\le r^4 .
-\end{equation}
-
-\begin{proposition}\label{prop:block}
-Under the hypotheses of Theorem~\ref{thm:R} with the parameters above and \eqref{eq:size}, there is an extension satisfying
-\begin{equation}\label{eq:block}
- \frac u{U(m,W)}\ge\frac{AD^2}{2^{1180}m},\qquad
- m(q+c)\le(2+2.1/r)u,\qquad mc\le rq.
-\end{equation}
-\end{proposition}
-
-Take the $W$ new letters to be the points of $(\F_D\cup\{\infty\})\times\F_D$. For $(a,b')\in\F_D^2$ take a line
-\[
- \{(x,ax+b'):x\in\F_D\}\cup\{(\infty,a)\}.
-\]
-Two lines of different slopes meet at one finite point. Parallel lines meet at their point at infinity. A fixed line thus meets all $D^2-1<W$ others, with a unique common letter in each case.
-
-For each line insert its $G$ outside letters, called guards, into the given cyclic order of the old letters. Use an old letter as the origin. This gives a background of $M$ sites, with $U(m,G)$ choices for the injection of labelled guards into the nonzero sites. A \emph{shape} is a list of cuts
-\[
- 0=q_0<q_1<\dots<q_{k-1}<M.
-\]
-Here $q_0$ is the mark. Each of the $k$ cuts holds a resident, and one letter of the line is mobile. Number the slots in reverse order, so slot $i$ holds the resident at $q_{k-1-i}$. Write $k=3a+1$, possible since $s$ is even. A batch visits every slot once. In a slow batch the order is $0,\ldots,k-1$. In a fast batch it is
-\begin{equation}\label{eq:fast}
-  2,5,\ldots,3a-1,\quad 0,3,\ldots,3a,\quad 1,4,\ldots,3a-2.
-\end{equation}
-These are the nonzero multiples of the speed, taken successively modulo $r=k+1$, with one subtracted from each representative. Both speeds are units modulo $r$. Each visit advances that cut by one and exchanges the mobile with its resident. At a prefix of a batch the physical cuts have coordinates
-\begin{equation}\label{eq:physical}
- q_i+t+\epsilon_i\pmod M,
-\end{equation}
-where $t$ counts completed batches and $\epsilon_i$ indicates whether slot $k-1-i$ has already been visited. The row moves realizing these visits and their closure are those of~\cite{prev}. Distinct shapes selected on the same line must share at most $k-2$ physical cuts for \emph{all} pairs of prefixes and translations.
-
-\section{Distinguishing placements with one erasure}
-
-\subsection{Allowing an interval of sums}
-Set $h=\ceil{M\log(3r)/d}$ and $L=10^6r$. Bins have length $L$, with the last one possibly shorter. We use zero-sum shapes as seeds. The gap at the mark lies in $[h,2h]$, every other gap is at most $h-30r$ and each ordinary cut has distance more than $9$ from the bin boundaries. We require the prefix counts to have discrepancy at most $13\sqrt r-1$ from uniformity. As in~\cite{prev}, to prevent a false match of two marks we exclude seeds with an interior index $i$ for which both
-\[
- q_{i+1}-q_{i-1}\ge h-4,\qquad
- q_i+kq_{i+1}\bmod M\in[-2h-10r,10r]\bmod M .
-\]
-Here and below distances on $\Z/M\Z$ are circular distances. For ordinary $i\ne j$ we require $2q_i-q_j$ to be farther than $6L+32$ from zero. We also require $\lambda(q_i-q_j)$ to be more than $2^{70}r$ from zero for $i\ne j$ and $\lambda=1,-(r-2)$. This last condition applies also at the mark. Both multipliers are units. Only $O(r^2)$ comparisons require these wider separations.
-
-For clarity, the population estimate is as follows. Draw $d$ labelled coordinates in $[0,M-h)$ and append the coordinate making their sum zero modulo $M$. The truncation costs a factor of at most $3r/.976$ by the estimate of~\cite{prev}. At least $.60$ of the draws pass the gap, bin, exception and separation tests. Each new separation estimate counts the values of a linear form in a short interval, using total width $O(r^3)$. The proof library also excludes coincidences within $32$ between distinct ordered differences when the first entry is one of two designated labels before sorting. Its total width is $O(r^3)$. These two designated cuts suffice for the comparison of two almost complete matches on a single shape. At least one survives the deletion. Comparing that cut with any other survivor fixes a difference to within four, so its two indices must match. This is the property \texttt{Wide} in \texttt{Quantitative.Spikes}. For the bin test each of $O(r)$ coordinates loses a fraction $O(1/L)$. In the scaled test both multipliers are units. The discrepancy test loses at most another $1/9$ of the draws. These estimates, with constants valid for $M\ge2^{120}r^3$, are in \texttt{Round4.SeparatedPopulation}, \texttt{Round4.CountedCatalogue} and \texttt{Round4.SectionOne}. Sorting costs at most $(d+1)!$. Thus there are at least $M^d/(7r(d+1)!)$ seeds.
-
-For each $0\le j<\floor{(d+1)/8}$ increase the first $j$ ordinary coordinates by one. The sum modulo $M$ recovers $j$, after which the seed is determined. This gives a family $\mathcal Q_0$ of shapes with
-\begin{equation}\label{eq:raw}
- |\mathcal Q_0|\ge\frac{M^d}{112(r-2)!},\qquad
- 0\le \beta(q):=\Big(\sum_iq_i\Big)\bmod M\le (k-1)/8.
-\end{equation}
-The discrepancy increases by at most one, since cuts are distinct. Margins of $7$, small gaps at most $h-29r$, scaled separation $2^{68}r$ and separation $6L+20$ in the test on $2q_i-q_j$ remain. In the exceptional-index test we can use $h-3$ and $8r$ in place of $h-4$ and $10r$. The proofs of preservation and injectivity are in \texttt{Radius.SeedMotion} and \texttt{Radius.Seeds}.
-
-\subsection{Two further conditions on a shape}
-
-Take $y=(y_1,\ldots,y_k)$, distinct sites in $\{1,\ldots,M-1\}$. For purposes of the following calculation write the sites in increasing order with indices $0,\ldots,k-1$. Set
-\[
- \sigma_y(u)=\sum_{i=0}^{k-1}(-1)^i\mathbf 1_{u\le y_i}
- \quad (0\le u<M),\qquad V=128 S_0\ell.
-\]
-Each such signed sum has absolute value at most one. The following conditions will be used at different stages of the argument.
-
-\begin{lemma}\label{lem:retain}
-There is a subfamily $\mathcal Q\subseteq\mathcal Q_0$ of size at least $M^d/(224(r-2)!)$ in which every $q$ has the following properties.
-\begin{enumerate}
-\item For $\lambda=1,1-k$ each circular interval of radius $2^{68} B_r$ contains at most $64$ of the $\lambda q_i$, including the mark.
-\item Draw $y$ by a uniform injection of $k$ labels into the nonzero sites. Except with probability at most $r^{-6}$,
-\begin{equation}\label{eq:steady}
- \left|\sum_{i=1}^{k-1}\big(\sigma_y(q_i+t)-\sigma_y(q_i)\big)\right|< V
- \quad\text{for every } t\in\Z/M\Z.
-\end{equation}
-All arguments of $\sigma_y$ are reduced modulo $M$.
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-First replace the $k-1$ ordinary positions by independent uniform sites, allowing repetitions. Fix $y$ and $t$. The function
-\[
- g(u)=\frac{\sigma_y(u+t)-\sigma_y(u)}{2S_0}
-\]
-has mean zero by translation and absolute value at most $1/S_0$. For $|x|\le1$, $e^x\le 1+x+x^2$, so $\E e^{g(u)}\le e^{1/S_0^2}$. For the sum over all positions the exponential moment is at most $e$, as $k-1\le S_0^2$. The probability that the sum reaches $64\ell$ is at most $e^{1-64\ell}\le r^{-32}$. Apply the same argument to $-g$ and sum over the $M$ translations. This bounds the failure probability of \eqref{eq:steady} by $2M r^{-32}$.
-
-For the first condition fix a multiplier and an interval. Its inverse image $I$ has size at most $2^{69} B_r+1$. We have $rS_0|I|\le M$ by $S_0^2\le4r$ and \eqref{eq:ample}. Give a sampled coordinate weight $S_0$ inside $I$ and $1$ elsewhere. The mean weight is at most $1+1/r$. The expected product is at most $e<4$. If the first condition fails, at least $64$ ordinary positions are in $I$ and the product is at least $S_0^{64}\ge r^{32}$. The failure probability for a fixed multiplier, summed over all possible interval centers, is at most $4M r^{-32}$.
-
-Transfer each of these estimates to $\mathcal Q_0$. Each bad shape yields $(k-1)!$ distinct bad tuples by permuting the ordinary entries. Sorting and restoring the mark recovers the shape, so all these tuples are distinct across shapes. By \eqref{eq:raw} the transfer costs a factor at most $112M$. Thus the fraction of bad shapes in each estimate is at most
-\[
- 448 M^2 r^{-32}\le r^{-20}.
-\]
-This holds for each fixed $y$. Average over $y$ and discard the at most $r^{-14}$ fraction with failure probability greater than $r^{-6}$. Discard the two exceptional families from the first estimate as well. At least half the shapes remain. The finite estimates are formalized in \texttt{Crest.Deviation}, \texttt{Crest.Stripes}, \texttt{Crest.Transfer}, \texttt{Crest.Occupancy} and \texttt{Crest.Prune}.
-\end{proof}
-
-\subsection{A checksum from a grid path}
-Use the first $k+1$ vertices $P_0,\ldots,P_k$ of a path through the integer grid $\{0,\ldots,b-1\}^{J+2}$ which visits each vertex once with unit steps. For instance, use the low base-$b$ digit of the index $i$ in its natural order if $\floor{i/b}$ is even, and reflected about $(b-1)/2$ otherwise. Apply the same rule recursively to $\floor{i/b}$ for the remaining coordinates. This gives the required path by induction on dimension.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=.67]
-\foreach \i in {0,...,4} {
-  \draw[navy,line width=1.3pt] (0,\i)--(4,\i);
-}
-\draw[navy,line width=1.3pt] (4,0)--(4,1) (0,1)--(0,2) (4,2)--(4,3) (0,3)--(0,4);
-\foreach \i in {0,...,4} \foreach \j in {0,...,4} {
-  \pgfmathtruncatemacro{\idx}{5*\j+((mod(\j,2)==0)?\i:4-\i)}
-  \fill[white] (\i,\j) circle (.25);
-  \node[navy,font=\small] at (\i,\j){\idx};
-}
-\draw[jade,very thick] (1.5,2) ellipse (1.82 and .38);
-\begin{scope}[shift={(7,0)}]
-\draw[black!30,step=1] (-.3,-.3) grid (4.3,4.3);
-\draw[navy,line width=1.5pt] (1,2)--(2,2);
-\draw[jade,line width=1.2pt] (0,2)--(3,2);
-\foreach \p in {1,2} \fill[navy] (\p,2) circle (.11);
-\foreach \p in {0,3} \draw[jade,line width=1.1pt,fill=white] (\p,2) circle (.13);
-\fill[black] (1.5,2) circle (.055);
-\node[align=center,fill=white,font=\small] at (2,3.5) {Same midpoint};
-\node[align=center,fill=white,font=\small] at (2,.6) {Squared distances $1$ and $9$};
-\end{scope}
-\end{tikzpicture}
-\caption{In two dimensions the vertices numbered $10,11,12,13$ give two pairs with the same sum. A squared-norm check distinguishes the middle step from the outer pair.}
-\end{figure}
-
-Write $Q=4(J+3)b^2$ and define
-\[
- V_i=(P_i\bmod 2b,\ \|P_i\|^2\bmod Q),\qquad
- T_i=(i\bmod 2,\ (-1)^{i+1}V_i).
-\]
-The first entry of $T_i$ is stored in $\Z/Q\Z$ as the integer zero or one. The second lies in $(\Z/(2b)\Z)^{J+2}\times\Z/Q\Z$. Every element of this group is killed by $Q$. Our checksum is
-\[
- \mathcal C(q)=\sum_{s'=0}^2(-1)^{s'}\sum_{t=0}^{a-1} q_{k-1-(3t+s')}(T_{t+1}-T_t).
-\]
-
-\begin{lemma}\label{lem:step}
-If $T_j-T_i=w(T_{a+1}-T_a)$ for an integer $w$, then $i=j$ or $\{i,j\}=\{a,a+1\}$.
-\end{lemma}
-\begin{proof}
-The first coordinate determines $w$ modulo $Q$ since the first coordinate of a step is $\pm1$. For equal parities of $i,j$, this gives $V_i=V_j$, hence $i=j$. For opposite parities, the sign in the second coordinate gives
-$V_i+V_j=V_a+V_{a+1}$. These sums lift without wrap since $2(b-1)<2b$ and $2(J+2)(b-1)^2<Q$. Thus the pairs have equal vector sums and equal sums of squared norms. The identity
-\[
- \|x-y\|^2=2(\|x\|^2+\|y\|^2)-\|x+y\|^2
-\]
-makes both pairs unit steps. A unit step in an integer grid is determined up to orientation by its midpoint. Indeed the unique half-integral coordinate gives its direction.
-\end{proof}
-
-\subsection{Recovering the omitted position}
-Arrange the ordinary coordinates in three columns $A_{s',t}=q_{k-1-(3t+s')}$, $s'=0,1,2$ and $0\le t<a$. In each column record its first two and last two entries and its sum, all modulo seven. In addition to these fifteen residues and the grid checksum, record
-\begin{equation}\label{eq:tint}
- \tau(q)=\sum_{i=0}^{k-1}(-1)^i q_i \pmod r.
-\end{equation}
-We call $\tau$ the alternating color. Use two independent random maps $f_1,f_2$ from bin indices to $\{0,1\}$, with independent fair bits. Write $[x]=\floor{x/L}$. For each $i=1,2$ require
-\begin{equation}\label{eq:hash}
- f_i([q_i])=1,\qquad f_i([q_2-q_1])=0 .
-\end{equation}
-By the tests on $2q_1-q_2$ and $q_1$, each pair of arguments is distinct. Every raw shape passes with probability exactly $1/16$. Also record the single integer
-\[
- a(q)=\floor{\frac{4(k-1)q_1}{M}} .
-\]
-
-
-\begin{lemma}\label{lem:omission}
-Two shapes $q,v$ that pass \eqref{eq:hash}, agree on the recorded data and have $k-1$ common physical cuts must be identical.
-\end{lemma}
-\begin{proof}
-Choose $k-1$ common cuts as survivors and call the other cut in each list erased. We first show that the bare coordinates are close in order and the survivors match by index. Write $Q_i,V'_i$ for physical cuts. The physical mark is the unique cut with incoming gap at least $h-1$ before erasure. After erasing the mark the first ordinary cut has this property uniquely.
-
-If both marks survive they must coincide. Indeed, if they differ, the erased index $i$ of $q$ has to precede the other mark in the full list of $q$. Its deletion creates a second large gap, so $q_{i+1}-q_{i-1}\ge h-3$. In the list of $v$ the erased cut must similarly precede the mark of $q$. Put the latter mark at zero. The erased cut of $v$ is then in $[-h-1,0]$ modulo $M$. Summing the full lists and cancelling the survivors gives $q_i+kq_{i+1}\bmod M\in[-2h-8r,8r]\bmod M$. Here the discrepancies are the two biases, the unit shifts relative to each mark, and the shift at the new mark multiplied by $k$. This is precisely the excluded case (\texttt{Round4.ExceptionalErasure}). With coincident marks, surviving bare cuts differ by at most two. Summing and using \eqref{eq:raw} puts the two missing bare cuts within $3r$. The ordinary cuts are more than $6L$ apart and far from the mark. Thus all the matched bare coordinates, including the two erased ones paired together, are within $3r<L$ in the same linear order.
-
-If just the mark of $q$ is erased then $Q_1=V'_0$. Its next survivor $Q_2$ must be $V'_1$ or $V'_2$. Thus for some $i\in\{1,2\}$ we have $[q_2-q_1]=[v_i]$, since the coordinates differ by at most three modulo $M$ and $v_i$ has margin $7$. This contradicts \eqref{eq:hash}. The reverse case follows by symmetry.
-
-If both marks are erased, $Q_1=V'_1$ so all ordinary indices agree in order. Write $\delta_i,\eta_i$ for the respective prefix shifts relative to the marks. The mark of $v$ relative to that of $q$ is congruent to $s'=q_1-v_1+\delta_1-\eta_1$. Summing the ordinary cuts gives
-\[
- (k-1)s'\equiv \beta(q)-\beta(v)+\sum_i(\delta_i-\eta_i)\pmod M .
-\]
-Since the addresses $a$ agree, $|(k-1)(q_1-v_1)|<M/4$. The small terms sum in absolute value to less than $5k$. The congruence lifts to equality and gives $|s'|\le3$. Bare cuts are within five of one another and the bins agree.
-
-Write $U=v-q$ over the integers. The bound $|U_i|<L$, \eqref{eq:raw} and $kL+k<M$ give $|\sum U_i|\le k-1$. Off the missing index $j$ the entries have the form $c+\delta_i-\eta_i$ with a common integer $c$, since $2L+4<M$ prevents a wrap between indices. Here $\delta,\eta$ are the two prefix masks with their mark entries subtracted. If $j\ne0$ then $c=0$. If $j=0$, summing bounds $|c|\le3$. Thus every surviving entry recorded modulo seven is zero in $U$.
-
-On the three columns the difference, away from the possible erasure, therefore has the form
-\[
- C+\mathbf1_{t<x_s}-\mathbf1_{t<y_s},\qquad s=0,1,2,\quad 0\le t<a.
-\]
-The integer $C$ includes the difference of the mark bits. In each column the expression vanishes at the first two and last two places except possibly at the erasure. If $C\ne0$ this forces the interval on which the two indicators differ to cover all surviving places, so the assertion follows. Suppose $C=0$. Two cutoff triples $x,y$ are possible, each of one of the following forms.
-\begin{itemize}
-\item In a slow batch $x_2\le x_1\le x_0\le x_2+1$.
-\item In a fast batch $x=(0,0,u),(u,0,a)$ or $(a,u,a)$ for $0\le u\le a$.
-\end{itemize}
-These follow by deleting the marked slot from \eqref{eq:fast} or from the slow order.
-
-If either cutoff in a column is $0$ or $a$, the surviving end entries force equality throughout that column off the erasure. This deals with fast triples in different parts of their order. For a slow $x$ and a fast $y=(0,0,u)$, at least one of the first two columns has no erasure, so $x_2=0$. If $y=(u,0,a)$, the second and third columns force $x_1\le1$ and $x_2\ge a-1$, an impossibility. If $y=(a,u,a)$, the third column forces $x_2=a$ or $a-1$. In the latter case the erasure must be there, and $x_1$ is either $a$ or $a-1$. In either case the last two surviving entries in column one (numbered from zero) determine the cutoff. This proves the mixed case.
-
-For two slow triples, the contribution of a prefix to the grid signal is
-\[
- T_{x_0}-T_{x_1}+T_{x_2}-T_0=T_{x_0-x_1+x_2}-T_0.
-\]
-An erasure at row $v$ can change the difference of the two signals by an integer multiple of $T_{v+1}-T_v$. With no ordinary erasure the multiple is zero. By Lemma~\ref{lem:step} the two effective indices are equal or the endpoints of this edge. Within a slow triple each cutoff differs from its effective index by at most one. Hence the differences between corresponding cutoffs have magnitude at most three. On every column with no erasure they vanish because the column sums agree modulo seven. If a single column remains, the original three-term signal now reduces to a difference of its two $T$ values, up to sign. Lemma~\ref{lem:step} again forces equality except possibly in row $v$. For two fast triples in the same part of their order only one cutoff varies, so this last argument applies immediately.
-
-We have proved $U_i=0$ off $j$. The common alternating color then gives $U_j\equiv0\pmod r$, and the sum bound gives $|U_j|<r$. This completes the proof. See \texttt{Arrow.Profiles}, \texttt{Arrow.Cutoff}, \texttt{Arrow.Projection}, \module{Rigidity} and \module{Cell}.
-\end{proof}
-
-\subsection{Drawing catalogues}
-Put $N=\floor{2^{1100}r^2/A_*}$. The data other than $\tau$ and the binary tests fit into $N$ colors. Indeed, $q_1<h$ and $\log(3r)\le (J+2)\log(3b)\le3b^2$. There are at most $1+4(r-2)(h-1)/M\le32 b^4$ bin addresses. Since $J+3\le b$, the count of all colors is at most
-\[
- 32b^4\cdot 7^{15}(4b^3)^2(2b)^{J+2}=C_0 b^{J+13},\qquad C_0=32\cdot7^{15}\cdot16\cdot4.
-\]
-Multiplying by $A_*$ gives $C_0 b^{2J+2}=C_0 D^2\le2^{1100}r^2$. For each line, draw the two binary maps and independently a uniform color in $N$ possibilities and a uniform alternating color in $\Z/r\Z$. The catalogue consists of shapes passing the maps with these two colors. Use independent draws for different lines. The probability a given shape belongs to the catalogue is
-\begin{equation}\label{eq:prob}
- \rho=\frac1{16Nr}\ge\frac{A_*}{2^{1104}r^3} .
-\end{equation}
-Lemma~\ref{lem:omission} gives the required separation between different shapes in one catalogue. See \module{Palette}, \module{Dimensions} and \module{Supply}.
-
-\section{Obstructions in the background}
-
-Choose catalogues independently across lines. Fix one line, one of its shapes and a circular ordering of its roles. Place the guards by a uniform random injection. We use the following collision tests of~\cite{prev}. A collision means that two rows could use the same cyclic base. Either all foreign residents are guards of the fixed line, or the two lines meet and the common letter is stationary for both. The first possibility is excluded by deleting placements. In the second, call the other $r-1$ letters of the foreign line its private guards. A choice specifies a mobile private guard and a mark, which can be the common letter or a different private guard. A possible collision gives a \emph{flag} with a time in $\Z/M\Z$, the label of the common letter in our circular order and a cut index $j$ where it is required (slot $k-1-j$). We include the flags from all admissible prefixes before deciding how to route the batches.
-
-Write
-\[
- T=256P^2,\quad T_*=512P^2,\quad B_0=112r\ceil{\sqrt r},
- \qquad E=(J-1)J^2\cdot64\cdot90112 .
-\]
-We have $64E<P$ and $T_*+2\le\floor{\sqrt r}$. The former follows by induction from $64(a+2)^3\cdot64\cdot90112<2^a$ for $a\ge64$, applied with $a=J-2$. The latter follows directly from $s=J(J+1)$. A window consists of the times $x+t$ with $0\le t\le T$, modulo $M$. For each $z\in\Z/r\Z$ we test only flags with role index $i$ and cut index $j$ satisfying
-\begin{equation}\label{eq:eligible}
- k-j\equiv i+z+v\pmod r\qquad\text{for some }0\le v<T_*.
-\end{equation}
-This restricts each role to at most $T_*$ slots. Each eligible pair of role and slot has at most $T+1\le T_*$ possible time residues.
-
-\begin{lemma}\label{lem:light}
-For a fixed line, shape and circular order of roles, with probability at least $1/2$ over the guards and other catalogues, the following hold simultaneously.
-\begin{enumerate}
-\item The guard-only collision test fails.
-\item For every window and each of the $r$ tests, all eligible flags give at most $E$ distinct triples $(t\bmod r,i,j)$.
-\end{enumerate}
-\end{lemma}
-
-We prove this lemma in stages. A near pair consists of one of our cuts and a private guard of a given foreign line such that the guard is between zero and $T+1$ sites forward from the cut at the start of the window, before a prefix is advanced.
-
-\subsection{From times to alternating colors and back}
-Fix the window, a meeting line and a mobile--mark choice on it. All its flags have the same role label. Their cut indices $j$ take at most $64$ values. To see this, let $y_v$ denote the site of private guard $v$, let $u$ be the mobile and $\mu$ the mark, and put
-\[
- A_v=1-\mathbf 1_{v=u}-k\mathbf 1_{v=\mu},\qquad
- a=1-k\mathbf 1_{\mu\text{ shared}}.
-\]
-The discrepancy and sum conditions give the coarse test of \texttt{Round4.FlagWitness},
-\[
- \left\|a(x+t+q_j)+\sum_v A_v y_v\right\|_M\le B_0 ,
-\]
-where $\|\cdot\|_M$ is distance to zero modulo $M$. Subtracting two tests for cut indices $j,j'$ places $a(q_j-q_{j'})$ within $2B_0+rT\le 2^{68}B_r$ of zero modulo $M$. Fix one witness $j'$. The bound on the number of scaled coordinates in any such interval gives at most $64$ possibilities for $j$. We can now fix $j$ as well.
-
-Suppose the window has at most ten near pairs for this line. In the coordinates of our background, a potential witness at time $x+t$ has cuts
-\[
- z_i=(q_i+x)\bmod M,\qquad c_i=(z_i+t+\epsilon_i)\bmod M .
-\]
-We allow arbitrary Boolean $\epsilon_i$ here. Record whether each cut that can wrap past the origin has done so, and for each near pair record the comparison $c_i\le y_v$. At most one cut can wrap, and there are at most ten near pairs. For a fixed assignment of these at most eleven bits, every comparison $c_i\le y_v$ is determined. Indeed a change without a wrap would require a near pair. The order of the cuts is fixed as well.
-
-The rank calculation of~\cite{prev} before the foreign threshold insertion is particularly useful here. Set $a_u=c_j$ and $a_v=y_v$ for $v\ne u$. The ranks are
-\[
- f_v=a_v-\#\{l:y_l<a_v\}+
- \begin{cases}
- \#\{i\ne j:c_i<a_v\},&v=u,\\
- \#\{i\ne j:c_i\le a_v\},&v\ne u .
- \end{cases}
-\]
-These count background sites after removing the private guards and inserting the other cuts, with cuts preceding guards in ties. The foreign coordinates are obtained by adding one on a suffix of the ranks in increasing order, then reducing modulo $M$. For a flag they agree as a set with a translated prefix of the foreign shape. This is the necessary condition \texttt{SingleTime} in \texttt{Round4.SingleTimeLists}.
-
-For a vector of ranks let $\alpha(f)$ be the alternating sum in increasing order modulo $r$. At a witness the ranks differ pairwise by more than $2(T+1)$. In fact the foreign cuts have circular distances greater than $6L+20$ before the prefix changes. Undoing the prefix and the threshold insertion costs at most two in a difference. Translation modulo $M$ changes an alternating sum only by a sign, because $k$ is even, $r\mid M$, and sorting after translation cyclically shifts the order. The threshold suffix costs at most one in the alternating sum. A slow prefix costs at most one as well. A fast prefix consists of at most three progressions of stride three. The signs alternate on each progression, so its total cost is at most three. The formalization uses a bound of four for either order. At a terminal wrap, a further cyclic shift only affects the sign. Thus, writing $\tau$ for the common color of the foreign catalogue,
-\[
- \alpha(f)\in\{\pm\tau+e:-5\le e\le5,\ e\in\Z\}.
-\]
-
-Now fix the recorded bits and $\epsilon_j$. All ranks except $f_u$ are constant, and $f_u$ is a constant plus $t$. Relative to any witness with these bits its variation is at most $T$, so the sorted order is unchanged. Consequently the alternating sum determines $t\bmod r$ uniquely. We have at most $2^{11}\cdot2\cdot22=90112$ residues per choice and slot. Moreover, for a \emph{fixed} time residue and fixed mobile and slot, the same calculation works backwards. There are at most $90112$ compatible foreign alternating colors. This bound includes every possible foreign mark because the relation between $\alpha(f)$ and $\tau$ already allows both signs and every cyclic shift. Consequently there are at most $90112T_*$ colors for a foreign mobile and slot in any eligibility test. These statements are proved in \texttt{Radius.Calendar}, \texttt{Radius.Forecast} and \texttt{Radius.Tints}.
-
-\subsection{Five probability bounds}
-We delete a placement for any event in the table. The bounds include all foreign lines, windows and tests. In the third row we require a possible collision on a line passing the first two checks, and in the last row only contributions with at most ten near pairs need to be counted. The last two rows refer to the case of a shared stationary letter.
-\[
-\begin{array}{@{}lc@{}}
- \toprule
- \text{Event}&\text{Probability at most}\\
- \midrule
- \text{Failure of \eqref{eq:steady} on some line}&r^{-4}\\
- \text{At least 11 near pairs on a line in a window}&2W(r^2(T+2))^{11}/m^{10}\\
- \text{Guard-only collision passes both tests}&2^{20}r^3\ell/m\\
- \text{More than $J^2$ choices on a line in a test}
-   &2rW(P^5r^3)^{J}/m^{J-1}\\
- \text{At least $J$ lines with eligible flags in a test}
-   &4r(P^5Wr)^{J}/m^{J-1}\\
- \bottomrule
-\end{array}
-\]
-
-\paragraph{Averaging over private guards.}
-The restriction of the original injection to the $k$ private guards of a specified line is uniform. Indeed, the number of choices for all remaining names is a falling factorial depending only on $k,G,M$. So \eqref{eq:steady} fails for some line with probability at most $D^2 r^{-6}\le r^{-4}$, by Lemma~\ref{lem:retain}. The choices for different lines need not be independent. See \texttt{Crest.Uniform}.
-
-\paragraph{Guard-only collisions.}
-If all foreign residents are guards of our line, the common letter must be the foreign mobile. It is forced because every pair of lines meets. Only the mark on the other line remains to be chosen. There are at most $D^2r$ choices. For a fixed choice the guard-only test of~\cite{prev} requires the sum condition of radius $B_0$ and an empty arc of length $h-4r$ before the mark. The bound per choice is $80\sqrt r/m$ by \texttt{Round4.DisjointScreenBudget}, using $r(4r+G+2)/M\le .009$.
-
-Keep the foreign line fixed. Summing the preceding bound over its possible marks gives probability at most $80rS_0/m$ for an event that depends only on the guard injection. To use the second test, list the private sites of this line as $y_0<\dots<y_{k-1}$ and put
-\[
- C_y(q)=\sum_{i=0}^{k-1}(-1)^i(y_i-i)+\sum_{l=0}^{k-1}\sigma_y(q_l).
-\]
-This is determined before the time of a possible collision is chosen. We claim that a collision outside the first two events in the table requires
-\begin{equation}\label{eq:color}
- C_y(q)\equiv\pm\tau+e\pmod r,\qquad |e|\le V+28.
-\end{equation}
-
-To check the claim erase the foreign labels in the present row and temporarily omit our mobile. Erasure removes the $k$ guards as well as the shared letter if it is a resident at some slot $j$. If our own mobile is shared, take $j$ to be absent. With $c_l=(q_l+t+\epsilon_l)\bmod M$, the ranks of the erased guards are now
-\[
- f_i=y_i-i+\#\{l:l\ne j,\ c_l\le y_i\}.
-\]
-They are nondecreasing, since $y_i-i$ is nondecreasing. Putting back our mobile adds at most one on a suffix. After this operation the ranks agree modulo $M$ with the foreign resident cuts, up to a common translation. Indeed, each rank counts just the foreign background letters preceding one particular resident. Rotating the word changes all such counts by the same amount modulo $M$. This argument also gives the bound $M$ on the ranks after insertion, since exactly $M$ letters survive. The foreign cuts have circular separation greater than two, so the ranks $f_i$ are distinct. Hence their alternating sum is in $\{\pm\tau+e:|e|\le5\}$ modulo $r$ by the same argument as for the flags. The possibility of the rank $M$ at the last guard only entails a cyclic shift. See \texttt{Crest.Static} and \texttt{Crest.Palette}.
-
-Compare this alternating sum with $C_y(q)$. Each cut contributes $\sigma_y(c_l)$, except for the possibly omitted cut, at cost at most one. Translating all the ordinary positions changes their total contribution by less than $V$ by \eqref{eq:steady}. Translating the mark costs at most two. Finally, the unit updates change a contribution only when a cut meets a private guard before advancing. This includes wraparound because $\sigma_y(0)=0$ for even $k$. At most ten cuts are affected by the near-pair bound in the window beginning at $t$, at a cost of at most two each. This proves \eqref{eq:color}. See \texttt{Crest.Orbit} and \texttt{Crest.Signal}.
-
-There are at most $2(2V+57)\le 2^{11}S_0\ell$ possible colors in \eqref{eq:color}. Conditional on the guards, the foreign color is uniform. Thus summing over lines gives
-\[
- D^2\frac{80rS_0}{m}\frac{2^{11}S_0\ell}{r}
- \ \le\ \frac{2^{20}r^3\ell}{m}.
-\]
-The first test is used only to bound the probability over guard injections. No independence between the two statistics on those injections is needed. See \texttt{Crest.Line} and \texttt{Crest.Joint}.
-
-\paragraph{Near pairs.}
-The forward arcs of length $T+1$ starting at different cuts are disjoint by separation. Thus eleven pairs involve eleven distinct private guards. For specified pairs, exposing their guard sites successively costs at most $((T+2)/m)^{11}$. There are at most $r^{22}$ lists of pairs, at most $W$ lines and at most $2m$ starts. This is \texttt{Radius.Touch}.
-
-\paragraph{Many choices on one line.}
-Different choices of mobile and mark give different coefficient rows $(A_v)_v$. On any $a$ columns there are at most $(a+1)^2$ restrictions, because each of $u$ and $\mu$ either lies on one of the columns or outside them. If there are at least $J^2+1$ choices, select $J$ columns successively. At each step choose two rows agreeing on all columns already selected and pick a new column on which they differ. The $J$ differences give a triangular minor with nonzero diagonal. Multilinearity supplies a nonzero minor on original rows (\texttt{Radius.Rows}).
-
-We need a tight estimate on the joint probability of these tests. Work first in the reference coordinates of~\cite{prev}. With $a=1$ for a private mark and $a=1-k$ for a shared mark, define
-\[
- F_j(y)=y-\#\{v:y_v<y\}+\#\{l\ne j:z_l<y\}.
-\]
-Write $A_v$ for the row entry at $v$. A necessary condition on the reference coordinates is
-\begin{equation}\label{eq:rank}
- \left\|a(q_j+x)+\sum_v A_v F_j(y_v)\right\|_M
- \le 10k+|a|(d+5+T),
-\end{equation}
-This follows by comparing ranks at the actual prefix with the window start, using the sum bound in \eqref{eq:raw}. See \texttt{Round4.NativeWindows}. The coarse $B_0$ test gives a bound on the number of slots. The more precise condition \eqref{eq:rank} uses the positions of other guards inside the definition of each variable. Treating it as a linear form on the original guard sites would lose precision.
-
-Fix the guard sites off the $J$ columns of the minor. Let $Y$ be the set of fixed sites of the private guards and let $I$ be any fixed set of $|Y|$ of our cut indices. Make the change of variables
-\[
- Z(y)=y-\#\{v\in Y:v<y\}+\#\{l\in I:z_l<y\}.
-\]
-It is strictly increasing on the available sites and takes values in $[0,M)$ there. Indeed, deleting the sites in $Y$ leaves the usual increasing rank on the remaining sites, and we reinsert just as many cuts. It differs from $F_j$ by at most $J+1$ for every $j$. The same map therefore works for every row of the minor, at a total cost in radius of at most $2(J+1)r$ per row by $\sum_v |A_v|\le2r$.
-
-Conditional on the other guards, the map on the selected coordinates is injective. The modular minor estimate of~\cite{prev} bounds the joint probability by the product of the enlarged side lengths divided by $m^{J}$. In using this estimate one adds the row norm on the selected columns plus one to the radius. Only a nonzero integer determinant is needed. In particular the estimate applies for composite $M$. The conditional change of variables still allows this bound because the numerator just counts all possible tuples in the new coordinates, and the denominator counts at least $m^{J}$ available tuples in the original coordinates. See \texttt{Radius.Ranks}, \texttt{Radius.Encoded}, \texttt{Radius.Change} and \texttt{Radius.Minor}.
-
-With $B_1=32Pr$, the resulting sides are at most $8B_1$ for a private mark and $8rB_1$ for a shared one. For each line and test its shared role and the base $z$ are fixed. Thus \eqref{eq:eligible} allows at most $T_*$ slots. Summing over mobile, mark and slot costs at most $16r^2 T_* B_1=2^{18}P^3r^3\le P^5r^3$ per row. The factor for all starts, tests and foreign lines is at most $2mrW$. This proves the fourth row.
-
-\paragraph{Many foreign lines.}
-Fix $J$ distinct foreign lines and specify our slot and the mobile on each. The local test for each uses \eqref{eq:rank} and an empty arc of length $h-4r-2T$ before a possible mark, with its location adjusted for the window if the mark is shared. On each line there are at least $r-J$ private names on none of the other specified lines. Thus we may expose the other names and test this line even after imposing all the conditions on the preceding lines.
-
-For precision, the guard estimate used in \texttt{Round4.MobileProbability} takes the radius in \eqref{eq:rank} plus $3k$. Its side is at most $2^{66}r$ or $2^{66}r^2$ according as the mark is private or shared. For each fixed mark the empty arc saves a factor $r$ in the conditional bound, using $r(4r+2T+G+2)/M\le1/4$. One remaining guard supplies the sum test with denominator $m$. Summing over all possible marks gives at most $2^{67}r/m$ for a line. Hence the simultaneous bound for these local tests is $(2^{67}r/m)^J$. The empty-arc test can lose up to $\floor{\sqrt r}$ fresh names. The extra loss changes its upper bound by a factor of at most $\exp(O(\log r/\sqrt r))$, absorbed in the constants. This is the variable-size version of the conditioning argument of~\cite{prev}, in \texttt{Round4.SixteenBlocks}.
-
-Now condition on the entire guard injection. The compatible alternating colors are determined as sets of size at most $90112T_*$, while the colors actually drawn on the distinct lines remain independent and uniform. Thus the joint cost of the two restrictions is bounded by
-\[
- \left(\frac{2^{67}r}{m}\right)^J
- \left(\frac{90112T_*}{r}\right)^J
-   =\left(\frac{2^{67}\cdot 90112 T_*}m\right)^J.
-\]
-We used the uniformity of the colors \emph{drawn} on the lines, with no assumption about the distribution of colors within $\mathcal Q$. Each line with its mobile and slot has at most $WT_*r$ possibilities by \eqref{eq:eligible}. There are $Mr\le 2mr$ window and test pairs. Using $2^{67}\cdot90112T_*^2\le P^5$ proves the last row (\texttt{Radius.Independent} and \texttt{Radius.Lines}).
-
-\begin{proof}[Completion of the proof of Lemma~\ref{lem:light}]
-Under \eqref{eq:ample} the first probability is at most $.05$, the other four at most $.005$ each. Indeed, $W\le r^2$, so the last two numerators are each at most $4P^{5J}r^{3J+3}$, and $800P^{5J}\le P^{12(J-1)}$. The near-pair estimate uses $T+2\le T_*$, $400T_*^{11}\le P^{120}$ and $m\ge P^{12} r^3$. The third row uses $m\ge P^{12}r^3\ell$. Outside the deleted events, for each window and test at most $J-1$ lines each contribute at most $J^2$ choices of mobile and mark, each choice gives at most $64$ slots, and at each such slot there are at most $90112$ residues. The product is $E$. See \module{Windows}, \module{Survive} and \texttt{Radius.Sparse}.
-\end{proof}
-
-\section{Changing speed while keeping the assignments distinct}
-
-Let role zero denote the mobile and let role $i+1$ be slot $i$. A batch of speed $b\in\{1,3\}$ exchanges the mobile successively with the residents in roles $b,2b,\ldots,kb$ modulo $r$. It rotates the whole assignment by $b$. At a partial batch each visited slot already has its final label, and every other slot still has its initial label. Thus at a slot which has advanced $t$ times one can read its label from the phase at the whole-batch boundary $t$. This remains true if the present prefix has just visited that slot. We write $\phi(t)$ for the phase as an integer, reducing modulo $r$ when assigning letters.
-
-\subsection{A schedule for each initial offset}
-
-Fix the circular order of the letters on the line, giving them indices $i\in\Z/r\Z$. A letter of index $i$ is at role $i+\phi(t)$ at time $t$. Put
-\[
- w=32P^2,\qquad c_0=r\floor{M/(rw)} .
-\]
-Divide the $M$ batches into $c_0$ consecutive intervals of lengths in $[w,2w]$ differing by at most one. Write $x_l$ for the start of interval $l$, with $x_0=0$ and $x_{c_0}=M$. For each $u$ with $0\le Hu<r$ make the following choices independently. At interval $l$ use the base phase
-\[
- z_l=Hu+x_l+2lP .
-\]
-Consider local times $0\le t\le 2w$ and deviations $0\le e\le4P+3$. A possible hazard is a flag at $x_l+t$ with
-\begin{equation}\label{eq:hazard}
- k-j\equiv i+z_l+t+e\pmod r .
-\end{equation}
-All such flags pass \eqref{eq:eligible} since $2w+4P+3<T_*$. Their time residues are the actual local times since $T<r$. For each triple in Lemma~\ref{lem:light} there is at most one $e$ in this range. Collect the values $\floor{e/2}$ in $S_l$, so $|S_l|\le E$. Among the $E+1$ disjoint intervals of $2P$ batches starting at $1+2Pj'$ for $0\le j'\le E$, some interval $[L_l,L_l+2P)$ is free of hazards. All lie strictly inside the first $w$ batches.
-
-Choose a number $0\le p_l<P$ for every boundary, avoiding both $p_l\in S_l$ and $P+p_l\in S_{l-1}$ with cyclic subscripts. This is possible since $2E<P$. Take $p_{c_0}=p_0$ and set $K_l=P+p_{l+1}-p_l$, so $0<K_l<2P$. Beginning at $L_l$ run exactly $K_l$ fast batches. Use slow batches everywhere else. More explicitly the phase throughout interval $l$ is
-\begin{equation}\label{eq:program}
- \phi(x_l+t)=z_l+t+2p_l+2\min\{K_l,\max(0,t-L_l)\}.
-\end{equation}
-The formulas agree at the boundaries. Both the first and last batches are slow, and $\phi(M)-\phi(0)=M+2Pc_0$ is a multiple of $r$.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=.54cm,y=.34cm]
-\fill[gray!10] (0,0) rectangle (18,16);
-\draw[gray!50] (0,8) -- (18,8);
-\foreach \x/\y in {4/2,8/12,9/4,13/14,2/10,15/6,17/2} {
-  \draw[red!70!black,thick] (\x-.14,\y-.24)--(\x+.14,\y+.24)
-  (\x-.14,\y+.24)--(\x+.14,\y-.24);
-}
-\fill[jade!12] (5,0) rectangle (8,16);
-\draw[navy,ultra thick] (0,4)--(5,4)--(7,10)--(18,10);
-\draw[jade,dashed,thick] (5,0)--(5,16) (8,0)--(8,16);
-\draw[gray,->] (0,0)--(18.6,0) node[right,black] {$t$};
-\draw[gray,->] (0,0)--(0,16.6) node[above,black] {excess phase};
-\node[left] at (0,4) {$2p_l$};
-\node[right] at (18,10) {$2P+2p_{l+1}$};
-\node[below] at (5,0) {$L_l$};
-\node[below] at (8.6,0) {$L_l+2P$};
-\node[navy,above] at (13,10) {slow};
-\node[navy,above] at (2.5,4) {slow};
-\node[navy,rotate=62,above] at (6,7) {fast};
-\end{tikzpicture}
-\caption{Schematic plot of $\phi(x_l+t)-z_l-t$. Crosses indicate forbidden values. The shaded band is long enough for any of the possible climbs. The two horizontal levels are chosen at successive boundaries.}
-\end{figure}
-
-A flag at $x_l+t$ has to be avoided both before and after the batch. During the fast part this holds by the empty interval. Before that part either possible deviation has integer half $p_l$, and after it the half is $P+p_{l+1}$. Both are excluded from $S_l$. This proves avoidance at every prefix. See \texttt{Arrow.Hazards}, \texttt{Arrow.Clock} and \texttt{Arrow.Launch}.
-
-\subsection{Comparison at one or two heights}
-
-Choose a common first letter when representing each circular order. Retain a single parity class of these representatives, keeping at least half of the $(r-1)!$ choices. For each such representative use all $r/H$ nominal offsets $Hu$. In particular the indexing is by $Hu$, even though the actual initial phase includes $2p_0$.
-
-\begin{lemma}\label{lem:sync}
-Two rows with the same shape and background that give the same cyclic base have the same representative and the same nominal offset.
-\end{lemma}
-\begin{proof}
-The comparison of physical cuts in~\cite{prev} identifies the resident and the height (number of advances modulo $M$) at each slot except possibly one. Indeed at most one resident can be the other mobile. For a common resident, deleting the line letters gives the same background gap, and the correspondence of surviving cuts of this shape is diagonal. See \texttt{Round4.SameShapeRows} and \texttt{Arrow.Same}.
-
-The matched heights are either all the same or include two consecutive values. In the first case the phase difference between the schedules at the observed heights is constant modulo $r$, by closure even across the end. In the second, the earlier height modulo $M$ is determined because $M\ge3$, and the two prefix masks agree away from the possible exception. A slow and a fast prefix cannot agree there with both a visited and an unvisited slot among the matches. Indeed if the fast prefix is in its first run, it has visited a slot at least $2$ while missing $0$ and $1$. In the middle run it contains all slots $2\bmod3$ and no slot $1\bmod3$, giving two disjoint inversions with the slow order. In the last run it contains both $k-2$ and $k-1$, above every slot it still misses. The first and last arguments use a matched visited or unvisited slot respectively. Thus the two batches have equal speeds and the phase difference is again constant.
-
-For all but at most two letters the indices in the representatives now differ by a common translation modulo $r$. Such a translation is even because $r$ is odd. After it is applied, the two index permutations have the same sign and agree except on at most two entries. They agree everywhere, since a transposition has odd sign. The common first letter forces the translation to be zero.
-
-By \eqref{eq:program}, at any whole-batch height in interval $l$ the phase minus $x_l+t+2lP$ belongs to $[Hu,Hu+4P]$. These intervals are disjoint modulo $r$ since $H\mid r$ and $4P<H$. Equality at even one matched height implies equality of $u$. The schedule for that choice is fixed. See \texttt{Arrow.Uniform}, \texttt{Arrow.Translate} and \texttt{Arrow.Circle}.
-\end{proof}
-
-\subsection{The cost of traversing the cuts}
-
-Put $B=M+k$ and $\lambda(i)=q_{k-1-i}+k-1-i$. If slot $i$ follows slot $g$ in the full list of visits and the row construction performs $v$ ordinary moves between them, then
-\[
- v+\lambda(g)\ \ge\ \lambda(i)+B\mathbf1_{g<i}.
-\]
-In the circular list of the background and the $k$ residents the new target is reached by scanning forward from the preceding target. Its unadvanced position is $\lambda(i)$ in this list. Within a batch, the cuts already advanced have moved by one. At a batch boundary all have advanced and the common origin moves by one. Accounting for the departing slot gives the stated bound in both cases. A strict increase of slot number crosses the origin. The exact statement for the row renderer, including the last gap, is \texttt{Arrow.Descent}.
-
-Within a slow batch all $k-1$ comparisons increase. A fast batch loses exactly two. The sum of the speeds is $\phi(M)-\phi(0)$. Summing the inequality over consecutive visits and allowing $B$ for the initial potential therefore gives at least
-\[
- B\big(kM-(\phi(M)-\phi(0))-1\big)
- \ \ge\ (k-1-1/25)M^2
-\]
-ordinary moves, since $1+2Pc_0\le M/25$. Each such move gives a row. The formal row count also includes the visits. See \texttt{Arrow.Charge} and \texttt{Arrow.Cost}.
-
-\section{Counting rows and assembling the word}
-
-\begin{proof}[Proof of Proposition~\ref{prop:block}]
-For each surviving choice of a circular ordering we retain every nominal offset divisible by $H$. Lemma~\ref{lem:sync} gives the separation needed in the contour construction. Different shapes are separated by Lemma~\ref{lem:omission}. For different lines, guard-only collisions have been excluded and every flag avoided. The row construction and its rules for splitting into connectors are those of~\cite{prev}, now with the two orders. Each contour contributes at least $(r-2-1/25)M^2$ rows, charge $2(r-1)M$ and at most $2(r-1)^2$ connectors. See \texttt{Arrow.Source} and \texttt{Round4.ContourInventory}.
-
-Selection of a given shape on its own line is independent of its guard placement and all other catalogues. By \eqref{eq:prob} and Lemmas~\ref{lem:retain} and~\ref{lem:light} the expected number of contours is at least
-\begin{align*}
- & D^2 U(m,G)\,\frac{M^{r-3}}{224(r-2)!}\,
-   \frac{A_*}{2^{1104}r^3}\,\frac12\,\frac{r!}{2H}\\
- &\qquad=\frac{A_*D^2 U(m,G)M^{r-3}(r-1)}{224\cdot2^{1105}\cdot 2H\,r^2}.
-\end{align*}
-Some simultaneous choice of the catalogues attains at least this many contours. In dividing the row count by $U(m,W)=U(m,G)U(M,r)$ each of
-\[
- \frac mM,\qquad \frac{M^r}{U(M,r)},\qquad
- \frac{(r-1)(r-2-1/25)}{r^2}
-\]
-is at least $.99$. In the middle use $\prod_{i<r}(1+i/M)^{-1}\ge1-\sum_{i<r}i/M$. By \eqref{eq:pars}, $A_*/H\ge A/2$. Now $.99^3\,2^{1180}>224\cdot2^{1105}\cdot4$. The last two conclusions of \eqref{eq:block} follow by dividing the charge and connector bounds by the row count, using $m\ge1000r^2$ and $r\ge4096$. The resulting extension of actual cyclic orders is \module{Block}.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:R}]
-Start with $m_0=n-\floor{.51n/R}$ old letters. Take
-\[
- N_*=\floor{n/(8r^2R)}
-\]
-steps of width $r(D+r)$ each. This includes $r^2$ empty insertions per step. Take enough of them first to satisfy \eqref{eq:size} and the rest afterwards. The total width is at most $n/(4R)$. This leaves room for the final $3+36(\floor{\log_2 n}+1)$ letters since $\floor{\log_2 n}+1\le\sqrt n$ and $\sqrt n\ge6400R$.
-
-By \eqref{eq:pars} we have $A=R\,2^J\ge 2^{1186}R(s+12)$. For the inequality use $2^{1186}(J(J+1)+12)\le2^J$ by induction from $J=4098$. Also $N_*\ge n/(16r^2R)$, and $D\ge r/2$. Thus
-\[
- \frac{N_*AD^2}{2^{1180}n}\ge s+12 .
-\]
-Each step multiplies the pending fraction by at most $\exp(-AD^2/(2^{1180}n))$ by \eqref{eq:block}. The final pending fraction $p_*$ satisfies $p_*\le\exp(-s-12)\le1/(4096R)$. By \eqref{eq:step} and \eqref{eq:block}, each step satisfies
-\[
- m_0(X'-X)\le(2+2.1/r)(p-p'),\qquad
- m_0(z'-z)\le r(X'-X) .
-\]
-Summing and using $R\le r$, we have the slightly relaxed bounds
-\[
- nX\le\frac{2+3.15/R}{1-.51/R},\qquad nz\le 6r/n.
-\]
-Pad with empty steps and apply the dense completion of~\cite{assembly,prev}. Its increases in $nX$ and $nz$ are at most $16p_*$ and $128p_*/n$, and its final $np$ is at most $1/n^2$. Hence \eqref{eq:end} gives a normalized excess above $F_3(n)$ of at most
-\[
- \frac{2+3.15/R}{1-.51/R}+\frac1{256R}
-       +\frac{6r}n+\frac8{nR}+\frac2{n^2}
- \le 2+\frac{4.175}R.
-\]
-Indeed the fraction on the left is $2+4.17/(R-.51)\le 2+4.1704/R$ and the last three terms sum to at most $.0001/R$. See \module{Budget}, \module{Schedule}, \module{End} and \module{Upper}.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-Choose the largest even $J\ge4098$ with $2^{C(J)}\le n$. The first term qualifies since $C(4098)=50\,466\,870$. Then $n<2^{C(J+2)}$. The cost of rounding is explicit,
-\[
- 9+C(J+2) = 3\big(s-14J+(24J+21)\big).
-\]
-Thus $8n^{1/3}\le R\,2^{24J+21}$. The elementary estimate
-\[
- (24J+21)^2\le 192 C(J) \le 192\log_2 n
-\]
-gives $2^{24J+21}\le \exp(\sqrt{192\log 2\,\log n})$. Use $4.175<8$ in Theorem~\ref{thm:R} and the lower estimate in~\cite{lower}.
-\end{proof}
-
-\paragraph{Formal statement.}
-The theorem \texttt{Sweep.effective\_upper} gives the upper estimate for a single word. The two-sided error statement \texttt{AlmanacSubmission.explicit\_third\_with\_remainder} uses the common Almanac definitions. Its lower half follows from $2(n-5)!\le n^{-1/3}(n-4)!$ for $n\ge16$. The condition in Lean is $50\,466\,870\le\floor{\log_2 n}$. The audit prints the axioms used. \texttt{Sweep.fixed\_power\_word} handles every $\epsilon>0$, and the comparison file checks improvement over the exponent $33/100$ of our fixed-parameter construction and over~\cite{prev}.
-
-\begin{thebibliography}{9}
-\bibitem{lower}
-C. Fritsch and J. Halfar. The lower bound proposed by Fritsch and proved by Halfar, \href{https://groups.google.com/g/superpermutators/c/6ozhk3faHDA}{announcement}. See also the formal statement \texttt{ConstAsym.lower2\_ratio} in the included sources.
-\bibitem{assembly}
-J. Pantone. \href{https://superpermutations.com/b/42}{Almanac bound 42}. We use its cyclic row and joining constructions and the dense completion, with inherited work credited in \texttt{upstream/NOTICE}.
-\bibitem{prev}
-J. Pantone. \emph{An error bound with exponent $2/13$ for the shortest superpermutation}. \href{https://superpermutations.com/b/59}{Almanac bound 59} (2026).
-The \href{https://github.com/jaypantone/superpermutation-lean-proofs/tree/bb3c55996bc296f5192c21f2c798eef4173f7641}{accompanying formalization} is the source of the \texttt{Round4} lemmas used here.
-\end{thebibliography}
+The lower estimate is due to Fritsch and Halfar~\cite{lower}. We address the upper estimate. Pantone's earlier explicit bound~\cite{wave} allows an error of $(n-4)!\,n^{-1/3+o(1)}$. Here the constant in the error term is uniform in $n$. The explicit constant is too large for numerical applications. The coefficient of $(n-5)!$ remains open.
+
+The main resource is a circular order of $k=n-O(1)$ letters. A full run visits almost $k$ orders and costs two units of charge. A shortfall of even $\log k$ per run on average would be too expensive for Theorem~\ref{main}. We will account for the shortfalls of all the runs in one sweep together. A sweep can make a number of turns proportional to $k$ while the sum of its shortfalls stays $O(k)$. The proof must also control how often a sweep starts and how many components remain to join.
+
+\paragraph{Guide to the proof.}
+Section~\ref{sec:asm} reduces the problem to four estimates on a family of walks through circular orders. One may leave a fraction $O(1/k)$ of the orders uncovered, provided the charge per order is at most $2/k+O(1/k^2)$ and there are very few walks and repeated rows. Appendix~\ref{sec:ext} explains why this much uncovered mass is affordable.
+
+Sections~\ref{sec:match} and~\ref{sec:order} give the local moves. The central question is how to make a long sequence of them, using the next available gap when a trial fails. The sequence must be reversible even when the turn itself changes where the search would stop. Section~\ref{sec:control} uses a stopping test on the data \emph{after} a turn. It orders the gaps on one circuit and lets a decoder recover the schedule. Sections~\ref{sec:reg} and~\ref{sec:replay} show how to recover the choices inside that schedule. A prediction of the next move is used twice, first to exclude false intersections and then to release the space it occupied.
+
+Section~\ref{sec:collision} proves that the walks have no repeated rows before closure. Section~\ref{sec:alloc} fits the choices into the available gaps. Finally Section~\ref{sec:counts} counts the missing rows by charging the omitted arcs together, and proves the four estimates.
+
+\input{assembly}
+\input{matching}
+\input{orders}
+\input{control}
+\input{registers}
+\input{replay}
+\input{collisions}
+\input{allocation}
+\input{counting}
+\appendix
+\input{extension}
+\input{effective}
+\input{references}
 \end{document}
-
-
